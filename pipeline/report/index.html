@@ -13,59 +13,31 @@
 </head>
 <body>
 
-<!-- ======================= HERO ======================= -->
-<header class="hero" id="top">
-  <div class="hero-scroll">
-    <div class="hero-stage">
-      <div class="hero-bar">
-        <a class="wordmark" href="#top">RareDiseaseArb</a>
-        <nav class="hero-nav">
-          <a href="#shortlist">Shortlist</a>
-          <a href="#ecosystem">Market</a>
-          <a href="#reports">Explore</a>
-        </nav>
-      </div>
-
-      <div class="hero-blocks hero-blocks--top" aria-hidden="true">
-        <div class="blk" style="--w:22%; --d:.05s"></div>
-        <div class="blk" style="--w:11%; --d:.15s"></div>
-        <div class="blk" style="--w:16%; --d:.25s"></div>
-      </div>
-
-      <div class="hero-panel">
-        <h1 class="hero-title" aria-label="State of Bio">
-          <span class="ht-word" style="--d:.10s">STATE</span>
-          <span class="ht-of" style="--d:.28s">of</span>
-          <span class="ht-word" style="--d:.42s">BIO</span>
-        </h1>
-        <p class="hero-sub" style="--d:.65s">The 2026 almanac of the rare-disease Priority Review Voucher opportunity — drugs approved abroad, never in the US <em>· pipeline and voucher-market charts are real; disease-area &amp; modality charts are illustrative</em></p>
-      </div>
-
-      <div class="hero-blocks hero-blocks--bottom" aria-hidden="true">
-        <div class="blk" style="--w:30%; --d:.2s"></div>
-        <div class="blk" style="--w:14%; --d:.3s"></div>
-      </div>
-
-      <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
-      <div class="hero-hint" id="heroHint">SCROLL&nbsp;&nbsp;↓</div>
-    </div>
+<header class="site-header" id="top">
+  <div class="wrap site-bar">
+    <a class="wordmark" href="#top">RareDiseaseArb</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#shortlist">Shortlist</a>
+      <a href="#ecosystem">Market</a>
+      <a href="#reports">Explore</a>
+    </nav>
   </div>
 </header>
 
 <!-- ======================= TICKER ======================= -->
-<div class="tickerbar" role="marquee" aria-label="Headline metrics">
+<div class="tickerbar">
   <a class="ticker-cta" href="#shortlist">SEE THE CANDIDATE LIST <span class="cta-arrow">↗</span></a>
-  <div class="ticker-viewport">
+  <div class="ticker-viewport" role="region" aria-label="Headline metrics" tabindex="0">
     <div class="ticker-track" id="tickerTrack"><!-- filled by JS --></div>
   </div>
   <button class="ticker-info" id="tickerInfo" title="About these figures" aria-label="About these figures">i</button>
 </div>
 
 <!-- ======================= SHORTLIST / SEARCH ======================= -->
-<section class="section section--white reveal" id="shortlist">
+<section class="section section--white" id="shortlist">
   <div class="wrap">
     <p class="kicker">THE SHORTLIST</p>
-    <h2 class="giant"><span id="slCount">—</span> CANDIDATES</h2>
+    <h1 class="giant"><span id="slCount">—</span> CANDIDATES</h1>
     <p class="sl-intro">Drugs with a real marketing authorisation abroad whose active moiety has
       <b>never been approved in the US</b> — a first screen for the prior-approval requirement under FD&amp;C Act §529.
       Voucher eligibility also depends on other criteria and human review. Search the full pipeline output; a match to Orphanet adds a real

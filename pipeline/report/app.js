@@ -86,61 +86,8 @@ const fmtCount = v =>
   const html = items.map(([label, val]) =>
     `<span class="tick">${label}
       <span class="delta">${val}</span></span>`).join("");
-  track.innerHTML = html + html;
+  track.innerHTML = `<span class="ticker-run">${html}</span><span class="ticker-run" aria-hidden="true">${html}</span>`;
 }
-
-/* ============================================================
-   HERO — scroll-driven pixel dissolve (unchanged machinery)
-   ============================================================ */
-const heroMosaic = document.getElementById("heroMosaic");
-const heroScrollEl = document.querySelector(".hero-scroll");
-const heroTitleEl = document.querySelector(".hero-title");
-const heroSubEl = document.querySelector(".hero-sub");
-const heroHintEl = document.getElementById("heroHint");
-const MOSAIC_COLORS = ["#9a7cf5", "#7fd6e3", "#8f6ff0", "#6fc9d6", "#a98cf7"];
-let heroBlocks = [];
-
-function buildMosaic() {
-  const stage = heroMosaic.parentElement;
-  const W = stage.clientWidth, H = stage.clientHeight;
-  const size = W < 640 ? 30 : 46;
-  const cols = Math.ceil(W / size), rows = Math.ceil(H / size);
-  const rnd = mulberry32(20260831);
-  const frag = document.createDocumentFragment();
-  heroBlocks = [];
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const el = document.createElement("div");
-      el.className = "px";
-      el.style.cssText =
-        `left:${c * size}px;top:${r * size}px;width:${size + 1}px;height:${size + 1}px;` +
-        `background:${MOSAIC_COLORS[(rnd() * MOSAIC_COLORS.length) | 0]}`;
-      heroBlocks.push({ el, t: rnd() * 0.82, on: false });
-      frag.appendChild(el);
-    }
-  }
-  heroMosaic.innerHTML = "";
-  heroMosaic.appendChild(frag);
-}
-
-let heroTicking = false;
-function heroScrollUpdate() {
-  heroTicking = false;
-  const dist = heroScrollEl.offsetHeight - innerHeight;
-  const p = dist > 0 ? Math.min(1, Math.max(0, scrollY / dist)) : 0;
-  for (const b of heroBlocks) {
-    const should = p > b.t;
-    if (should !== b.on) { b.on = should; b.el.classList.toggle("on", should); }
-  }
-  if (heroTitleEl) heroTitleEl.style.transform = `translateY(${-p * 46}px)`;
-  if (heroSubEl) heroSubEl.style.opacity = String(Math.max(0, 1 - p * 1.9));
-  if (heroHintEl) heroHintEl.style.opacity = String(Math.max(0, 0.5 - p * 1.6));
-}
-addEventListener("scroll", () => {
-  if (!heroTicking) { heroTicking = true; requestAnimationFrame(heroScrollUpdate); }
-}, { passive: true });
-buildMosaic();
-heroScrollUpdate();
 
 /* ============================================================
    SHORTLIST — searchable candidate list (RareDiseaseArb pipeline)
@@ -737,7 +684,6 @@ let rT = null;
 addEventListener("resize", () => {
   clearTimeout(rT);
   rT = setTimeout(() => {
-    buildMosaic(); heroScrollUpdate();
     if (drawn.has("ecosystem")) { drawEcoBars(false); drawEco(false); }
     if (drawn.has("wallets")) drawWallets();
     if (drawn.has("categories")) drawSunburst();

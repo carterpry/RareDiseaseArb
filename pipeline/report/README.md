@@ -1,7 +1,7 @@
 # State of Bio 2026 — the almanac report
 
 A magazine-style, D3-driven presentation of the RareDiseaseArb "Funnel A"
-model. The visual design (hero scroll-dissolve, ticker, tabbed stacked bars,
+model. The visual design (scrolling metrics ticker, tabbed stacked bars,
 sunburst, marimekko, world map) is adapted from a data-almanac
 template; the content is this project's rare-disease Priority Review Voucher
 thesis.
@@ -15,7 +15,7 @@ generated.
 Every chart carries a source pill that says which it is.
 
 **Real (driven by `data.js`, generated from the pipeline):**
-- **Ticker** — headline counts from `data/out/summary.json` (candidates,
+- **Metrics strip** — headline counts from `data/out/summary.json` (candidates,
   multi-regulator, orphan, months to sunset, …).
 - **The Voucher Market** — a manually maintained sample of disclosed PRV deal
   values, including some unclosed agreements, from filings and seller disclosures.
