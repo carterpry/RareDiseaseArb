@@ -97,6 +97,8 @@ select { font: inherit; color: inherit; background: none; border: 0; padding: 4p
   display: block; padding: 0;
 }
 .cell > span { position: absolute; inset: 5px 4px 0 5px; overflow-wrap: anywhere; }
+.assets .cell > span:has(small) { font-weight: 600; }
+.assets .cell small { display: block; white-space: pre; margin-top: 6px; font: 400 12px/16px var(--mono); color: var(--navy); }
 .cell.group > span { inset: 0 4px auto 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cell.base { cursor: default; }
 .cell.others { background: var(--others); }
@@ -148,6 +150,39 @@ select { font: inherit; color: inherit; background: none; border: 0; padding: 4p
 .list tbody tr:hover, .list tbody tr:focus-visible { background: var(--on); }
 .list tbody tr:focus-visible { outline-offset: -2px; }
 .list .n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- source and program directory ---------- */
+[hidden] { display: none !important; }
+#screenInfo { font-size: 12px; margin: 0 0 12px; max-width: 105ch; }
+#screenInfo div + div { margin-top: 6px; }
+#screenInfo a { font-weight: 600; text-underline-offset: 2px; }
+#screenInfo a:hover { background: var(--on); }
+.source-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 12px 0 0; font-size: 12px; }
+.source-note > :last-child { color: var(--mute); }
+.kind { display: inline-flex; align-items: baseline; gap: 6px; }
+.kind::before { content: ""; flex: none; width: 10px; height: 10px; border: 1px solid; background: var(--tint); }
+.kind.listing { --tint: #cfefef; }
+.kind.study { --tint: #e9e5d8; }
+.kind.disclosure { --tint: #f2f7bf; }
+.assets .list td { padding-block: 11px; }
+.assets .list [data-field="name"] { font-weight: 600; }
+.assets .list [data-field="ref"] { font-size: 12px; }
+.programs .list td { padding: 16px 12px; vertical-align: middle; }
+.programs .list th { padding-inline: 12px; }
+.programs .list [data-field="name"] { width: 25%; }
+.programs .list [data-field="benefit"] { width: 32%; }
+.programs .list strong { display: block; font: 500 21px/1.25 var(--head); color: var(--navy); text-wrap: balance; }
+.programs .list small, .programs .list time { display: block; margin-top: 4px; font-size: 12px; }
+.programs .list time { white-space: nowrap; }
+.programs .list a { display: inline-block; padding: 5px 7px; font-weight: 600; font-size: 15px; text-underline-offset: 4px; }
+.programs .list a:hover, .programs .list a:focus-visible { background: var(--yellow); }
+.programs .list tr[data-id="expedited-ind"] b { background: var(--ink); color: var(--paper); padding: 1px 5px; }
+.js .v-list.programs .list { flex: 1 0 auto; }
+.panel .deadline { display: inline-block; background: var(--yellow); border: 1px solid; padding: 5px 10px; margin-bottom: 0; }
+.panel .browse a { background: var(--sky); font-weight: 600; }
+.panel .browse a:hover { background: var(--yellow); }
+.panel p, .tip, .crumbs { overflow-wrap: anywhere; }
+#clearList { text-decoration: underline; }
 
 /* ---------- range brush ---------- */
 .range { margin-top: 18px; }
@@ -218,6 +253,22 @@ select { font: inherit; color: inherit; background: none; border: 0; padding: 4p
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1400px) { :root { --gutter: 56px; } .seg button { padding-inline: 5px; } .search { flex-basis: 120px; } body { font-size: 13px; } }
+@media (min-width: 861px) and (max-width: 1620px) {
+  .tools { font-size: 13px; gap: 8px; }
+  .tools .seg button { padding-inline: 5px; }
+  .tools .search { flex-basis: 110px; }
+}
+@media (min-width: 861px) and (max-width: 1479px), (max-width: 600px) {
+  #views span { display: none; }
+  #views button { padding-inline: 8px; }
+}
+@media (min-width: 861px) and (max-width: 1279px) {
+  .tools { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .tools .seg { justify-self: start; }
+  #filters { grid-column: 2 / -1; max-width: 100%; flex-wrap: wrap; }
+  .tools .search { width: 100%; }
+  .programs .search { grid-column: 2; }
+}
 @media (max-width: 860px) {
   :root { --gutter: 14px; }
   .app { min-height: 0; }
@@ -225,7 +276,15 @@ select { font: inherit; color: inherit; background: none; border: 0; padding: 4p
   .top h1 { font-size: 26px; flex: 1 0 100%; padding-right: 40px; }
   .mark { display: none; }
   .menu { right: 14px; top: 16px; }
-  .tools { gap: 10px; }
+  .tools { gap: 7px; }
+  #filters { flex-wrap: wrap; }
+  #filters button { padding-inline: 7px; }
+  .assets .stage { height: 200vw; max-height: 840px; }
+  .assets .top h1 { font-size: 24px; }
+  .assets #filters { display: grid; grid-template-columns: auto 1fr 1fr; width: 100%; }
+  .assets #filters button { justify-content: center; padding-inline: 2px; font-size: clamp(11px, 3.3vw, 13px); }
+  .assets #filters [data-k="all"] { grid-row: span 2; padding-inline: 10px; }
+  .search { flex-basis: 92px; }
   .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .seg button { min-height: 34px; padding-inline: 10px; }
   .search { max-width: none; }
@@ -238,7 +297,25 @@ select { font: inherit; color: inherit; background: none; border: 0; padding: 4p
   .sheet { left: 0; right: 0; width: auto; max-width: none; }
   .stage { flex: none; height: 118vw; min-height: 460px; max-height: 760px; }
   .js .v-list .list { flex: none; height: 70vh; }
-  .list th:nth-child(3), .list td:nth-child(3), .list th:nth-child(7), .list td:nth-child(7) { display: none; }
+  :is(.drugs, .vouchers) .list :is(th, td):is(:nth-child(3), :nth-child(7)) { display: none; }
+  .js .v-list.programs .list { height: auto; min-height: 0; }
+  :is(.assets, .programs) .list :is(table, tbody) { display: block; }
+  :is(.assets, .programs) .list thead { display: none; }
+  :is(.assets, .programs) .list tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 14px; padding: 12px; }
+  :is(.assets, .programs) .list tr + tr { border-top: 1px solid; }
+  :is(.assets, .programs) .list tr td { padding: 0; border: 0; width: auto; min-width: 0; overflow-wrap: anywhere; }
+  :is(.assets, .programs) .list tr [data-field="name"], .programs .list tr [data-field="benefit"], .assets .list tr [data-field="disease"] { width: 100%; }
+  .programs .list strong, .programs .list small, .programs .list time { display: inline; margin-right: 6px; }
+  .programs .list [data-field="stage"] { font-size: 12px; }
+  .programs .list [data-field="timing"] { flex: 1 0 100%; margin-top: 4px; }
+  .programs .list time { margin-left: 6px; }
+  :is(.assets, .programs) .list td.n::before { content: attr(data-label) ": "; }
+  .assets .list td:not(:first-child) { font-size: 12px; }
+  .crumbs .chip { white-space: normal; margin: 4px 4px 0 0; max-width: 100%; }
+  .fact { grid-template-columns: min(108px, 37%) 1fr; }
+  .pick, .pick label, .pick select { min-width: 0; max-width: 100%; }
+  #sets { font-size: clamp(11px, 3.35vw, 13px); }
+  #sets button { padding-inline: clamp(4px, 2vw, 10px); }
   .legend { margin-left: 0; }
   .pills button { padding: 6px 11px; }
   .bar { grid-template-columns: 112px 1fr; }

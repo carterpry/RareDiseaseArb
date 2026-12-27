@@ -47,7 +47,9 @@ jobs:
           python pipeline/enrich.py
           python pipeline/atc.py
           python pipeline/build_ui.py
+          python pipeline/lead_watch.py
           python pipeline/report/build_report_data.py
+          python pipeline/test_lead_watch.py
       - name: integrity check
         run: python pipeline/test_data_integrity.py
       - name: commit refreshed outputs

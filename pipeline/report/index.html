@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Rare Disease Optionality | RareDiseaseArb</title>
-<meta name="description" content="An interactive map of drugs approved abroad and never in the US, grouped by therapeutic area and sized by EEA reach, trials or papers, plus disclosed Priority Review Voucher deals." />
+<meta name="description" content="Explore drugs approved abroad, university and NIH licensing leads, discontinued programs, stopped studies, FDA pathways and Priority Review Voucher deals. Filter by source and evidence." />
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,6 +58,7 @@
     </div>
   </div>
 
+  <div id="screenInfo" hidden></div>
   <main class="stage" id="stage" aria-label="Explorer"></main>
 
   <section class="list" id="list" aria-label="All candidates">
@@ -67,6 +68,7 @@
     </table>
   </section>
 
+  <div class="source-note" id="context" hidden></div>
   <section class="range" id="range" aria-label="Range">
     <div class="range-head">
       <span id="rangeName"></span>
@@ -80,8 +82,9 @@
 <footer class="about" id="about">
   <div>
     <h2>What this maps</h2>
-    <p>Each box is a drug a foreign regulator has authorised whose active moiety has <b>never been approved in the US</b>. That is a first screen for the prior-approval requirement under FD&amp;C Act §529. Whether any of them could earn a Priority Review Voucher depends on other criteria and human review.</p>
-    <p>Most are not rare-disease drugs. Use the filters to narrow, and open a box to see what is settled and what a person still has to decide.</p>
+    <p><b>Drugs</b> screens foreign authorizations for active moieties with no US approval found. Most are not rare-disease drugs. Open a record for the remaining §529 voucher criteria.</p>
+    <p><b>Assets</b> counts licensing listings, company decisions and stopped studies separately. One study may name several interventions. A stopped study does not prove a program ended or that rights are available.</p>
+    <p><b>FDA programs</b> links each pathway to records worth checking. These searches do not establish eligibility, prior human exposure or potential value.</p>
   </div>
   <div>
     <h2>How to read it</h2>
@@ -91,7 +94,8 @@
   <div>
     <h2>Sources</h2>
     <p id="fresh"></p>
-    <p>EMA, Article 57, Health Canada, Swissmedic, openFDA, GSRS, Orphadata, ChEMBL, PubMed, ClinicalTrials.gov, Wikidata and RxNav.</p>
+    <p>EMA, Article 57, Health Canada, Swissmedic, PMDA, openFDA, GSRS, Orphadata, ChEMBL, PubMed, ClinicalTrials.gov, Wikidata and RxNav.</p>
+    <p>Stanford, Minnesota and NIH licensing offices, SEC filings, FDA and US Code. The registry sample covers selected conditions and business or funding language, not all rare diseases or stopped studies.</p>
     <p>Not investment, legal, business or tax advice, nor an offer or solicitation. Layout inspired by Paradigm’s prediction market explorer. No cookies.</p>
   </div>
 </footer>

@@ -1,0 +1,445 @@
+{
+  "registry": {
+    "as_of": "2026-12-27",
+    "rows": [
+      {
+        "id": "nct01610440",
+        "name": "human umbilical cord mesenchymal stem cells",
+        "org": "Shenzhen Beike Bio-Technology Co., Ltd.",
+        "area": "Neurology",
+        "disease": "Duchenne Muscular Dystrophy",
+        "status": "Withdrawn",
+        "evidence": "funding issue",
+        "date": "2026-11-27",
+        "url": "https://clinicaltrials.gov/study/NCT01610440"
+      },
+      {
+        "id": "nct06747273",
+        "name": "SRP-9004",
+        "org": "Sarepta Therapeutics, Inc.",
+        "area": "Neurology",
+        "disease": "Limb Girdle Muscular Dystrophy; Limb Girdle Muscular Dystrophy Type 2D/R3",
+        "status": "Terminated",
+        "evidence": "Study is being terminated due to a business decision.",
+        "date": "2026-11-10",
+        "url": "https://clinicaltrials.gov/study/NCT06747273"
+      },
+      {
+        "id": "nct06241950",
+        "name": "imlifidase",
+        "org": "Sarepta Therapeutics, Inc.",
+        "area": "Neurology",
+        "disease": "Duchenne Muscular Dystrophy",
+        "status": "Terminated",
+        "evidence": "Study is being terminated due to a business decision.",
+        "date": "2026-11-06",
+        "url": "https://clinicaltrials.gov/study/NCT06241950"
+      },
+      {
+        "id": "nct06290765",
+        "name": "Ropeginterferon alfa-2b",
+        "org": "PharmaEssentia",
+        "area": "Blood disorders",
+        "disease": "Polycythemia Vera",
+        "status": "Withdrawn",
+        "evidence": "In alignment with company strategic direction.",
+        "date": "2026-07-31",
+        "url": "https://clinicaltrials.gov/study/NCT06290765"
+      },
+      {
+        "id": "nct06611436",
+        "name": "BE-101",
+        "org": "Be Biopharma",
+        "area": "Blood disorders",
+        "disease": "Hemophilia B; Hemophilia B, Moderately Severe or Severe",
+        "status": "Terminated",
+        "evidence": "The study was terminated due to a strategic business decision and not due to safety concerns",
+        "date": "2026-06-15",
+        "url": "https://clinicaltrials.gov/study/NCT06611436"
+      },
+      {
+        "id": "nct03381729",
+        "name": "Onasemnogene Abeparvovec-xioi",
+        "org": "Novartis Gene Therapies",
+        "area": "Neurology",
+        "disease": "Spinal Muscular Atrophy",
+        "status": "Terminated",
+        "evidence": "Based upon overall strategic objectives within the broader intrathecal clinical development program, Novartis Gene Therapies decided to terminate the study early.",
+        "date": "2026-01-26",
+        "url": "https://clinicaltrials.gov/study/NCT03381729"
+      },
+      {
+        "id": "nct05660265",
+        "name": "GSK4172239D",
+        "org": "GlaxoSmithKline",
+        "area": "Blood disorders",
+        "disease": "Anaemia, Sickle Cell",
+        "status": "Terminated",
+        "evidence": "Sponsor decision to terminate the study due to strategic business consideration and not related to safety.",
+        "date": "2026-01-22",
+        "url": "https://clinicaltrials.gov/study/NCT05660265"
+      },
+      {
+        "id": "nct04443907",
+        "name": "OTQ923",
+        "org": "Novartis Pharmaceuticals",
+        "area": "Blood disorders",
+        "disease": "Sickle Cell Disease",
+        "status": "Terminated",
+        "evidence": "The decision of early termination was made due to business reasons and was not a consequence of any safety concern.",
+        "date": "2026-01-08",
+        "url": "https://clinicaltrials.gov/study/NCT04443907"
+      },
+      {
+        "id": "nct05655520",
+        "name": "SAGE-718",
+        "org": "Supernus Pharmaceuticals, Inc.",
+        "area": "Neurology",
+        "disease": "Huntington's Disease",
+        "status": "Terminated",
+        "evidence": "Internal company decision",
+        "date": "2025-12-17",
+        "url": "https://clinicaltrials.gov/study/NCT05655520"
+      },
+      {
+        "id": "nct04375514",
+        "name": "ARO-ENaC",
+        "org": "Arrowhead Pharmaceuticals",
+        "area": "Metabolic & other",
+        "disease": "Cystic Fibrosis, Pulmonary",
+        "status": "Terminated",
+        "evidence": "Business decision",
+        "date": "2025-12-17",
+        "url": "https://clinicaltrials.gov/study/NCT04375514"
+      },
+      {
+        "id": "nct05445128",
+        "name": "MGTA-145 / Plerixafor",
+        "org": "Ensoma",
+        "area": "Blood disorders",
+        "disease": "Sickle Cell Disease",
+        "status": "Terminated",
+        "evidence": "This study was voluntarily terminated due to a business decision not to proceed, and not due to any safety issue.",
+        "date": "2025-07-25",
+        "url": "https://clinicaltrials.gov/study/NCT05445128"
+      },
+      {
+        "id": "nct03882918",
+        "name": "OV101",
+        "org": "Healx AI",
+        "area": "Neurology",
+        "disease": "Angelman Syndrome",
+        "status": "Terminated",
+        "evidence": "Company decision",
+        "date": "2025-07-18",
+        "url": "https://clinicaltrials.gov/study/NCT03882918"
+      },
+      {
+        "id": "nct04854096",
+        "name": "NS-018 / Best Available Therapy",
+        "org": "NS Pharma, Inc.",
+        "area": "Blood disorders",
+        "disease": "Post-polycythemia Vera Myelofibrosis",
+        "status": "Terminated",
+        "evidence": "The study was stopped due to a business decision.",
+        "date": "2025-05-23",
+        "url": "https://clinicaltrials.gov/study/NCT04854096"
+      },
+      {
+        "id": "nct05789537",
+        "name": "SerpinPC",
+        "org": "ApcinteX Ltd",
+        "area": "Blood disorders",
+        "disease": "Hemophilia B with Inhibitor; Hemophilia B",
+        "status": "Terminated",
+        "evidence": "Study terminated due to business and strategic decision",
+        "date": "2025-03-11",
+        "url": "https://clinicaltrials.gov/study/NCT05789537"
+      },
+      {
+        "id": "nct05789524",
+        "name": "SerpinPC",
+        "org": "ApcinteX Ltd",
+        "area": "Blood disorders",
+        "disease": "Hemophilia a; Hemophilia B",
+        "status": "Terminated",
+        "evidence": "Study terminated due to business and strategic decision",
+        "date": "2025-03-11",
+        "url": "https://clinicaltrials.gov/study/NCT05789524"
+      },
+      {
+        "id": "nct06568302",
+        "name": "SerpinPC",
+        "org": "ApcinteX Ltd",
+        "area": "Blood disorders",
+        "disease": "Hemophilia a; Hemophilia B; Hemophilia a with Inhibitor; Hemophilia B with Inhibitor",
+        "status": "Terminated",
+        "evidence": "Study terminated due to business and strategic decision.",
+        "date": "2025-02-10",
+        "url": "https://clinicaltrials.gov/study/NCT06568302"
+      },
+      {
+        "id": "nct05228821",
+        "name": "Voxelotor Oral Tablet",
+        "org": "Pfizer",
+        "area": "Blood disorders",
+        "disease": "Sickle Cell Disease",
+        "status": "Withdrawn",
+        "evidence": "The study has been stopped due to Sponsor's business reasons. The termination is not a result of any safety concerns or change in the benefit-risk ratio.",
+        "date": "2024-08-09",
+        "url": "https://clinicaltrials.gov/study/NCT05228821"
+      },
+      {
+        "id": "nct05176717",
+        "name": "QR-421a",
+        "org": "Laboratoires Thea",
+        "area": "Metabolic & other",
+        "disease": "Retinitis Pigmentosa",
+        "status": "Terminated",
+        "evidence": "Business decision",
+        "date": "2024-08-07",
+        "url": "https://clinicaltrials.gov/study/NCT05176717"
+      },
+      {
+        "id": "nct04853368",
+        "name": "ABBV-576 / Galicaftor / Navocaftor / ABBV-119",
+        "org": "AbbVie",
+        "area": "Metabolic & other",
+        "disease": "Cystic Fibrosis (CF)",
+        "status": "Terminated",
+        "evidence": "Strategic considerations",
+        "date": "2024-07-16",
+        "url": "https://clinicaltrials.gov/study/NCT04853368"
+      },
+      {
+        "id": "nct05158296",
+        "name": "Ultevursen",
+        "org": "Laboratoires Thea",
+        "area": "Metabolic & other",
+        "disease": "Retinitis Pigmentosa",
+        "status": "Terminated",
+        "evidence": "Business decision",
+        "date": "2024-07-12",
+        "url": "https://clinicaltrials.gov/study/NCT05158296"
+      },
+      {
+        "id": "nct03641703",
+        "name": "FLT180a",
+        "org": "Spur Therapeutics",
+        "area": "Blood disorders",
+        "disease": "Hemophilia B",
+        "status": "Terminated",
+        "evidence": "Freeline has decided to pause development of FLT180a for business priorities",
+        "date": "2023-07-20",
+        "url": "https://clinicaltrials.gov/study/NCT03641703"
+      },
+      {
+        "id": "nct01571635",
+        "name": "SOTATERCEPT (ACE-011)",
+        "org": "Celgene",
+        "area": "Blood disorders",
+        "disease": "Beta Thalassemia Major; Beta Thalassemia Intermedia",
+        "status": "Terminated",
+        "evidence": "Business objectives have changed",
+        "date": "2023-06-18",
+        "url": "https://clinicaltrials.gov/study/NCT01571635"
+      },
+      {
+        "id": "nct03558958",
+        "name": "P-188 NF",
+        "org": "Phrixus Pharmaceuticals, Inc.",
+        "area": "Neurology",
+        "disease": "Duchenne Muscular Dystrophy",
+        "status": "Terminated",
+        "evidence": "Terminated due to lack of funding.",
+        "date": "2023-01-11",
+        "url": "https://clinicaltrials.gov/study/NCT03558958"
+      },
+      {
+        "id": "nct03935555",
+        "name": "PU-H71",
+        "org": "Samus Therapeutics, Inc.",
+        "area": "Blood disorders",
+        "disease": "Post-Polycythemia Vera Myelofibrosis (Post-PV MF)",
+        "status": "Terminated",
+        "evidence": "Samus Therapeutics company closure",
+        "date": "2022-11-17",
+        "url": "https://clinicaltrials.gov/study/NCT03935555"
+      },
+      {
+        "id": "nct04938635",
+        "name": "VIT-2763 60 mg QD / VIT-2763 60 mg BID / VIT-2763 120 mg BID",
+        "org": "Vifor (International) Inc.",
+        "area": "Blood disorders",
+        "disease": "Beta-Thalassemia",
+        "status": "Withdrawn",
+        "evidence": "Strategic reasons",
+        "date": "2022-11-10",
+        "url": "https://clinicaltrials.gov/study/NCT04938635"
+      },
+      {
+        "id": "nct03578029",
+        "name": "RGN-137",
+        "org": "Lenus Therapeutics, LLC",
+        "area": "Metabolic & other",
+        "disease": "Junctional Epidermolysis Bullosa; Dystrophic Epidermolysis Bullosa",
+        "status": "Terminated",
+        "evidence": "Business Decision",
+        "date": "2022-08-22",
+        "url": "https://clinicaltrials.gov/study/NCT03578029"
+      },
+      {
+        "id": "nct04548791",
+        "name": "Coagulation Factor VIIa variant",
+        "org": "Catalyst Biosciences",
+        "area": "Blood disorders",
+        "disease": "Hemophilia A With Inhibitor",
+        "status": "Terminated",
+        "evidence": "Company decision (not a safety issue)",
+        "date": "2021-12-21",
+        "url": "https://clinicaltrials.gov/study/NCT04548791"
+      },
+      {
+        "id": "nct04283526",
+        "name": "MBG453 / NIS793 / Spartalizumab / Decitabine",
+        "org": "Novartis Pharmaceuticals",
+        "area": "Blood disorders",
+        "disease": "Post-Polycythemia Vera Myelofibrosis",
+        "status": "Withdrawn",
+        "evidence": "This study was cancelled before enrolling any patients for business related reasons.",
+        "date": "2021-03-04",
+        "url": "https://clinicaltrials.gov/study/NCT04283526"
+      },
+      {
+        "id": "nct02718677",
+        "name": "Refacto AF",
+        "org": "Pfizer",
+        "area": "Blood disorders",
+        "disease": "Hemophilia A",
+        "status": "Withdrawn",
+        "evidence": "Company decision to not conduct study",
+        "date": "2020-11-16",
+        "url": "https://clinicaltrials.gov/study/NCT02718677"
+      },
+      {
+        "id": "nct02898753",
+        "name": "VAL-1221 / RhGAA",
+        "org": "Valerion Therapeutics, LLC",
+        "area": "Metabolic & other",
+        "disease": "Pompe Disease",
+        "status": "Terminated",
+        "evidence": "Company closure due to lack of funding",
+        "date": "2020-06-02",
+        "url": "https://clinicaltrials.gov/study/NCT02898753"
+      },
+      {
+        "id": "nct04226924",
+        "name": "Trehalose",
+        "org": "Bioblast Pharma Ltd.",
+        "area": "Neurology",
+        "disease": "Oculopharyngeal Muscular Dystrophy",
+        "status": "Withdrawn",
+        "evidence": "Lack of funding for company",
+        "date": "2020-01-13",
+        "url": "https://clinicaltrials.gov/study/NCT04226924"
+      },
+      {
+        "id": "nct03132324",
+        "name": "INCB059872",
+        "org": "Incyte Corporation",
+        "area": "Blood disorders",
+        "disease": "Sickle Cell Disease",
+        "status": "Terminated",
+        "evidence": "This study is terminated due to a business decision not to pursue INCB059782 in Sickle Cell Disease indication.",
+        "date": "2019-10-28",
+        "url": "https://clinicaltrials.gov/study/NCT03132324"
+      },
+      {
+        "id": "nct03996486",
+        "name": "BAY1093884",
+        "org": "Bayer",
+        "area": "Blood disorders",
+        "disease": "Hemophilia",
+        "status": "Withdrawn",
+        "evidence": "Company decision",
+        "date": "2019-10-22",
+        "url": "https://clinicaltrials.gov/study/NCT03996486"
+      },
+      {
+        "id": "nct02484638",
+        "name": "CSL689 / Eptacog alfa (activated)",
+        "org": "CSL Behring",
+        "area": "Blood disorders",
+        "disease": "Hemophilia A With Inhibitors; Hemophilia B With Inhibitors",
+        "status": "Terminated",
+        "evidence": "Business decision non-safety related.",
+        "date": "2019-08-28",
+        "url": "https://clinicaltrials.gov/study/NCT02484638"
+      },
+      {
+        "id": "nct03309358",
+        "name": "Inhaled SNSP113",
+        "org": "Synspira, Inc.",
+        "area": "Metabolic & other",
+        "disease": "Cystic Fibrosis; Cystic Fibrosis Lung; Cystic Fibrosis Pulmonary Exacerbation; Cystic Fibrosis With Exacerbation",
+        "status": "Terminated",
+        "evidence": "Successful completion of Part A. Company decision to end early.",
+        "date": "2018-05-25",
+        "url": "https://clinicaltrials.gov/study/NCT03309358"
+      },
+      {
+        "id": "nct03055234",
+        "name": "Oral Treprostinil",
+        "org": "United Therapeutics",
+        "area": "Blood disorders",
+        "disease": "Pulmonary Hypertension Associated With Sickle Cell Disease",
+        "status": "Withdrawn",
+        "evidence": "Business decision",
+        "date": "2017-04-11",
+        "url": "https://clinicaltrials.gov/study/NCT03055234"
+      },
+      {
+        "id": "nct00458575",
+        "name": "CNTO 2476",
+        "org": "Centocor, Inc.",
+        "area": "Metabolic & other",
+        "disease": "Retinitis Pigmentosa",
+        "status": "Terminated",
+        "evidence": "Internal Business Decision",
+        "date": "2014-06-26",
+        "url": "https://clinicaltrials.gov/study/NCT00458575"
+      }
+    ],
+    "stale": false
+  },
+  "checks": {
+    "expedited-ind": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "rdea": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "orphan": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "fast-track": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "breakthrough": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "priority-review": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    },
+    "prv": {
+      "status": "Found",
+      "attempted": "2026-12-27"
+    }
+  }
+}

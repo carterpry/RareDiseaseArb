@@ -240,12 +240,14 @@ Generated: {bio.get("generated", "")}
 
 ## Pages
 - [Explorer (home)]({BASE_URL}/): treemap, bars, map and list of every candidate by therapeutic area, plus PRV deals; the URL holds the view
+- [Asset leads]({BASE_URL}/?data=assets): {len(bio['assets'])} records, not distinct molecules. Licensing listings and issuer disclosures reviewed {bio['reviewed']}; selected stopped studies from ClinicalTrials.gov as of {bio['registry']['as_of']}. Availability and rights are not confirmed.
+- [FDA programs]({BASE_URL}/?data=programs): {len(bio['programs'])} programs and related searches. Not determinations of eligibility. The Expedited IND pilot is closed; its watchlist excludes foreign-authorized drugs.
 - [Candidate table, static HTML]({BASE_URL}/candidates): all candidates in one plain table, no JavaScript needed
 - [Full candidate list, plain text]({BASE_URL}/llms-full.txt): one section per candidate incl. the \u00a7529 checklist
 - [Card-list dashboard]({BASE_URL}/list/): interactive cards with notes export/import
 - [Funnel report]({BASE_URL}/funnel): how 18k foreign approval rows narrow to the shortlist
 - [Accuracy audit]({BASE_URL}/audit): harness results and known limitations
-- [Raw pipeline output, JSON]({BASE_URL}/data/summary.json): everything above, machine-readable
+- [Raw drug pipeline output, JSON]({BASE_URL}/data/summary.json): drug candidates and screening evidence
 
 ## Notes
 - Therapeutic areas are WHO ATC classes looked up by substance ID (Wikidata, RxNav); drugs with no code found are shown as Unclassified.

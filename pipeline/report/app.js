@@ -13,7 +13,7 @@ const pct = x => x >= .1 || x === 0 ? `${Math.round(x * 100)}%` : x >= .001 ? `$
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---------- the two data sets ---------- */
+/* ---------- data sets ---------- */
 const NONE = "X";                                   // drugs with no ATC code found
 const VERDICT = { LIKELY_ELIGIBLE_PENDING_REVIEW: "passes first screen, needs review" };
 const COLORS = {
@@ -21,9 +21,34 @@ const COLORS = {
   G: "#f8d9e3", J: "#b2d4bc", L: "#e2d2be", B: "#f1c2be", H: "#d5d6d6", P: "#f9eddc",
   S: "#cfefef", V: "#e9e5d8", [NONE]: "#f1eee4",
   RPD: "#93dce6", TD: "#bec4ed", MCM: "#f2cc94",
+  listing: "#cfefef", disclosure: "#f2f7bf", study: "#e9e5d8",
 };
 const GROUPS = { ...BIO.groups, [NONE]: "Unclassified",
-  RPD: "Rare pediatric disease", TD: "Tropical disease", MCM: "Medical countermeasure" };
+  RPD: "Rare pediatric disease", TD: "Tropical disease", MCM: "Medical countermeasure",
+  listing: "Licensing listings", disclosure: "Programs ended", study: "Stopped studies" };
+
+// Keep cutoffs separate from an agency's decision to take new applications.
+const eastern = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" });
+function timing(p, day = eastern.format(new Date())) {
+  if (p.id === "expedited-ind") return `Closed · ${p.dates[0]}`;
+  if (p.id === "prv") return `${day > p.dates[0] ? "Award cutoff passed" : "Award cutoff"} · ${p.dates[0]}`;
+  if (p.id === "rdea") {
+    const next = p.dates.find(d => d >= day);
+    return next ? `Proposal due · ${next}` : "Published dates passed";
+  }
+  return "No fixed date listed";
+}
+const programs = BIO.programs.map(p => ({ ...p,
+  drugs: BIO.candidates.filter(d => d.screens.includes(p.id)).length,
+  assets: BIO.assets.filter(a => a.screens.includes(p.id)).length,
+}));
+const screenName = p => ({ "expedited-ind": "Expedited IND · closed watchlist", prv: "PRV · prior US approval check" })[p.id] || p.name;
+const linked = i => programs.filter(p => i.d.screens.includes(p.id));
+const stamp = a => a.kind === "study" ? "Registry updated" : a.kind === "listing" ? "Listing reviewed" : "Decision announced";
+const recordDate = a => a.date || BIO.reviewed;
+const ref = a => a.kind === "listing" ? a.id.toUpperCase() : a.studies.join(", ");
+const sourceLabel = a => ({ listing: "Licensing listing", disclosure: "Program ended", study: "Study stopped" })[a.kind];
+const stageLabel = a => a.kind === "study" ? `Study ${a.stage.toLowerCase()}` : a.stage;
 
 const flags = c => [c.orphan && "orphan", c.orpha?.rarity === "rare" && "rare disease", c.orpha?.onset === "pediatric" && "pediatric onset",
   c.eu_orphan && "EU orphan designation", c.crl && "US filed & refused", c.sources?.length > 1 && "multi-regulator",
@@ -33,6 +58,11 @@ const cut = (s, n) => s.length > n ? s.slice(0, n).trimEnd() + "…" : s;
 const COLS = {
   drugs: [["name", "Drug", i => i.name], ["area", "Therapeutic area", i => GROUPS[i.home.at(-1)]], ["disease", "Disease", i => disease(i.d)],
     ["reach", "EEA countries", i => i.d.nc || 0, 1], ["trials", "Trials", i => i.d.trials ?? null, 1], ["papers", "Rare/ped. papers", i => i.d.pubmed ?? null, 1], ["flags", "Flags", i => flags(i.d).join(", ")]],
+  assets: [["name", "Listing or intervention", i => i.name], ["kind", "Evidence", i => sourceLabel(i.d)],
+    ["org", "Organization", i => i.d.org], ["disease", "Condition", i => i.d.disease], ["stage", "Reported status", i => stageLabel(i.d)],
+    ["ref", "Docket or study", i => ref(i.d)], ["ip", "IP refs", i => i.d.ip?.length || 0, 1]],
+  programs: [["name", "Program", i => i.name], ["stage", "Stage", i => i.d.stage], ["benefit", "What it offers", i => i.d.benefit],
+    ["timing", "Timing", i => timing(i.d)], ["assets", "Assets", i => i.d.assets, 1], ["drugs", "Drugs", i => i.d.drugs, 1]],
   vouchers: [["name", "Drug", i => i.name], ["type", "Type", i => GROUPS[i.home[0]]], ["disease", "Disease", i => i.d.disease], ["year", "Year", i => i.d.year, 1],
     ["price", "Value ($M)", i => i.d.price, 1], ["status", "Status", i => i.pending ? "signed, not closed" : "closed"]],
 };
@@ -69,6 +99,15 @@ const byDisease = i => {
   return [key];
 };
 
+const screenFacet = key => ({ label: "FDA screens · review only", options: programs.filter(p => p[key]).map(p => ({
+  key: `for-${p.id}`, label: screenName(p), test: i => i.d.screens.includes(p.id),
+})) });
+const assetOptions = key => [...new Set(BIO.assets.map(a => a[key]))].sort().map(label => ({
+  key: `${key}-${slug(label)}`, label, test: i => i.d[key] === label,
+}));
+const assetAreas = assetOptions("area"), assetStages = assetOptions("stage"), orgs = assetOptions("org");
+for (const o of orgs) GROUPS[o.key] = o.label;
+const screenText = d => programs.filter(p => d.screens.includes(p.id)).map(p => `${p.id} ${p.name}`).join(" ");
 const SETS = {
   drugs: {
     tab: "Drugs", title: "Rare Disease Optionality by", root: "All candidates", noun: ["drug", "drugs"],
@@ -101,6 +140,9 @@ const SETS = {
       { every: true, options: options(["multi", "Multi-regulator", i => i.d.sources.length > 1], ["orphan", "EU orphan", i => i.d.eu_orphan],
         ["refused", "US refused", i => i.d.crl], ["pulled", "Licence pulled", i => i.d.fs === "previously_authorised"],
         ["rare", "Rare", i => i.d.orpha?.rarity === "rare"]) },
+      screenFacet("drugs"),
+      { label: "ChEMBL · highest phase across all uses", options: options(["phase2", "Phase 2+", i => i.d.max_phase >= 2],
+        ["phase3", "Phase 3+", i => i.d.max_phase >= 3], ["no-phase", "Not recorded", i => !i.d.max_phase]) },
       { label: "Therapeutic area", options: areas([...new Set(BIO.candidates.map(c => c.cat || NONE))].sort((a, b) => (a === NONE) - (b === NONE) || GROUPS[a].localeCompare(GROUPS[b]))) },
       { label: "Approved by", options: REGULATOR.filter(o => BIO.candidates.some(c => o.test({ d: c }))) },
       { label: "Trials", options: TRIALS }, { label: "Rare or pediatric papers", options: PAPERS },
@@ -112,6 +154,53 @@ const SETS = {
       say: (a, b) => a === b ? `${a} ${a === 1 ? "country" : "countries"}` : `${a}–${b} countries`,
       tip: n => `${num(n)} ${n === 1 ? "drug" : "drugs"}`,
       presets: [["Any", 0, 30], ["1", 1, 1], ["2+", 2, 30], ["5+", 5, 30], ["10+", 10, 30], ["20+", 20, 30]] },
+  },
+  assets: {
+    tab: "Assets", title: "Asset leads by", root: "All asset leads", noun: ["record", "records"],
+    items: BIO.assets.map(a => ({
+      id: a.id, name: a.name, home: [a.kind], d: a,
+      text: [a.id, a.name, a.org, a.disease, a.area, stageLabel(a), sourceLabel(a), a.evidence, ref(a),
+        ...(a.ip || []), screenText(a)].join(" ").toLowerCase(),
+    })),
+    metrics: {
+      count: { tab: "Records", title: "Record count", of: () => 1, fmt: num, unit: "records", one: ["record", "records"] },
+      ip: { tab: "Patent references", title: "Patent references", of: i => i.d.ip?.length || 0, fmt: num,
+        unit: "references", one: ["reference", "references"], none: "no patent number captured" },
+    },
+    groups: {
+      source: { tab: "Evidence", path: i => i.home },
+      area: { tab: "Disease area", path: split(assetAreas) },
+      stage: { tab: "Reported status", path: split(assetStages) },
+      org: { tab: "Organization", path: i => [`org-${slug(i.d.org)}`] },
+      none: { tab: "Nothing", path: () => [] },
+    },
+    sorts: { size: ["Box size", -1], name: ["Name", 1], ip: ["Patent references", -1, i => i.d.ip?.length || 0] },
+    facets: [
+      { options: options(["listing", "Licensing", i => i.d.kind === "listing"], ["preclinical", "Preclinical", i => i.d.stage === "Preclinical"],
+        ["disclosure", "Programs ended", i => i.d.kind === "disclosure"], ["study", "Stopped studies", i => i.d.kind === "study"]) },
+      screenFacet("assets"),
+      { label: "Evidence", options: options(["patent", "Patent number listed", i => i.d.ip?.length],
+        ["sec", "SEC filing", i => i.d.kind === "disclosure"], ["nct", "Study ID", i => i.d.studies?.length]) },
+      { label: "Reported status", options: assetStages }, { label: "Disease area", options: assetAreas },
+      { label: "Organization", options: orgs },
+    ],
+    views: ["tree", "bar", "list"],
+  },
+  programs: {
+    tab: "FDA programs", title: "FDA programs", root: "All programs", noun: ["program", "programs"],
+    items: programs.map((p, order) => ({ id: p.id, name: p.name, home: [], d: p, order,
+      text: [p.id, p.name, p.type, p.stage, p.benefit, p.gate, p.limit, p.screen, timing(p), ...(p.dates || [])].join(" ").toLowerCase(),
+    })),
+    metrics: { count: { title: "Stage order", of: () => 1, fmt: num } },
+    groups: { none: { tab: "Nothing", path: () => [] } },
+    sorts: { size: ["Stage order", 1], name: ["Program", 1], assets: ["Assets", -1], drugs: ["Drugs", -1] },
+    facets: [
+      { options: options(["pilot", "Pilots", i => i.d.type === "Pilot"], ["designation", "Designations", i => i.d.type === "Designation"],
+        ["incentive", "Incentives", i => i.d.type === "Incentive"]) },
+      { label: "Related records", options: options(["has-assets", "Asset leads", i => i.d.assets], ["has-drugs", "Drug screens", i => i.d.drugs]) },
+      { label: "Timing", options: options(["dated", "Published dates", i => i.d.dates], ["undated", "No fixed date listed", i => !i.d.dates]) },
+    ],
+    views: ["list"],
   },
   vouchers: {
     tab: "Vouchers", title: "Priority Review Voucher Deals by", root: "All tracked deals", noun: ["deal", "deals"],
@@ -157,15 +246,15 @@ const VIEWS = {
 /* ---------- state and URL ---------- */
 const firstMetric = set => Object.keys(SETS[set].metrics)[0];
 const firstGroup = set => Object.keys(SETS[set].groups)[0];
-const fresh = set => ({ set, metric: firstMetric(set), by: firstGroup(set), on: [], view: "tree", path: [], q: "", country: "",
-  lo: SETS[set].range.min, hi: SETS[set].range.max, open: "", sort: "size", flip: false });
+const fresh = set => ({ set, metric: firstMetric(set), by: firstGroup(set), on: [], view: SETS[set].views[0], path: [], q: "", country: "",
+  lo: SETS[set].range?.min, hi: SETS[set].range?.max, open: "", sort: "size", flip: false });
 
 function readURL() {
   const p = new URLSearchParams(location.search);
-  const s = fresh(SETS[p.get("data")] ? p.get("data") : location.hash === "#ecosystem" ? "vouchers" : "drugs");
+  const s = fresh(Object.hasOwn(SETS, p.get("data")) ? p.get("data") : location.hash === "#ecosystem" ? "vouchers" : "drugs");
   const S = SETS[s.set], r = S.range;
-  if (S.metrics[p.get("size")]) s.metric = p.get("size");
-  if (S.groups[p.get("by")]) s.by = p.get("by");
+  if (Object.hasOwn(S.metrics, p.get("size"))) s.metric = p.get("size");
+  if (Object.hasOwn(S.groups, p.get("by"))) s.by = p.get("by");
   const known = S.facets.flatMap(f => f.options.map(o => o.key));
   s.on = known.filter(k => (p.get("only") || "").split(".").includes(k));
   const [, minus, sort] = /^(-?)(.*)$/.exec(p.get("sort") || "");
@@ -178,14 +267,14 @@ function readURL() {
   s.q = p.get("q") || "";
   s.country = S.items.some(i => i.d.countries?.includes(p.get("in"))) ? p.get("in") : "";
   const m = /^(\d+)-(\d+)$/.exec(p.get("range") || "");
-  if (m) { s.lo = clamp(+m[1], r.min, r.max); s.hi = clamp(+m[2], s.lo, r.max); }
+  if (m && r) { s.lo = clamp(+m[1], r.min, r.max); s.hi = clamp(+m[2], s.lo, r.max); }
   if (S.items.some(i => i.id === p.get("open"))) s.open = p.get("open");
   return s;
 }
 function toURL(s) {
   const d = fresh(s.set), p = new URLSearchParams();
   const put = (k, v, def) => v !== def && p.set(k, v);
-  put("data", s.set, "drugs"); put("size", s.metric, d.metric); put("by", s.by, d.by); put("only", s.on.join("."), ""); put("view", s.view, "tree");
+  put("data", s.set, "drugs"); put("size", s.metric, d.metric); put("by", s.by, d.by); put("only", s.on.join("."), ""); put("view", s.view, d.view);
   put("sort", (s.flip ? "-" : "") + s.sort, "size");
   put("path", s.path.join("."), ""); put("q", s.q.trim(), ""); put("in", s.country, "");
   put("range", `${s.lo}-${s.hi}`, `${d.lo}-${d.hi}`); put("open", s.open, "");
@@ -198,20 +287,30 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 let st = readURL();
 /* how: "push" adds a Back step, "replace" doesn't, "none" leaves the URL for later */
 function set(change, how = "push") {
-  st = { ...st, ...change };
+  if (change.set) { clearTimeout(typing); $("search").value = change.q || ""; $("list").scrollTop = 0; }
+  st = { ...st, open: "", ...change };
   if (change.by || change.set) regroup(st);
   if (how !== "none") {
     const url = toURL(st);
     if (url !== location.pathname + location.search) history[how === "push" ? "pushState" : "replaceState"](null, "", url);
   }
-  draw(true);
+  if (Object.keys(change).length === 1 && "open" in change) { hideTip(); drawPanel(); }
+  else draw(true);
 }
-addEventListener("popstate", () => { st = readURL(); $("search").value = st.q; draw(true); });
+addEventListener("popstate", () => set(readURL(), "none"));
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[data-browse]");
+  if (!link || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  history.pushState(null, "", link.href);
+  set(readURL(), "none");
+  if (!st.open) $("sets").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+});
 
 /* ---------- selection ---------- */
 const S = () => SETS[st.set];
 const M = () => S().metrics[st.metric];
-const inRange = i => i.bin >= st.lo && i.bin <= st.hi;
+const inRange = i => !S().range || (i.bin >= st.lo && i.bin <= st.hi);
 const inPath = i => st.path.every((k, n) => i.path[n] === k);
 /* does an item pass a facet, given the choices switched on? */
 const passes = (i, f, on = st.on) => {
@@ -219,8 +318,11 @@ const passes = (i, f, on = st.on) => {
   return !picked.length || (f.every ? picked.every(o => o.test(i)) : picked.some(o => o.test(i)));
 };
 function matching(skip) {                            // everything but the range and the zoom
-  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean), facets = S().facets.filter(f => f !== skip);
-  return S().items.filter(i => facets.every(f => passes(i, f)) && (!st.country || i.d.countries.includes(st.country)) && words.every(w => i.text.includes(w)));
+  const query = st.q.trim().toLowerCase(), words = query.split(/\s+/).filter(Boolean);
+  const facets = S().facets.filter(f => f !== skip);
+  const screen = programs.find(p => query === p.name.toLowerCase() || query === p.id);
+  return S().items.filter(i => facets.every(f => passes(i, f)) && (!st.country || i.d.countries.includes(st.country)) &&
+    (words.every(w => i.text.includes(w)) || (screen && i.d.screens?.includes(screen.id))));
 }
 const plural = (n, [one, many]) => `${num(n)} ${n === 1 ? one : many}`;
 const amount = (v, metric = M()) => metric.unit ? `${metric.fmt(v)} ${metric.unit}` : metric.fmt(v);
@@ -297,8 +399,20 @@ function layout(node, W, H) {
       c.font = w > 150 ? 13 : w > 90 ? 11 : 9;
       c.label = !roomy(n) ? "" : total.length * c.font * .6 > w - 10 ? d.label : total;
     } else {
-      const text = d.others ? (d.all ? `${d.others} ${S().noun[+(d.others > 1)]}` : `+${d.others} others`) : d.item.name;
+      const asset = st.set === "assets" && d.item?.d;
+      let text = d.others ? (d.all ? `${d.others} ${S().noun[+(d.others > 1)]}` : `+${d.others} others`) : d.item.name;
+      if (asset && w < 125 && text.includes(" / ")) {
+        const parts = text.split(" / ");
+        text = `${parts[0]} +${parts.length - 1}`;
+      }
       Object.assign(c, fit(text, w - 11.5, h - 8, d.others ? 11 : 14));
+      if (asset && w >= 140 && h >= 95) {
+        const max = Math.floor((w - 14) / 7.5), label = fit(text, w - 14, h - 52, 16);
+        if (label.font >= 12 && label.label === text) {
+          Object.assign(c, label);
+          c.detail = [cut(asset.org, max), cut(asset.disease, max)];
+        }
+      }
     }
     return c;
   });
@@ -353,7 +467,17 @@ function drawTree(node, animate) {
     .style("left", c => `${c.x}px`).style("top", c => `${c.y}px`)
     .style("width", c => `${c.w}px`).style("height", c => `${c.h}px`)
     .style("font-size", c => `${c.font}px`)
-    .each(function (c) { this.firstChild.textContent = c.label; this.firstChild.style.lineHeight = c.group ? `${HEAD - 1}px` : ""; });
+    .each(function (c) {
+      const label = this.firstChild;
+      // fit() measures whitespace breaks. An extra break after a hyphen can add a line.
+      label.textContent = st.set === "assets" ? c.label.replaceAll("-", "‑") : c.label;
+      label.style.lineHeight = c.group ? `${HEAD - 1}px` : "";
+      if (c.detail) {
+        const detail = document.createElement("small");
+        detail.textContent = c.detail.join("\n");
+        label.append(detail);
+      }
+    });
   const first = stage.querySelector(".cell:not(.base)");
   if (first) { first.tabIndex = 0; if (refocus && !stage.contains(document.activeElement)) first.focus({ preventScroll: true }); }
 }
@@ -418,18 +542,42 @@ async function drawMap(items) {
 
 /* ---------- list ---------- */
 function sorted(items) {
-  const key = sortKey(), dir = sortDir(key), of = key === "size" ? M().of : column(key)[2], miss = v => v == null || v === "";
+  const key = sortKey(), dir = sortDir(key), miss = v => v == null || v === "";
+  const of = key !== "size" ? column(key)[2] : st.set === "programs" ? i => i.order : M().of;
   return [...items].sort((a, b) => {
     const x = of(a), y = of(b);
     if (miss(x) || miss(y)) return miss(x) - miss(y) || a.name.localeCompare(b.name);
     return dir * (typeof x === "number" ? x - y : byName(x, y)) || a.name.localeCompare(b.name);
   });
 }
+function browse(key, p, text) {
+  const url = toURL({ ...fresh(key), view: "list", on: [`for-${p.id}`] });
+  return `<a data-browse href="${esc(url)}" aria-label="Review ${p[key]} ${key} for ${esc(p.name)}">${esc(text)}</a>`;
+}
+function listValue(i, [key, , of, right]) {
+  const v = of(i);
+  if (st.set === "programs") {
+    if (right) return v ? browse(key, i.d, num(v)) : "—";
+    if (key === "name") {
+      const warning = i.d.check?.status === "Found" ? "" : " · Recheck source";
+      return `<strong>${esc(v)}</strong><small>${esc(i.d.type)}${warning}</small>`;
+    }
+    if (key === "timing" && i.d.dates) {
+      const [label, date] = v.split(" · ");
+      return `<b>${esc(label)}</b>${date ? `<time>${esc(date)}</time>` : ""}`;
+    }
+    return esc(v);
+  }
+  if (st.set === "assets" && key === "kind") return `<span class="kind ${i.d.kind}">${esc(v)}</span>`;
+  return esc(right ? (v == null ? "—" : v.toLocaleString("en-US", { useGrouping: st.set === "drugs" })) : cut(v || "—", 90));
+}
 function drawList(items) {
   const cols = COLS[st.set], now = sortKey() === "size" ? { value: "price", count: "" }[st.metric] ?? st.metric : sortKey(), dir = sortDir(sortKey());
   $("listHead").innerHTML = `<tr>${cols.map(([k, label, , right]) => `<th class="${right ? "n" : ""}" aria-sort="${k !== now ? "none" : dir > 0 ? "ascending" : "descending"}"><button data-sort="${k}">${label}</button>${k === now ? (dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>`;
-  $("listRows").innerHTML = sorted(items).map(i => `<tr data-id="${esc(i.id)}" tabindex="0">${cols.map(([, , of, right]) =>
-    `<td class="${right ? "n" : ""}">${esc(right ? (of(i) == null ? "—" : of(i).toLocaleString("en-US", { useGrouping: st.set === "drugs" })) : cut(of(i) || "—", 90))}</td>`).join("")}</tr>`).join("");
+  $("list").setAttribute("aria-label", S().root);
+  $("listRows").innerHTML = sorted(items).map(i => `<tr data-id="${esc(i.id)}" tabindex="0">${cols.map(col =>
+    `<td class="${col[3] ? "n" : ""}" data-field="${col[0]}" data-label="${esc(col[1])}">${listValue(i, col)}</td>`).join("")}</tr>`).join("") ||
+    `<tr><td colspan="${cols.length}">No matches. <button id="clearList">Clear filters</button></td></tr>`;
 }
 $("listHead").addEventListener("click", e => {
   const k = e.target.dataset.sort; if (k == null) return;
@@ -441,7 +589,7 @@ $("listHead").addEventListener("click", e => {
 /* ---------- toolbar, breadcrumb, note ---------- */
 function drawTools() {
   const seg = (host, rows, now) => {
-    const html = rows.map(([k, label, icon]) => `<button data-k="${k}" aria-pressed="${[].concat(now).includes(k)}">${icon ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon}"/></svg>` : ""}${esc(label)}</button>`).join("");
+    const html = rows.map(([k, label, icon]) => `<button data-k="${k}" aria-pressed="${[].concat(now).includes(k)}"${icon ? ` title="${esc(label)}" aria-label="${esc(label)}"` : ""}>${icon ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon}"/></svg>` : ""}<span>${esc(label)}</span></button>`).join("");
     const keep = host.contains(document.activeElement) && document.activeElement.dataset.k;
     host.innerHTML = html;
     if (keep) host.querySelector(`[data-k="${keep}"]`)?.focus();
@@ -459,10 +607,20 @@ function drawTools() {
   const up = sortDir(sortKey()) > 0;
   $("flip").textContent = up ? "↑" : "↓";
   $("flip").setAttribute("aria-label", up ? "Lowest or A first. Reverse the order" : "Highest or Z first. Reverse the order");
-  $("title").innerHTML = `${S().title} <u>${esc(M().title)}</u>`;
+  const directory = st.set === "programs";
+  $("metrics").hidden = Object.keys(S().metrics).length === 1;
+  $("views").hidden = S().views.length === 1;
+  $("search").setAttribute("aria-label", `Search ${S().tab}`);
+  $("search").placeholder = st.set === "programs" ? "Search programs" : "Search";
+  $("search").title = st.set === "assets" ? "Search names, conditions, institutions, patents or NCT IDs" : `Search ${S().tab}`;
+  $("title").innerHTML = `${S().title} <u>${directory ? "and deadlines" : esc(M().title)}</u>`;
 }
 const choose = (id, change) => $(id).addEventListener("click", e => { const k = e.target.closest("button")?.dataset.k; if (k) change(k); });
-choose("sets", k => { $("search").value = ""; set({ ...fresh(k), view: SETS[k].views.includes(st.view) ? st.view : "tree" }); });
+choose("sets", k => {
+  const next = fresh(k);
+  if (st.set !== "programs" && SETS[k].views.includes(st.view)) next.view = st.view;
+  set(next);
+});
 choose("metrics", metric => set({ metric }));
 choose("filters", k => { const quick = S().facets[0]; k === "all" ? set({ on: st.on.filter(x => !quick.options.some(o => o.key === x)) }) : toggle(k); });
 /* switch one choice on or off, keeping the order the facets list them in */
@@ -505,10 +663,16 @@ function drawLine(items, node) {
   const chip = st.country ? `<button class="chip" id="uncountry" aria-label="Clear country">Approved in ${esc(st.country)} ✕</button>` : "";
   const extra = S().facets.slice(1).flatMap(f => f.options).filter(o => st.on.includes(o.key))
     .map(o => `<button class="chip" data-off="${o.key}" aria-label="Remove filter: ${esc(o.label)}">${esc(o.label)} ✕</button>`).join("");
-  const shown = `${plural(items.length, S().noun)}${st.set === "drugs" ? " approved abroad, never in the US" : ", from filings and seller disclosures"}`;
+  const shown = plural(items.length, S().noun) + {
+    drugs: " approved abroad, never in the US", vouchers: ", from filings and seller disclosures",
+    assets: " · rights unverified", programs: " · select a program for criteria or a count for records",
+  }[st.set];
   $("crumbs").innerHTML = (st.path.length
     ? crumbs.map(([label, p], n) => n < crumbs.length - 1 ? `<button data-path="${p.join(".")}">${esc(label)}</button><span class="sep">›</span>` : `<span aria-current="true">${esc(label)}</span>`).join("")
     : esc(shown)) + extra + chip;
+  const activeScreens = programs.filter(p => st.on.includes(`for-${p.id}`));
+  $("screenInfo").hidden = !activeScreens.length;
+  $("screenInfo").innerHTML = activeScreens.map(p => `<div>${programLink(p)} ${esc(p.screen)}</div>`).join("");
   const notes = [];
   if (st.view === "tree" || st.view === "bar") {
     const zero = items.filter(i => !M().of(i)).length;
@@ -516,8 +680,21 @@ function drawLine(items, node) {
     const top = d3.greatest(items, i => M().of(i));
     if (top && node && items.length > 9 && M().of(top) > .3 * node.value) notes.push(`${top.name} alone is ${pct(M().of(top) / node.value)}`);
   }
+  if (st.set === "programs") notes.push("Counts are for review, not eligibility");
+  if (st.set === "assets" && BIO.registry.stale) notes.push(`Study refresh failed. Showing ${BIO.registry.as_of} data`);
   if (st.view === "map") notes.push("Pick a country to see its drugs");
   $("note").textContent = notes.join(". ");
+  const context = $("context");
+  context.hidden = !["assets", "programs"].includes(st.set);
+  if (st.set === "assets") {
+    const legend = ["listing", "disclosure", "study"].map(kind => {
+      const n = items.filter(i => i.d.kind === kind).length;
+      return `<span class="kind ${kind}">${GROUPS[kind]} · ${n}</span>`;
+    }).join("");
+    context.innerHTML = legend + `<span>${st.metric === "ip" ? "References are not patent families or proof of rights." : "A stopped study does not mean development ended."}</span>`;
+  } else if (st.set === "programs") {
+    context.textContent = `Reviewed ${BIO.reviewed}. Searches may overlap. Check the official sources for changes.`;
+  }
 }
 $("crumbs").addEventListener("click", e => {
   if (e.target.id === "uncountry") return set({ country: "" });
@@ -527,6 +704,8 @@ $("crumbs").addEventListener("click", e => {
 
 /* ---------- range brush ---------- */
 function drawRange(items) {
+  $("range").hidden = !S().range;
+  if (!S().range) return;
   const r = S().range, bins = d3.range(r.min, r.max + 1), w = 100 / bins.length;
   const sums = new Map(bins.map(b => [b, Object.fromEntries(r.stack.map(([k]) => [k, 0]))]));
   for (const i of items) if (sums.has(i.bin)) sums.get(i.bin)[r.group(i)] += r.of(i);
@@ -592,6 +771,7 @@ function tipHTML(c) {
   inside.forEach((_, n) => { const g = at(whole, inside.slice(0, n + 1)); if (g?.value && g.value !== shown.value) rows.push([pct(d.value / g.value), `of ${g.label}`]); });
   if (d.kids) rows.push([num(d.n), S().noun[+(d.n !== 1)]]);
   const more = !item ? "" : st.set === "drugs" ? [item.path.includes(item.home[0]) ? "" : GROUPS[item.home[0]], cut(disease(item.d), 110), flags(item.d).join(", ")].filter(Boolean).map(esc).join("<br>")
+    : st.set === "assets" ? [sourceLabel(item.d), item.d.org, item.d.disease, stageLabel(item.d)].map(esc).join("<br>")
     : [item.d.disease, `${item.d.year}, ${item.pending ? "signed, not closed" : "closed"}`].filter(Boolean).map(esc).join("<br>");
   return `<strong>${esc(name)}</strong><em>${big}${unit ? `<small>${unit}</small>` : ""}</em>${rows.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}${more ? `<p>${more}</p>` : ""}`;
 }
@@ -640,7 +820,12 @@ $("stage").addEventListener("keydown", e => {
   const el = next && $("stage").querySelector(`[data-id="${CSS.escape(next.id)}"]`);
   if (el) { e.target.tabIndex = -1; el.tabIndex = 0; el.focus(); }
 });
-const rowPick = e => { const id = e.target.closest("tr")?.dataset.id; if (id) set({ open: id }); };
+const rowPick = e => {
+  if (e.target.id === "clearList") return reset();
+  if (e.target.closest("a")) return;
+  const id = e.target.closest("tr")?.dataset.id;
+  if (id) set({ open: id });
+};
 $("listRows").addEventListener("click", rowPick);
 $("listRows").addEventListener("keydown", e => { if (e.key === "Enter") rowPick(e); });
 addEventListener("keydown", e => {
@@ -663,24 +848,67 @@ const STATUS = { PASS: "Pass", FAIL: "Fail", HUMAN: "Review", UNKNOWN: "Unknown"
 let opener = null;
 function drawPanel() {
   const panel = $("panel"), item = S().items.find(i => i.id === st.open), was = panel.dataset.id || "";
-  if ((item?.id || "") === was) return;
-  panel.dataset.id = item?.id || "";
+  const key = item ? `${st.set}:${item.id}` : "";
+  if (key === was) return;
+  panel.dataset.id = key;
   panel.classList.toggle("open", !!item);
   panel.inert = !item;
   if (!item) { if (opener?.isConnected) opener.focus({ preventScroll: true }); opener = null; return; }
   if (!was) opener = document.activeElement;
-  panel.innerHTML = `<button class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>${st.set === "drugs" ? drugHTML(item) : dealHTML(item)}`;
+  panel.innerHTML = `<button class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>${({ drugs: drugHTML, vouchers: dealHTML, assets: assetHTML, programs: programHTML })[st.set](item)}`;
   panel.scrollTop = 0;
   panel.querySelector(".close").focus({ preventScroll: true });
 }
 $("panel").addEventListener("click", e => { if (e.target.closest(".close")) set({ open: "" }); });
 
 const facts = rows => rows.filter(([, v]) => v).map(([k, v]) => `<div class="fact"><span>${k}</span><div>${esc(v)}</div></div>`).join("");
+const sourceLink = (label, url) => `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`;
+const programLink = (p, label) => `<a data-browse href="${esc(toURL({ ...fresh('programs'), open: p.id }))}">${esc(label || screenName(p))}</a>`;
+function screensHTML(item) {
+  const matches = linked(item);
+  return matches.length ? `<h3>FDA screens to review</h3><div class="links">${matches.map(p => programLink(p)).join("")}</div>
+    <p class="fine">These links explain why this record surfaced. They do not establish eligibility.</p>` : "";
+}
+function assetHTML(item) {
+  const a = item.d, study = a.kind === "study", listing = a.kind === "listing";
+  const caution = listing ? "The stage is what the listing reports. Verify later human use, patent status, ownership and licensing terms with the office. No §529 check has been run."
+    : study ? "This is the sponsor’s registry explanation, not an independent finding. Other factors may apply. A stopped study does not establish a failed or discontinued program. Interventions may include comparators."
+    : "The company disclosed an end to development at that time. Check subsequent activity, rights and the underlying evidence before drawing conclusions.";
+  const sources = [sourceLink(listing ? "Licensing office" : study ? a.id.toUpperCase() : "SEC filing", a.url)];
+  if (!study) for (const id of a.studies || []) sources.push(sourceLink(id, `https://clinicaltrials.gov/study/${id}`));
+  for (const id of a.ip || []) sources.push(sourceLink(id, `https://patents.google.com/?q=${encodeURIComponent(id)}`));
+  return `<h2 id="panelName">${esc(a.name)}</h2><p class="where">${esc(sourceLabel(a))} · ${esc(a.org)}</p>
+    <h3>${study ? "Why the study stopped" : listing ? "What the listing reports" : "Company decision"}</h3>
+    <p>${study ? `“${esc(a.evidence)}”` : esc(a.evidence)}</p>
+    ${facts([["Condition", a.disease], ["Status", stageLabel(a)], [stamp(a), recordDate(a)],
+      [listing ? "Docket" : "Study ID", ref(a)], ["Patent references", listing && !a.ip.length ? "None captured" : ""]])}
+    <div class="links">${sources.join("")}</div>
+    <p class="fine">${caution} Rights availability is unknown.</p>
+    ${screensHTML(item)}
+    <p class="fine">${study ? `ClinicalTrials.gov snapshot ${esc(BIO.registry.as_of)}. The update date is not the stop date.` : `Source reviewed ${esc(BIO.reviewed)}.`}</p>`;
+}
+function programHTML(item) {
+  const p = item.d, check = p.check;
+  const status = check?.status === "Found" ? "Source text found" : check?.status || "Not checked";
+  const when = p.id === "rdea" ? `Proposal cutoffs: ${p.dates.join(", ")}.` : "";
+  const searches = ["assets", "drugs"].filter(k => p[k]).map(k => browse(k, p, plural(p[k], SETS[k].noun) + (k === "assets" ? " in Assets" : "") + " →"));
+  return `<h2 id="panelName">${esc(p.name)}</h2><p class="where">${esc(p.type)} · ${esc(p.stage)}</p>
+    <p class="deadline">${esc(timing(p))}</p>
+    <p>${esc(p.benefit)}</p>
+    <h3>${p.id === "expedited-ind" ? "Watchlist only · intake closed" : "Related searches"}</h3>
+    <div class="links browse">${searches.join("") || "No records in this sample"}</div><p>${esc(p.screen)}</p>
+    <h3>What FDA looks for</h3><p>${esc(p.gate)}</p>
+    <h3>Limits and timing</h3><p>${esc(when)} ${esc(p.limit)}</p>
+    <div class="links">${sourceLink(p.id === "prv" ? "US Code §360ff" : "FDA program", p.url)}${p.schedule ? sourceLink("FDA schedule", p.schedule) : ""}
+      ${p.id === "prv" ? `<a data-browse href="${esc(toURL({ ...fresh('vouchers'), on: ['RPD'] }))}">Rare pediatric voucher deals →</a>` : ""}</div>
+    <p class="fine">Reviewed ${esc(BIO.reviewed)}. ${esc(status)}${check ? ` · ${esc(check.attempted)}` : ""}. Automated checks look for text, not rule changes. Confirm with the source.</p>`;
+}
 function drugHTML(item) {
   const c = item.d, q = encodeURIComponent(c.name), tags = flags(c), crl = c.crl;
   const say = s => s.charAt(0).toUpperCase() + s.slice(1);
   return `<h2 id="panelName">${esc(c.name)}</h2><p class="where">${esc(item.home.map(k => GROUPS[k]).join(" › "))}</p>
     ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    ${screensHTML(item)}
     <h3>§529 screen${c.elig ? `: ${esc(VERDICT[c.elig.verdict] || c.elig.verdict.replace(/_/g, " ").toLowerCase())}` : ""}</h3>
     ${(c.elig?.criteria || []).map(r => `<div class="crit"><span class="${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><div>${esc(say(r.key.replace(/_/g, " ").replace(/\bus\b/, "US")))}<p>${esc(r.note)} <cite>${esc(r.citation)}</cite></p></div></div>`).join("") || "<p>No assessment.</p>"}
     <h3>Facts and signals</h3>
@@ -694,6 +922,7 @@ function drugHTML(item) {
       ["EU orphan", c.eu_orphan && `${c.eu_orphan.status}: ${c.eu_orphan.use}`],
       ["US filing", crl ? [crl.kind, crl.application, crl.date].filter(Boolean).join(", ") : "no refusal found (letters since 2024; older ones added by hand)"],
       ["Studied for", c.chembl.join("; ")],
+      ["ChEMBL peak", c.max_phase ? `Phase ${c.max_phase} across all recorded indications` : "Not recorded"],
       ["ATC codes", c.codes.join(", ")],
       ["Research", `${c.pubmed == null ? "unknown" : num(c.pubmed)} papers in a rare or pediatric context, ${c.trials == null ? "unknown" : num(c.trials)} trials`],
       ["Notes", c.flags.join(" ")],
@@ -706,6 +935,7 @@ function dealHTML(item) {
   const p = item.d;
   return `<h2 id="panelName">${esc(item.name)}</h2><p class="where">${esc(GROUPS[p.type])} voucher</p>
     <h3>Deal</h3>${facts([["Disclosed value", usd(p.price)], ["Year", p.year], ["Status", item.pending ? "signed, not closed" : "closed"], ["Voucher earned for", p.disease]])}
+    ${p.type === "RPD" ? `<div class="links">${programLink(programs.find(p => p.id === "prv"), "PRV rules and award cutoff")}</div>` : ""}
     <p class="fine">From filings and seller disclosures, kept by hand and incomplete. Reviewed through ${esc(BIO.market_as_of)}.</p>`;
 }
 
@@ -720,7 +950,16 @@ $("share").addEventListener("click", async () => {
 });
 $("download").addEventListener("click", () => {
   const items = sorted(current()), cell = v => { v = String(v ?? ""); if (/^[=+@-]/.test(v)) v = `'${v}`; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-  const csv = [COLS[st.set].map(c => c[1]), ...items.map(i => COLS[st.set].map(c => c[2](i)))].map(r => r.map(cell).join(",")).join("\n");
+  const screens = ["FDA screens (review only)", i => linked(i).map(screenName).join("; ")];
+  const extra = {
+    drugs: [["Highest ChEMBL phase (any use)", i => i.d.max_phase], screens],
+    assets: [["Date type", i => stamp(i.d)], ["Date", i => recordDate(i.d)], ["Patent numbers", i => i.d.ip?.join("; ")],
+      ["Source evidence", i => i.d.evidence], ["Source URL", i => i.d.url], ["Rights", () => "Unverified"], screens],
+    programs: [["Type", i => i.d.type], ["Published dates", i => i.d.dates?.join("; ")], ["Criteria", i => i.d.gate],
+      ["Limits", i => i.d.limit], ["Screen (not eligibility)", i => i.d.screen], ["Source URL", i => i.d.url], ["Schedule", i => i.d.schedule], ["Reviewed", () => BIO.reviewed]],
+  };
+  const cols = [...COLS[st.set].map(([, title, get]) => [title, get]), ...(extra[st.set] || [])];
+  const csv = [cols.map(c => c[0]), ...items.map(i => cols.map(c => c[1](i)))].map(r => r.map(cell).join(",")).join("\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `raredisease-${st.set}.csv` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(`${plural(items.length, S().noun)} downloaded`);
@@ -747,7 +986,7 @@ function draw(animate) {
   else drawTree(node, animate);
   drawPanel();
 }
-$("fresh").textContent = `Drug data built ${BIO.generated}. Voucher deals reviewed through ${BIO.market_as_of}.`;
+$("fresh").textContent = `Drug data built ${BIO.generated}. Voucher deals reviewed through ${BIO.market_as_of}. Listings, filings and FDA programs reviewed ${BIO.reviewed}. Study snapshot ${BIO.registry.as_of}${BIO.registry.stale ? " (refresh failed)" : ""}.`;
 draw(false);
 let size = "";
 new ResizeObserver(([e]) => {

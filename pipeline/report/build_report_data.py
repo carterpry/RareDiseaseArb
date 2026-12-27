@@ -117,8 +117,52 @@ def subgroup_label(name):
     return name[:1] + name[1:].lower()
 
 
+def drug_screens(c):
+    """Loose leads for manual review. Do not modify the separate §529 verdict."""
+    screens = []
+    if c['orphan'] or c['eu_orphan'] or (c['orpha'] or {}).get('rarity') == 'rare':
+        screens.append('orphan')
+        if c['trials']:
+            screens.append('rdea')
+        if c['trials'] or c['pubmed'] or c['max_phase']:
+            screens.append('fast-track')
+        if (c['max_phase'] or 0) >= 2:
+            screens.append('breakthrough')
+        if (c['max_phase'] or 0) >= 3:
+            screens.append('priority-review')
+    if any(r['key'] == 'no_prior_us_active_moiety' and r['status'] == 'PASS'
+           for r in (c['elig'] or {}).get('criteria', [])):
+        screens.append('prv')
+    return screens
+
+
+def opportunities(catalog, watch):
+    """Count dockets, issuer decisions and remaining studies, not unique molecules."""
+    registry = watch['registry']
+    assets, covered = [], set()
+    for row in catalog['listings']:
+        screens = [] if row.get('broad') else ['orphan']
+        if row['stage'] == 'Preclinical':
+            screens += ['expedited-ind', 'fast-track']
+        assets.append(dict(row, kind='listing', screens=screens))
+    for row in catalog['disclosures']:
+        covered.update(row['studies'])
+        assets.append(dict(row, kind='disclosure', stage='Program ended', screens=['orphan', 'rdea']))
+    for row in registry['rows']:
+        nct = row['id'].upper()
+        if nct not in covered:
+            assets.append(dict(row, kind='study', stage=row['status'], studies=[nct], screens=['orphan', 'rdea']))
+    programs = [dict(p, check=watch['checks'].get(p['id'])) for p in catalog['programs']]
+    return {'assets': assets, 'programs': programs, 'reviewed': catalog['reviewed'],
+            'registry': {'as_of': registry['as_of'], 'stale': registry['stale']}}
+
+
 def main():
     d = json.load(open(SUMMARY))
+    with open(os.path.join(HERE, 'opportunities.json')) as f:
+        catalog = json.load(f)
+    with open(os.path.join(HERE, '..', 'data', 'out', 'lead_watch.json')) as f:
+        watch = json.load(f)
     cands = d["candidates"]
     atc = json.load(open(ATC))
     f = d["funnel"]
@@ -162,6 +206,7 @@ def main():
             "orphan": c.get("orphan", False), "fs": c.get("foreign_status", ""),
             "area": c.get("area", ""), "ind": c.get("indication", ""),
             "disease": disease, "chembl": chembl,
+            "max_phase": max((x.get('phase') or 0 for x in c.get('chembl') or []), default=0) or None,
             "atc": code, "codes": codes, "cat": code[:1], "sub": code[:3],
             "countries": [k.replace(" (Northern Ireland)", " (NI)") for k in c.get("countries") or []],
             "pubmed": c.get("pubmed"), "trials": c.get("trials"),
@@ -174,8 +219,11 @@ def main():
             "unii": c.get("unii", ""),
         }
     shortlist = [pack(c) for c in cands]
+    for c in shortlist:
+        c['screens'] = drug_screens(c)
 
     payload = {
+        **opportunities(catalog, watch),
         "generated": d.get("generated", ""),
         "snapshot": d.get("snapshot", ""),
         "market_as_of": "2026-12-27",

@@ -1,0 +1,148 @@
+{
+  "reviewed": "2026-12-27",
+  "listings": [
+    {
+      "id": "s21-376", "name": "Timothy syndrome ASO", "org": "Stanford", "disease": "Timothy syndrome", "area": "Neurology",
+      "stage": "Preclinical", "evidence": "Stanford reports laboratory and transplant model data. Check whether the exact candidate has since entered human studies.",
+      "ip": ["US20240150759"], "url": "https://techfinder.stanford.edu/technology/treatment-timothy-syndrome-using-antisense-oligonucleotide"
+    },
+    {
+      "id": "s23-278", "name": "Ciliopathy therapies", "org": "Stanford", "disease": "Ciliopathies", "area": "Metabolic & other",
+      "stage": "Preclinical", "evidence": "The listing describes two approaches at the preclinical stage. Ask which rights cover each approach separately.",
+      "ip": [], "url": "https://techfinder.stanford.edu/technology/using-gene-therapy-and-metabolite-supplementation-treat-ciliopathies"
+    },
+    {
+      "id": "s21-197", "name": "Polycythemia vera editing", "org": "Stanford", "disease": "Polycythemia vera", "area": "Blood disorders",
+      "stage": "Preclinical", "evidence": "The licensing office reports proof of concept in cells. It lists both international and US applications.",
+      "ip": ["WO2023060059", "US20240382528"], "url": "https://techfinder.stanford.edu/technology/correction-polycythemia-vera-crispraav6-genome-editing"
+    },
+    {
+      "id": "s15-007", "name": "Duchenne adjunct", "org": "Stanford", "disease": "Duchenne muscular dystrophy", "area": "Neurology",
+      "stage": "Preclinical", "evidence": "Stanford reports animal research and a US grant. The proposed use is alongside another therapy, so separate rights may be needed.",
+      "ip": ["US10543260", "US20170021000"], "url": "https://techfinder.stanford.edu/technology/method-improve-effectiveness-gene-therapy-duchenne-muscular-dystrophy"
+    },
+    {
+      "id": "s16-009", "broad": true, "name": "Neural stem cell platform", "org": "Stanford", "disease": "Genetic diseases of the central nervous system", "area": "Neurology",
+      "stage": "Unverified", "evidence": "Stanford lists a platform, not one defined development candidate. Confirm the intended indication and current stage before comparing programs.",
+      "ip": ["WO2017180926", "US20170298348", "US20230250423"], "url": "https://techfinder.stanford.edu/technology/genome-editing-human-neuronal-stem-cells-nscs-treat-genetic-diseases-cns-neural-injury"
+    },
+    {
+      "id": "s14-396", "name": "Nucleotide repeat compounds", "org": "Stanford", "disease": "Huntington’s disease and other repeat disorders", "area": "Neurology",
+      "stage": "Preclinical", "evidence": "The office reports cell studies and an issued US patent. Check rights across the listed patent families rather than counting publications as separate assets.",
+      "ip": ["US10675293", "WO2016196012", "WO2018236910", "US20180064744", "US20200147069"], "url": "https://techfinder.stanford.edu/technology/small-molecule-compounds-potential-therapies-nucleotide-repeat-diseases"
+    },
+    {
+      "id": "s25-471", "name": "HTT chaperone biologics", "org": "Stanford", "disease": "Huntington’s disease and other ataxias", "area": "Neurology",
+      "stage": "Preclinical", "evidence": "The docket lists in vitro research. Ask the licensing office about filed IP and any field restrictions.",
+      "ip": [], "url": "https://techfinder.stanford.edu/technology/chaperone-inspired-biologics-suppression-htt-aggregation-and-toxicity"
+    },
+    {
+      "id": "s25-431", "broad": true, "name": "Down syndrome ASOs", "org": "Stanford", "disease": "Down syndrome and tauopathies", "area": "Neurology",
+      "stage": "Preclinical", "evidence": "The listing reports preclinical research for multiple indications. A broad platform listing does not establish a rare indication.",
+      "ip": [], "url": "https://techfinder.stanford.edu/technology/antisense-oligonucleotides-down-syndrome-and-tauopathies"
+    },
+    {
+      "id": "s21-175", "name": "Alpha-thalassemia editing", "org": "Stanford", "disease": "Alpha-thalassemia", "area": "Blood disorders",
+      "stage": "Preclinical", "evidence": "Stanford describes cell-based research. The listing cites a US publication and an international publication.",
+      "ip": ["WO2023028469", "US20250127927"], "url": "https://techfinder.stanford.edu/technology/potential-curative-treatment-alpha-thalassemia-using-crispr-mediated-genome-editing"
+    },
+    {
+      "id": "s20-197", "broad": true, "name": "Anti-CD22 antibody", "org": "Stanford", "disease": "Lysosomal storage disorders and neurodegenerative diseases", "area": "Metabolic & other",
+      "stage": "Unverified", "evidence": "The docket covers multiple disease areas. Confirm which indication and which antibody the IP protects before assigning a stage.",
+      "ip": ["WO2021236577", "US20230174668"], "url": "https://techfinder.stanford.edu/technology/therapeutic-anti-cd22-antibody-treating-lysosomal-storage-disorders-and"
+    },
+    {
+      "id": "umn-2024-262", "name": "FAK activators", "org": "University of Minnesota", "disease": "Osteopetrosis and fibrodysplasia ossificans progressiva (FOP)", "area": "Bone disorders",
+      "stage": "Preclinical", "evidence": "Minnesota lists experimental proof of concept (TRL 3) and a published international application. Check national filings and field availability.",
+      "ip": ["WO2026136394"], "url": "https://license.umn.edu/product/small-molecule-fak-activators-to-restore-bone-resorption-in-high-bone-mass-disorders"
+    },
+    {
+      "id": "tab-3559", "name": "GALK inhibitors", "org": "NIH / NCATS", "disease": "Galactosemia", "area": "Metabolic & other",
+      "stage": "Unverified", "evidence": "NIH lists a licensing contact for invention E-235-2017-0. Confirm the scope of rights and development status with NCATS.",
+      "ip": [], "url": "https://www.techtransfer.nih.gov/tech/tab-3559"
+    },
+    {
+      "id": "tab-3658", "name": "RXFP2 agonists", "org": "NIH / NCATS", "disease": "Osteogenesis imperfecta and other bone disorders", "area": "Bone disorders",
+      "stage": "Preclinical", "evidence": "NCATS reports laboratory work and seeks licensing or co-development partners. NIH marks provisional 63/308,768 expired. Verify any subsequent filings.",
+      "ip": [], "url": "https://www.techtransfer.nih.gov/tech/tab-3658"
+    }
+  ],
+  "disclosures": [
+    {
+      "id": "serpinpc", "name": "SerpinPC", "org": "Centessa / ApcinteX", "disease": "Hemophilia B", "area": "Blood disorders", "date": "2024-11-12",
+      "evidence": "Centessa announced the end of global clinical development, citing a shift in capital allocation, an interim analysis and competition. This was not solely a financing decision.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1847903/000184790326000025/R17.htm", "studies": ["NCT05789524", "NCT05789537", "NCT06568302"]
+    },
+    {
+      "id": "sage-718", "name": "Dalzanemdor (SAGE-718)", "org": "Sage Therapeutics", "disease": "Huntington’s disease", "area": "Neurology", "date": "2024-11-20",
+      "evidence": "Sage reported a missed primary endpoint in DIMENSION and no plans for further development. The filing explains more than the registry’s company-decision label.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1597553/000119312524262103/d873020dex991.htm", "studies": ["NCT05655520"]
+    }
+  ],
+  "programs": [
+    {
+      "id": "expedited-ind", "name": "Expedited IND pilot", "type": "Pilot", "stage": "Before first human use", "dates": ["2026-10-30"],
+      "benefit": "Earlier FDA feedback on parts of the IND before the formal submission.",
+      "gate": "FDA prioritized new molecular entities without established clinical experience, a US first-in-human study and a qualified research partner. FDA discourages prior-use ingredients. A new formulation or first US use is not the same as first human use.",
+      "limit": "FDA selected nine sponsor–institution pairs on December 18, 2026. No new round is assumed. This is not marketing approval or a voucher.",
+      "screen": "Licensing records reporting preclinical work only. Check prior human exposure independently. The foreign-authorized drug list and stopped studies are not first-in-human leads.",
+      "marker": "The FDA Selects Participants for Expedited IND Pilot Program",
+      "url": "https://www.fda.gov/industry/fda-actions-accelerate-and-modernize-early-and-late-stage-clinical-development/fda-expedited-investigational-new-drug-ind-pilot-program"
+    },
+    {
+      "id": "rdea", "name": "Rare Disease Endpoint Advancement", "type": "Pilot", "stage": "Development", "dates": ["2026-12-31", "2027-03-31", "2027-06-30"],
+      "benefit": "Work with FDA on a novel efficacy endpoint for a rare disease.",
+      "gate": "Normally requires an active pre-IND or IND and a novel efficacy endpoint. FDA lists limited exceptions, including natural history studies. Selection and a disclosure agreement are required.",
+      "limit": "Quarterly review through June 30, 2027. The dates are proposal cutoffs, not approvals or reserved places.",
+      "screen": "Rare-disease signals with a registry record. Neither an active IND nor a novel endpoint is established. Stopped studies are historical context, not active applications.",
+      "marker": "RDEA Proposal Eligibility Criteria",
+      "url": "https://www.fda.gov/drugs/development-resources/rare-disease-endpoint-advancement-pilot-program",
+      "schedule": "https://www.fda.gov/drugs/development-resources/submission-deadlines-and-process-rare-disease-endpoint-advancement-pilot-program"
+    },
+    {
+      "id": "orphan", "name": "Orphan drug designation", "type": "Incentive", "stage": "Development",
+      "benefit": "Potential fee relief, tax credits and seven years of market exclusivity after approval.",
+      "gate": "Requires a sponsor request and a qualifying rare disease or condition. Check US prevalence and the specific drug–indication pair.",
+      "limit": "Foreign orphan status is not US designation. Designation alone confers neither approval nor exclusivity.",
+      "screen": "Orphanet rarity or orphan records for drugs, and named disease leads in the licensing and industry sample. Confirm the exact use and US population.",
+      "marker": "Potential seven years of market exclusivity",
+      "url": "https://www.fda.gov/industry/medical-products-rare-diseases-and-conditions/designating-orphan-product-drugs-and-biological-products"
+    },
+    {
+      "id": "fast-track", "name": "Fast Track", "type": "Designation", "stage": "Development",
+      "benefit": "More frequent FDA contact and the possibility of rolling review.",
+      "gate": "The product must address a serious condition and show potential to meet an unmet medical need.",
+      "limit": "Neither an early research result nor a rare-disease listing establishes unmet need or guarantees faster approval.",
+      "screen": "Preclinical listings and rare-disease drug records with a trial, rare or pediatric paper, or ChEMBL phase signal. Compare current options before treating the need as unmet.",
+      "marker": "Rolling Review",
+      "url": "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/fast-track"
+    },
+    {
+      "id": "breakthrough", "name": "Breakthrough Therapy", "type": "Designation", "stage": "Clinical evidence",
+      "benefit": "Intensive FDA guidance plus Fast Track features.",
+      "gate": "A serious condition and preliminary clinical evidence of a potential substantial improvement over available therapy on a clinically significant endpoint.",
+      "limit": "A trial registration, phase or publication count says nothing about the direction or size of an effect.",
+      "screen": "Rare-disease drug signals with a Phase 2 or later ChEMBL record. The phase can be for another indication. Confirm results for the intended use.",
+      "marker": "preliminary clinical evidence",
+      "url": "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/breakthrough-therapy"
+    },
+    {
+      "id": "priority-review", "name": "Priority Review", "type": "Designation", "stage": "Marketing application",
+      "benefit": "FDA aims to act in six months rather than ten under standard review.",
+      "gate": "If approved, the application would offer a significant improvement in safety or effectiveness for a serious condition.",
+      "limit": "This changes the review goal, not the approval standard. A review designation is not a transferable voucher.",
+      "screen": "Rare-disease signals with Phase 3 or later ChEMBL records. Confirm indication, comparative evidence and filing readiness separately.",
+      "marker": "6 months",
+      "url": "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/priority-review"
+    },
+    {
+      "id": "prv", "name": "Rare pediatric disease voucher", "type": "Incentive", "stage": "Approval", "dates": ["2029-09-30"],
+      "benefit": "A transferable priority review voucher upon qualifying approval under §529.",
+      "gate": "Prior US approval, the application pathway, disease severity and age distribution, pediatric data, the original indication and priority review all matter. See the drug’s §529 checklist.",
+      "limit": "September 30, 2029 is the statutory last award date, not a filing deadline. A voucher is not guaranteed.",
+      "screen": "Foreign-authorized drugs that passed the prior US active-moiety check. The licensing and study leads have not passed this screen.",
+      "marker": "after September 30, 2029",
+      "url": "https://uscode.house.gov/us/usc/t21/s360ff/"
+    }
+  ]
+}

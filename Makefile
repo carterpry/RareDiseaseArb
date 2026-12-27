@@ -13,17 +13,21 @@
 #   make test      offline accuracy harness (fast, no data/network)
 #   make test-real accuracy harness against the real data files
 #   make check     data-integrity assertions against summary.json
-#   make all       fetch -> pipeline -> enrich -> ui -> report  (no deploy)
+#   make watch     update the industry study snapshot + check program sources
+#   make all       pipeline -> enrich -> watch -> ui -> report  (no deploy)
 #   make refresh   all + check + deploy
 
 PY := python3
 PIPE := pipeline
 PROJECT := rarediseasearb
 
-.PHONY: deps fetch pipeline enrich ui report site deploy test test-real check all refresh clean
+.PHONY: deps fetch pipeline enrich watch ui report site deploy test test-real check all refresh clean
 
 deps:
 	$(PY) -m pip install -r $(PIPE)/requirements.txt
+
+watch:
+	$(PY) $(PIPE)/lead_watch.py
 
 fetch:
 	$(PY) $(PIPE)/fetch.py
@@ -50,6 +54,7 @@ deploy:
 
 test:
 	$(PY) $(PIPE)/test_accuracy.py
+	$(PY) $(PIPE)/test_lead_watch.py
 
 test-real:
 	$(PY) $(PIPE)/test_accuracy.py --real
@@ -57,7 +62,7 @@ test-real:
 check:
 	$(PY) $(PIPE)/test_data_integrity.py
 
-all: pipeline enrich ui report
+all: pipeline enrich watch ui report
 
 refresh: fetch all check deploy
 
