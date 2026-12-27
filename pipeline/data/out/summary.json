@@ -1,44 +1,44 @@
 {
- "generated": "2026-11-19",
- "snapshot": "UNII 4Aug2026 \u00b7 Drugs@FDA 19 Nov 2026 \u00b7 Orange Book 19 Nov 2026 \u00b7 EMA 19 Nov 2026 \u00b7 Health Canada 19 Nov 2026 \u00b7 Swissmedic 19 Nov 2026 \u00b7 PMDA 19 Nov 2026 \u00b7 GSRS relationship graph",
+ "generated": "2026-12-27",
+ "snapshot": "UNII 4Aug2026 \u00b7 Drugs@FDA 27 Dec 2026 \u00b7 Orange Book 27 Dec 2026 \u00b7 EMA 27 Dec 2026 \u00b7 Health Canada 27 Dec 2026 \u00b7 Swissmedic 27 Dec 2026 \u00b7 PMDA 27 Dec 2026 \u00b7 GSRS relationship graph",
  "funnel": {
-  "foreign_rows": 18135,
-  "resolved": 6522,
-  "unmatched": 11613,
-  "biologic_or_mixture": 423,
-  "in_us": 2031,
-  "in_us_string": 1883,
-  "in_us_gsrs": 148,
+  "foreign_rows": 18189,
+  "resolved": 6528,
+  "unmatched": 11661,
+  "biologic_or_mixture": 417,
+  "in_us": 2037,
+  "in_us_string": 1890,
+  "in_us_gsrs": 147,
   "review": 9,
-  "candidate_small_mol": 640,
-  "needs_translit_unmatched": 244,
+  "candidate_small_mol": 641,
+  "needs_translit_unmatched": 263,
   "named_drug": 342,
   "unnamed": 269,
-  "no_authorisation_in_loaded_registers": 29,
+  "no_authorisation_in_loaded_registers": 30,
   "unresolved_by_source": {
-   "EMA": 374,
-   "EU national (Art57)": 7900,
-   "Health Canada": 220,
-   "PMDA-JP": 244,
-   "Swissmedic": 2875
+   "EMA": 376,
+   "EU national (Art57)": 7915,
+   "Health Canada": 228,
+   "PMDA-JP": 263,
+   "Swissmedic": 2879
   },
   "rows_by_source": {
-   "EMA": 2318,
-   "EU national (Art57)": 11891,
-   "Health Canada": 702,
-   "PMDA-JP": 246,
-   "Swissmedic": 2978
+   "EMA": 2329,
+   "EU national (Art57)": 11904,
+   "Health Canada": 709,
+   "PMDA-JP": 265,
+   "Swissmedic": 2982
   }
  },
- "us_ingredient_rows": 189607,
+ "us_ingredient_rows": 190430,
  "counts": {
   "named": 342,
   "unnamed": 269,
   "review": 9,
-  "dossier_only": 29,
+  "dossier_only": 30,
   "orphan": 2,
   "inn": 338,
-  "multi_regulator": 23
+  "multi_regulator": 25
  },
  "candidates": [
   {
@@ -70,14 +70,15 @@
     "EMA": "authorised",
     "EU national (Art57)": "authorised"
    },
-   "n_countries": 4,
+   "n_countries": 5,
    "countries": [
     "Iceland",
     "Liechtenstein",
     "Norway",
-    "Portugal"
+    "Portugal",
+    "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 36,
+   "pubmed": 37,
    "trials": 35,
    "us_orphan": "unknown",
    "chembl": [
@@ -240,11 +241,13 @@
    "usan": true,
    "type": "chemical",
    "sources": [
-    "EMA"
+    "EMA",
+    "EU national (Art57)"
    ],
    "orphan": true,
    "tier": "exact-moiety",
    "examples": [
+    "Leriglitazone",
     "leriglitazone",
     "leriglitazone hydrochloride"
    ],
@@ -257,12 +260,17 @@
    ],
    "foreign_status": "authorised",
    "status_by_source": {
-    "EMA": "authorised"
+    "EMA": "authorised",
+    "EU national (Art57)": "authorised"
    },
-   "n_countries": 0,
-   "countries": [],
+   "n_countries": 3,
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 2,
-   "trials": 2,
+   "trials": 3,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -433,7 +441,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 0,
-   "trials": 209,
+   "trials": 210,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -619,7 +627,7 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 31,
+   "pubmed": 32,
    "trials": 52,
    "us_orphan": "unknown",
    "chembl": [
@@ -1151,7 +1159,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 8,
-   "trials": 85,
+   "trials": 87,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -1460,7 +1468,7 @@
     "Slovenia",
     "Spain"
    ],
-   "pubmed": 6,
+   "pubmed": 7,
    "trials": 5,
    "us_orphan": "unknown",
    "chembl": [
@@ -1778,7 +1786,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 15,
-   "trials": 17,
+   "trials": 16,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -1923,7 +1931,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 4,
-   "trials": 41,
+   "trials": 44,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -2052,8 +2060,8 @@
     "Liechtenstein",
     "Norway"
    ],
-   "pubmed": 40,
-   "trials": 44,
+   "pubmed": 43,
+   "trials": 45,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -2073,7 +2081,7 @@
     "code": "3389",
     "name": "Tuberculosis",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000",
     "us_prevalence_est": 100499,
     "onset": "mixed",
     "onset_evidence": "Orphanet age of onset: All ages \u2014 spans pediatric and adult"
@@ -2093,7 +2101,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000"
+      "note": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -2196,8 +2204,8 @@
     "Liechtenstein",
     "Norway"
    ],
-   "pubmed": 11,
-   "trials": 66,
+   "pubmed": 12,
+   "trials": 67,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -2681,8 +2689,8 @@
     "Liechtenstein",
     "Norway"
    ],
-   "pubmed": 16,
-   "trials": 8,
+   "pubmed": 17,
+   "trials": 9,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -2698,7 +2706,7 @@
     "code": "668",
     "name": "Osteosarcoma",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (Europe) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "pediatric",
     "onset_evidence": "Orphanet age of onset: Childhood \u2014 within birth-18"
@@ -2742,7 +2750,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (Europe) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -2825,17 +2833,16 @@
    "tier": "moiety-base",
    "examples": [
     "Obicetrapib",
-    "Obicetrapib Hemicalcium",
     "obicetrapib hemicalcium"
    ],
    "area": "Hypercholesterolemia;Dyslipidemias",
-   "atc": "C10A",
-   "indication": "Treatment of primary hypercholesterolaemia or mixed dyslipidaemia.",
-   "approved": "",
+   "atc": "C10AX22",
+   "indication": "Ubeslo is indicated in adults with primary hypercholesterolaemia (heterozygous familial and non familial) or mixed dyslipidaemia, as an adjunct to diet:  in combination with a statin or statin with other lipid lowering therapies in patients unable to reach low density lipoprotein cholesterol (LDL C) goals with the maximum tolerated dose of a statin or, alone or in combination with other lipid-lowering therapies in patients who are statin intolerant, or for whom a statin is contraindicated.",
+   "approved": "18/09/2026",
    "flags": [],
    "foreign_status": "authorised",
    "status_by_source": {
-    "EMA": "never_authorised",
+    "EMA": "authorised",
     "EU national (Art57)": "authorised"
    },
    "n_countries": 3,
@@ -2845,7 +2852,7 @@
     "Norway"
    ],
    "pubmed": 0,
-   "trials": 20,
+   "trials": 21,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -3084,6 +3091,145 @@
    }
   },
   {
+   "unii": "N0JWC7RO00",
+   "name": "POVORCITINIB",
+   "moiety": "POVORCITINIB",
+   "inn": true,
+   "usan": true,
+   "type": "chemical",
+   "sources": [
+    "EMA",
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Povorcitinib",
+    "Povorcitinib Phosphate",
+    "povorcitinib phosphate"
+   ],
+   "area": "Hidradenitis Suppurativa",
+   "atc": "",
+   "indication": "Povofortay is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adults who have responded inadequately to, or who are intolerant or contraindicated to an anti-TNF therapy.",
+   "approved": "12/11/2026",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EMA": "authorised",
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 3,
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
+   "pubmed": 1,
+   "trials": 25,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Vitiligo",
+     "phase": 3.0
+    },
+    {
+     "disease": "Hidradenitis Suppurativa",
+     "phase": 3.0
+    },
+    {
+     "disease": "Asthma",
+     "phase": 2.0
+    },
+    {
+     "disease": "Prurigo",
+     "phase": 1.0
+    }
+   ],
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "X3O30D9YMX",
    "name": "ROXADUSTAT",
    "moiety": "ROXADUSTAT",
@@ -3119,8 +3265,8 @@
     "Liechtenstein",
     "Norway"
    ],
-   "pubmed": 5,
-   "trials": 66,
+   "pubmed": 6,
+   "trials": 68,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -3269,7 +3415,7 @@
     "Norway"
    ],
    "pubmed": 0,
-   "trials": 12,
+   "trials": 13,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -4080,178 +4226,10 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 55,
+   "pubmed": 58,
    "trials": 27,
    "us_orphan": "unknown",
    "chembl": [],
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "2AE8M83G3E",
-   "name": "RUPATADINE",
-   "moiety": "RUPATADINE",
-   "inn": true,
-   "usan": true,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Rupatadine",
-    "Rupatadine Fumarate"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 30,
-   "countries": [
-    "Austria",
-    "Belgium",
-    "Bulgaria",
-    "Croatia",
-    "Cyprus",
-    "Czech Republic",
-    "Denmark",
-    "Estonia",
-    "France",
-    "Germany",
-    "Greece",
-    "Hungary",
-    "Iceland",
-    "Ireland",
-    "Italy",
-    "Latvia",
-    "Liechtenstein",
-    "Lithuania",
-    "Luxembourg",
-    "Malta",
-    "Netherlands",
-    "Norway",
-    "Poland",
-    "Portugal",
-    "Romania",
-    "Slovakia",
-    "Slovenia",
-    "Spain",
-    "Sweden",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 7,
-   "trials": 15,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Hypersensitivity",
-     "phase": 4.0
-    },
-    {
-     "disease": "Urticaria",
-     "phase": 3.0
-    },
-    {
-     "disease": "Arthritis, Rheumatoid",
-     "phase": 3.0
-    },
-    {
-     "disease": "Mastocytosis",
-     "phase": 2.0
-    },
-    {
-     "disease": "Cold Urticaria",
-     "phase": 2.0
-    }
-   ],
-   "disease_terms": "Hypersensitivity",
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -4488,6 +4466,173 @@
    }
   },
   {
+   "unii": "2AE8M83G3E",
+   "name": "RUPATADINE",
+   "moiety": "RUPATADINE",
+   "inn": true,
+   "usan": true,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Rupatadine",
+    "Rupatadine Fumarate"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 29,
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "pubmed": 7,
+   "trials": 17,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Hypersensitivity",
+     "phase": 4.0
+    },
+    {
+     "disease": "Urticaria",
+     "phase": 3.0
+    },
+    {
+     "disease": "Arthritis, Rheumatoid",
+     "phase": 3.0
+    },
+    {
+     "disease": "Mastocytosis",
+     "phase": 2.0
+    },
+    {
+     "disease": "Cold Urticaria",
+     "phase": 2.0
+    }
+   ],
+   "disease_terms": "Hypersensitivity",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "WPY40FTH8K",
    "name": "XYLOMETAZOLINE",
    "moiety": "XYLOMETAZOLINE",
@@ -4546,7 +4691,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 10,
-   "trials": 37,
+   "trials": 38,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -4703,7 +4848,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 10,
-   "trials": 49,
+   "trials": 52,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -5179,7 +5324,7 @@
     "Spain",
     "Sweden"
    ],
-   "pubmed": 40,
+   "pubmed": 42,
    "trials": 40,
    "us_orphan": "unknown",
    "chembl": [
@@ -5509,8 +5654,8 @@
     "Spain",
     "Sweden"
    ],
-   "pubmed": 117,
-   "trials": 118,
+   "pubmed": 118,
+   "trials": 120,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -5723,7 +5868,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 33,
-   "trials": 66,
+   "trials": 68,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -6180,7 +6325,7 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 23,
+   "pubmed": 24,
    "trials": 15,
    "us_orphan": "unknown",
    "chembl": [
@@ -6798,7 +6943,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 2,
-   "trials": 103,
+   "trials": 105,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -6832,179 +6977,6 @@
     "status": "Withdrawn",
     "number": "EU/3/12/975"
    },
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "ZH516LNZ10",
-   "name": "PIRACETAM",
-   "moiety": "PIRACETAM",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Piracetam"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 24,
-   "countries": [
-    "Belgium",
-    "Bulgaria",
-    "Cyprus",
-    "Czech Republic",
-    "Finland",
-    "France",
-    "Germany",
-    "Greece",
-    "Hungary",
-    "Italy",
-    "Latvia",
-    "Lithuania",
-    "Luxembourg",
-    "Malta",
-    "Netherlands",
-    "Norway",
-    "Poland",
-    "Portugal",
-    "Romania",
-    "Slovakia",
-    "Slovenia",
-    "Spain",
-    "Sweden",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 17,
-   "trials": 16,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Attention Deficit Disorder with Hyperactivity",
-     "phase": 4.0
-    },
-    {
-     "disease": "Movement Disorders",
-     "phase": 3.0
-    },
-    {
-     "disease": "Anxiety",
-     "phase": 3.0
-    },
-    {
-     "disease": "Postpoliomyelitis Syndrome",
-     "phase": 3.0
-    },
-    {
-     "disease": "Dementia",
-     "phase": 3.0
-    },
-    {
-     "disease": "Depressive Disorder",
-     "phase": 3.0
-    },
-    {
-     "disease": "Schizophrenia",
-     "phase": 3.0
-    },
-    {
-     "disease": "Cocaine-Related Disorders",
-     "phase": 1.0
-    }
-   ],
-   "disease_terms": "Attention Deficit Disorder with Hyperactivity",
-   "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
     "criteria": [
@@ -7141,7 +7113,7 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 49,
+   "pubmed": 52,
    "trials": 83,
    "us_orphan": "unknown",
    "chembl": [
@@ -7319,7 +7291,7 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 62,
+   "pubmed": 64,
    "trials": 33,
    "us_orphan": "unknown",
    "chembl": [],
@@ -7739,6 +7711,177 @@
    }
   },
   {
+   "unii": "ZH516LNZ10",
+   "name": "PIRACETAM",
+   "moiety": "PIRACETAM",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Piracetam"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 22,
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "pubmed": 17,
+   "trials": 16,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Attention Deficit Disorder with Hyperactivity",
+     "phase": 4.0
+    },
+    {
+     "disease": "Movement Disorders",
+     "phase": 3.0
+    },
+    {
+     "disease": "Anxiety",
+     "phase": 3.0
+    },
+    {
+     "disease": "Postpoliomyelitis Syndrome",
+     "phase": 3.0
+    },
+    {
+     "disease": "Dementia",
+     "phase": 3.0
+    },
+    {
+     "disease": "Depressive Disorder",
+     "phase": 3.0
+    },
+    {
+     "disease": "Schizophrenia",
+     "phase": 3.0
+    },
+    {
+     "disease": "Cocaine-Related Disorders",
+     "phase": 1.0
+    }
+   ],
+   "disease_terms": "Attention Deficit Disorder with Hyperactivity",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "N9A0A0R9S8",
    "name": "TRIMETAZIDINE",
    "moiety": "TRIMETAZIDINE",
@@ -7791,7 +7934,7 @@
     "Spain"
    ],
    "pubmed": 3,
-   "trials": 40,
+   "trials": 42,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -8123,7 +8266,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 3,
-   "trials": 10,
+   "trials": 11,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -8721,7 +8864,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 0,
-   "trials": 5,
+   "trials": 6,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -9139,7 +9282,7 @@
     "Spain"
    ],
    "pubmed": 1,
-   "trials": 55,
+   "trials": 58,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -9306,7 +9449,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 0,
-   "trials": 5,
+   "trials": 6,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -10142,6 +10285,153 @@
    }
   },
   {
+   "unii": "3O31P6T4G3",
+   "name": "LEVODROPROPIZINE",
+   "moiety": "LEVODROPROPIZINE",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Levodropropizine"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "STEREO_NAME: name carries an enantiomer/racemate marker; check the counterpart's US status by hand"
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 16,
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Czech Republic",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
+   "pubmed": 9,
+   "trials": 10,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Cough",
+     "phase": 3.0
+    },
+    {
+     "disease": "Bronchial Diseases",
+     "phase": 3.0
+    },
+    {
+     "disease": "Dyspnea",
+     "phase": 2.0
+    }
+   ],
+   "disease_terms": "Cough; Bronchial Diseases",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "73H7UDN6EC",
    "name": "MELDONIUM",
    "moiety": "MELDONIUM",
@@ -10621,7 +10911,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 10,
-   "trials": 27,
+   "trials": 29,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -10799,7 +11089,7 @@
     "Slovenia"
    ],
    "pubmed": 2,
-   "trials": 29,
+   "trials": 32,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -10933,7 +11223,7 @@
     "Spain",
     "Sweden"
    ],
-   "pubmed": 31,
+   "pubmed": 32,
    "trials": 11,
    "us_orphan": "unknown",
    "chembl": [
@@ -11070,8 +11360,8 @@
     "Slovenia",
     "Spain"
    ],
-   "pubmed": 503,
-   "trials": 359,
+   "pubmed": 522,
+   "trials": 367,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -11264,7 +11554,7 @@
     "Slovakia",
     "Spain"
    ],
-   "pubmed": 11,
+   "pubmed": 12,
    "trials": 5,
    "us_orphan": "unknown",
    "chembl": [
@@ -11711,7 +12001,7 @@
     "Romania",
     "Slovakia"
    ],
-   "pubmed": 34,
+   "pubmed": 36,
    "trials": 17,
    "us_orphan": "unknown",
    "chembl": [
@@ -11737,6 +12027,145 @@
     }
    ],
    "disease_terms": "Rheumatic Diseases; Arthralgia; Myalgia",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
+   "unii": "G20G12V769",
+   "name": "PROPAMIDINE",
+   "moiety": "PROPAMIDINE",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Propamidine Isetionate"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 14,
+   "countries": [
+    "Belgium",
+    "Denmark",
+    "Finland",
+    "France",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Portugal",
+    "Romania",
+    "Sweden",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "pubmed": 4,
+   "trials": 1,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Acanthamoeba Keratitis",
+     "phase": 3.0
+    },
+    {
+     "disease": "Eye Infections",
+     "phase": 3.0
+    }
+   ],
+   "disease_terms": "Acanthamoeba Keratitis; Eye Infections",
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -12187,7 +12616,7 @@
     "Spain"
    ],
    "pubmed": 0,
-   "trials": 806,
+   "trials": 813,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -12257,288 +12686,6 @@
       "decidability": "data",
       "citation": "evidence base for a 505(b)(1)",
       "note": "no published human evidence located"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "3O31P6T4G3",
-   "name": "LEVODROPROPIZINE",
-   "moiety": "LEVODROPROPIZINE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Levodropropizine"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "STEREO_NAME: name carries an enantiomer/racemate marker; check the counterpart's US status by hand"
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 13,
-   "countries": [
-    "Belgium",
-    "Czech Republic",
-    "Finland",
-    "Germany",
-    "Greece",
-    "Italy",
-    "Luxembourg",
-    "Malta",
-    "Poland",
-    "Portugal",
-    "Romania",
-    "Slovakia",
-    "Spain"
-   ],
-   "pubmed": 9,
-   "trials": 10,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Cough",
-     "phase": 3.0
-    },
-    {
-     "disease": "Bronchial Diseases",
-     "phase": 3.0
-    },
-    {
-     "disease": "Dyspnea",
-     "phase": 2.0
-    }
-   ],
-   "disease_terms": "Cough; Bronchial Diseases",
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "G20G12V769",
-   "name": "PROPAMIDINE",
-   "moiety": "PROPAMIDINE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Propamidine Isetionate"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 13,
-   "countries": [
-    "Belgium",
-    "Denmark",
-    "Finland",
-    "France",
-    "Ireland",
-    "Luxembourg",
-    "Malta",
-    "Netherlands",
-    "Norway",
-    "Portugal",
-    "Romania",
-    "Sweden",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 4,
-   "trials": 1,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Acanthamoeba Keratitis",
-     "phase": 3.0
-    },
-    {
-     "disease": "Eye Infections",
-     "phase": 3.0
-    }
-   ],
-   "disease_terms": "Acanthamoeba Keratitis; Eye Infections",
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
      },
      {
       "key": "filed_as_505b1",
@@ -13278,7 +13425,7 @@
     "Slovenia"
    ],
    "pubmed": 0,
-   "trials": 5,
+   "trials": 6,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -13287,6 +13434,135 @@
     }
    ],
    "disease_terms": "Diabetes Mellitus",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "no published human evidence located"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
+   "unii": "17432CG1KU",
+   "name": "HYDROTALCITE",
+   "moiety": "HYDROTALCITE",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Hydrotalcite"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 12,
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Latvia",
+    "Luxembourg",
+    "Slovakia",
+    "Slovenia"
+   ],
+   "pubmed": 0,
+   "trials": 7,
+   "us_orphan": "unknown",
+   "chembl": [],
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -13838,7 +14114,7 @@
     "Slovakia",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 3,
+   "pubmed": 4,
    "trials": 4,
    "us_orphan": "unknown",
    "chembl": [
@@ -13977,7 +14253,7 @@
     "Slovakia"
    ],
    "pubmed": 3,
-   "trials": 376,
+   "trials": 387,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -13990,6 +14266,135 @@
     }
    ],
    "disease_terms": "Pain; Fever",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
+   "unii": "0813BZ6866",
+   "name": "CLODRONIC ACID",
+   "moiety": "CLODRONATE",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Clodronate Disodium",
+    "Clodronate Disodium Tetrahydrate"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 11,
+   "countries": [
+    "Austria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Italy",
+    "Malta",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "pubmed": 20,
+   "trials": 17,
+   "us_orphan": "unknown",
+   "chembl": [],
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -14180,134 +14585,6 @@
       "decidability": "data",
       "citation": "evidence base for a 505(b)(1)",
       "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "17432CG1KU",
-   "name": "HYDROTALCITE",
-   "moiety": "HYDROTALCITE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Hydrotalcite"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 11,
-   "countries": [
-    "Austria",
-    "Bulgaria",
-    "Croatia",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Greece",
-    "Hungary",
-    "Luxembourg",
-    "Slovakia",
-    "Slovenia"
-   ],
-   "pubmed": 0,
-   "trials": 7,
-   "us_orphan": "unknown",
-   "chembl": [],
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "no published human evidence located"
      },
      {
       "key": "filed_as_505b1",
@@ -14915,7 +15192,7 @@
     "EU national (Art57)"
    ],
    "orphan": false,
-   "tier": "exact-moiety",
+   "tier": "moiety-base",
    "examples": [
     "Cilazapril",
     "Cilazapril Monohydrate"
@@ -14942,7 +15219,7 @@
     "Portugal",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 3,
+   "pubmed": 4,
    "trials": 4,
    "us_orphan": "unknown",
    "chembl": [
@@ -14952,134 +15229,6 @@
     }
    ],
    "disease_terms": "Cardiovascular Diseases",
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "0813BZ6866",
-   "name": "CLODRONIC ACID",
-   "moiety": "CLODRONATE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Clodronate Disodium",
-    "Clodronate Disodium Tetrahydrate"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 10,
-   "countries": [
-    "Austria",
-    "Cyprus",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Italy",
-    "Netherlands",
-    "Portugal",
-    "Romania",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 20,
-   "trials": 17,
-   "us_orphan": "unknown",
-   "chembl": [],
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -15447,137 +15596,6 @@
    }
   },
   {
-   "unii": "80Q9QWN15M",
-   "name": "QUINAGOLIDE",
-   "moiety": "QUINAGOLIDE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Quinagolide",
-    "Quinagolide Hydrochloride"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 10,
-   "countries": [
-    "Austria",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Greece",
-    "Hungary",
-    "Netherlands",
-    "Poland",
-    "Slovakia",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 1,
-   "trials": 6,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Ovarian Hyperstimulation Syndrome",
-     "phase": 2.0
-    }
-   ],
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
    "unii": "FCB9EGG971",
    "name": "RALTITREXED",
    "moiety": "RALTITREXED",
@@ -15615,7 +15633,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 8,
-   "trials": 87,
+   "trials": 88,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -16239,13 +16257,13 @@
    "eu_orphan_designations": [
     {
      "use": "Treatment of low-flow priapism",
-     "status": "Positive",
+     "status": "Withdrawn",
      "number": "EU/3/02/122"
     }
    ],
    "eu_orphan_designation": {
     "use": "Treatment of low-flow priapism",
-    "status": "Positive",
+    "status": "Withdrawn",
     "number": "EU/3/02/122"
    },
    "eligibility": {
@@ -16370,7 +16388,7 @@
     "Portugal",
     "Spain"
    ],
-   "pubmed": 53,
+   "pubmed": 57,
    "trials": 21,
    "us_orphan": "unknown",
    "chembl": [
@@ -16534,6 +16552,136 @@
     }
    ],
    "disease_terms": "Cardiovascular Diseases",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
+   "unii": "80Q9QWN15M",
+   "name": "QUINAGOLIDE",
+   "moiety": "QUINAGOLIDE",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Quinagolide",
+    "Quinagolide Hydrochloride"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 9,
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Netherlands",
+    "Poland",
+    "Slovakia"
+   ],
+   "pubmed": 1,
+   "trials": 6,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Ovarian Hyperstimulation Syndrome",
+     "phase": 2.0
+    }
+   ],
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -16785,7 +16933,7 @@
     "Sweden",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 5,
+   "pubmed": 6,
    "trials": 16,
    "us_orphan": "unknown",
    "chembl": [
@@ -17554,7 +17702,7 @@
     "Portugal"
    ],
    "pubmed": 3,
-   "trials": 15,
+   "trials": 16,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -17683,8 +17831,8 @@
     "Spain",
     "United Kingdom (Northern Ireland)"
    ],
-   "pubmed": 49,
-   "trials": 7250,
+   "pubmed": 51,
+   "trials": 7642,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -17871,7 +18019,7 @@
     "Spain"
    ],
    "pubmed": 6,
-   "trials": 72,
+   "trials": 77,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -18677,7 +18825,7 @@
     "Slovenia"
    ],
    "pubmed": 18,
-   "trials": 25,
+   "trials": 26,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -20541,7 +20689,7 @@
     "Portugal"
    ],
    "pubmed": 0,
-   "trials": 285,
+   "trials": 291,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -20974,140 +21122,6 @@
    }
   },
   {
-   "unii": "BW7H1TJS22",
-   "name": "IMIDAPRIL",
-   "moiety": "IMIDAPRIL",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Imidapril Hydrochloride"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 5,
-   "countries": [
-    "Austria",
-    "Czech Republic",
-    "Portugal",
-    "Spain",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "pubmed": 0,
-   "trials": 5,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Cardiovascular Diseases",
-     "phase": 4.0
-    },
-    {
-     "disease": "Essential Hypertension",
-     "phase": 3.0
-    },
-    {
-     "disease": "Polycystic Kidney, Autosomal Dominant",
-     "phase": 2.0
-    }
-   ],
-   "disease_terms": "Cardiovascular Diseases",
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "no published human evidence located"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
    "unii": "P0J3387W3S",
    "name": "MEDAZEPAM",
    "moiety": "MEDAZEPAM",
@@ -21392,7 +21406,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 14,
-   "trials": 44,
+   "trials": 46,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -21658,7 +21672,9 @@
    "atc": "",
    "indication": "",
    "approved": "",
-   "flags": [],
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
    "foreign_status": "authorised",
    "status_by_source": {
     "EU national (Art57)": "authorised"
@@ -22054,7 +22070,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 1,
-   "trials": 25,
+   "trials": 26,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -22205,7 +22221,7 @@
     "Lithuania"
    ],
    "pubmed": 0,
-   "trials": 69,
+   "trials": 72,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -22498,7 +22514,7 @@
     "Malta"
    ],
    "pubmed": 2,
-   "trials": 47,
+   "trials": 48,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -24451,130 +24467,6 @@
    }
   },
   {
-   "unii": "G9L6B3W684",
-   "name": "HEXOPRENALINE",
-   "moiety": "HEXOPRENALINE",
-   "inn": true,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Hexoprenaline Sulfate"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 4,
-   "countries": [
-    "Austria",
-    "Bulgaria",
-    "Czech Republic",
-    "Romania"
-   ],
-   "pubmed": 1,
-   "trials": 0,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Lung Diseases, Obstructive",
-     "phase": 2.0
-    }
-   ],
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
    "unii": "3T5NG4Q468",
    "name": "HYMECROMONE",
    "moiety": "HYMECROMONE",
@@ -24719,6 +24611,139 @@
    }
   },
   {
+   "unii": "BW7H1TJS22",
+   "name": "IMIDAPRIL",
+   "moiety": "IMIDAPRIL",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Imidapril Hydrochloride"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 4,
+   "countries": [
+    "Austria",
+    "Portugal",
+    "Spain",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "pubmed": 0,
+   "trials": 5,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Cardiovascular Diseases",
+     "phase": 4.0
+    },
+    {
+     "disease": "Essential Hypertension",
+     "phase": 3.0
+    },
+    {
+     "disease": "Polycystic Kidney, Autosomal Dominant",
+     "phase": 2.0
+    }
+   ],
+   "disease_terms": "Cardiovascular Diseases",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "no published human evidence located"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "6T9949G4LZ",
    "name": "INDOBUFEN",
    "moiety": "INDOBUFEN",
@@ -24750,7 +24775,7 @@
     "Slovakia"
    ],
    "pubmed": 0,
-   "trials": 14,
+   "trials": 15,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -25556,7 +25581,7 @@
     "Italy",
     "Spain"
    ],
-   "pubmed": 26,
+   "pubmed": 27,
    "trials": 85,
    "us_orphan": "unknown",
    "chembl": [
@@ -26478,7 +26503,7 @@
     "Spain"
    ],
    "pubmed": 4,
-   "trials": 31,
+   "trials": 32,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -26598,7 +26623,7 @@
     "United Kingdom (Northern Ireland)"
    ],
    "pubmed": 3,
-   "trials": 27,
+   "trials": 28,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -27051,9 +27076,9 @@
    }
   },
   {
-   "unii": "6CL9Y5YZEQ",
-   "name": "NADIFLOXACIN",
-   "moiety": "NADIFLOXACIN",
+   "unii": "G9L6B3W684",
+   "name": "HEXOPRENALINE",
+   "moiety": "HEXOPRENALINE",
    "inn": true,
    "usan": false,
    "type": "chemical",
@@ -27061,9 +27086,9 @@
     "EU national (Art57)"
    ],
    "orphan": false,
-   "tier": "exact-moiety",
+   "tier": "moiety-base",
    "examples": [
-    "Nadifloxacin"
+    "Hexoprenaline Sulfate"
    ],
    "area": "",
    "atc": "",
@@ -27076,20 +27101,19 @@
    },
    "n_countries": 3,
    "countries": [
-    "Germany",
-    "Italy",
-    "Spain"
+    "Austria",
+    "Bulgaria",
+    "Romania"
    ],
    "pubmed": 1,
-   "trials": 3,
+   "trials": 0,
    "us_orphan": "unknown",
    "chembl": [
     {
-     "disease": "Acne Vulgaris",
-     "phase": 3.0
+     "disease": "Lung Diseases, Obstructive",
+     "phase": 2.0
     }
    ],
-   "disease_terms": "Acne Vulgaris",
    "orpha": null,
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -27881,7 +27905,7 @@
     "Romania"
    ],
    "pubmed": 12,
-   "trials": 2,
+   "trials": 3,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -28130,7 +28154,7 @@
     "Romania"
    ],
    "pubmed": 0,
-   "trials": 0,
+   "trials": 1,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -29389,7 +29413,7 @@
     "Poland"
    ],
    "pubmed": 2,
-   "trials": 28,
+   "trials": 29,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -29757,7 +29781,7 @@
     "Portugal"
    ],
    "pubmed": 0,
-   "trials": 3,
+   "trials": 4,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -30629,7 +30653,7 @@
     "Portugal"
    ],
    "pubmed": 2,
-   "trials": 1,
+   "trials": 2,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -30751,7 +30775,7 @@
     "Luxembourg"
    ],
    "pubmed": 3,
-   "trials": 14,
+   "trials": 15,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -31810,6 +31834,129 @@
    }
   },
   {
+   "unii": "6CL9Y5YZEQ",
+   "name": "NADIFLOXACIN",
+   "moiety": "NADIFLOXACIN",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Nadifloxacin"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 2,
+   "countries": [
+    "Italy",
+    "Spain"
+   ],
+   "pubmed": 1,
+   "trials": 4,
+   "us_orphan": "unknown",
+   "chembl": [
+    {
+     "disease": "Acne Vulgaris",
+     "phase": 3.0
+    }
+   ],
+   "disease_terms": "Acne Vulgaris",
+   "orpha": null,
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "PASS",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
    "unii": "25TLU22Q8H",
    "name": "PENFLURIDOL",
    "moiety": "PENFLURIDOL",
@@ -32582,7 +32729,7 @@
     "code": "3389",
     "name": "Tuberculosis",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000",
     "us_prevalence_est": 100499,
     "onset": "mixed",
     "onset_evidence": "Orphanet age of onset: All ages \u2014 spans pediatric and adult"
@@ -32602,7 +32749,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000"
+      "note": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -34627,7 +34774,7 @@
     "Greece"
    ],
    "pubmed": 0,
-   "trials": 0,
+   "trials": 1,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -34865,8 +35012,8 @@
    "countries": [
     "Portugal"
    ],
-   "pubmed": 42,
-   "trials": 241,
+   "pubmed": 43,
+   "trials": 247,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -35102,7 +35249,7 @@
    "countries": [
     "Italy"
    ],
-   "pubmed": 1,
+   "pubmed": 2,
    "trials": 1,
    "us_orphan": "unknown",
    "chembl": [
@@ -35461,7 +35608,7 @@
     "Romania"
    ],
    "pubmed": 1,
-   "trials": 1,
+   "trials": 2,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -39452,7 +39599,7 @@
     "Czech Republic"
    ],
    "pubmed": 0,
-   "trials": 18,
+   "trials": 19,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -39691,7 +39838,7 @@
     "Cyprus"
    ],
    "pubmed": 17,
-   "trials": 627,
+   "trials": 660,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -39704,6 +39851,18 @@
     }
    ],
    "orpha": null,
+   "eu_orphan_designations": [
+    {
+     "use": "Treatment of amyotrophic lateral sclerosis",
+     "status": "Positive",
+     "number": "EU/3/26/3315"
+    }
+   ],
+   "eu_orphan_designation": {
+    "use": "Treatment of amyotrophic lateral sclerosis",
+    "status": "Positive",
+    "number": "EU/3/26/3315"
+   },
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
     "criteria": [
@@ -40067,7 +40226,7 @@
     "Italy"
    ],
    "pubmed": 13,
-   "trials": 7,
+   "trials": 9,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -41420,7 +41579,7 @@
     "France"
    ],
    "pubmed": 0,
-   "trials": 0,
+   "trials": 1,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -42512,7 +42671,7 @@
     "Poland"
    ],
    "pubmed": 1,
-   "trials": 8,
+   "trials": 9,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -43140,7 +43299,7 @@
     "Germany"
    ],
    "pubmed": 3,
-   "trials": 55,
+   "trials": 59,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -43853,7 +44012,7 @@
     "Latvia"
    ],
    "pubmed": 1,
-   "trials": 3,
+   "trials": 4,
    "us_orphan": "unknown",
    "chembl": [],
    "orpha": null,
@@ -44588,7 +44747,7 @@
    },
    "n_countries": 0,
    "countries": [],
-   "pubmed": 34,
+   "pubmed": 35,
    "trials": 34,
    "us_orphan": "unknown",
    "chembl": [
@@ -44621,12 +44780,17 @@
     "code": "98896",
     "name": "Duchenne muscular dystrophy",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (Worldwide) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "pediatric",
     "onset_evidence": "Orphanet age of onset: Childhood \u2014 within birth-18"
    },
    "eu_orphan_designations": [
+    {
+     "use": "Treatment of shwachman-diamond syndrome",
+     "status": "Positive",
+     "number": "EU/3/26/3307"
+    },
     {
      "use": "Treatment of Becker muscular dystrophy",
      "status": "Withdrawn",
@@ -44663,7 +44827,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (Worldwide) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -44759,7 +44923,7 @@
    "n_countries": 0,
    "countries": [],
    "pubmed": 0,
-   "trials": 80,
+   "trials": 87,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -45018,7 +45182,7 @@
    "indication": "",
    "approved": "",
    "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT FOR HUMAN PRESCRIPTION COMPOUNDING', 'OTC MONOGRAPH FINAL', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['OTC MONOGRAPH FINAL', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
    ],
    "foreign_status": "authorised",
    "status_by_source": {
@@ -45291,10 +45455,10 @@
     "code": "547",
     "name": "Non-Hodgkin lymphoma",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000",
     "us_prevalence_est": 100499,
     "onset": "mixed",
-    "onset_evidence": "Orphanet age of onset: Adolescent, Adult, Childhood, Elderly, Infancy \u2014 spans pediatric and adult"
+    "onset_evidence": "Orphanet age of onset: Elderly, Adolescent, Adult, Childhood, Infancy \u2014 spans pediatric and adult"
    },
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -45311,145 +45475,14 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000"
+      "note": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
       "status": "HUMAN",
       "decidability": "judgment",
       "citation": "s.529(a)(3)(A)",
-      "note": "Orphanet age of onset: Adolescent, Adult, Childhood, Elderly, Infancy \u2014 spans pediatric and adult"
-     },
-     {
-      "key": "serious_or_life_threatening",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "seriousness not assessed"
-     },
-     {
-      "key": "qualifies_for_priority_review",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(4)(C)",
-      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
-     },
-     {
-      "key": "human_evidence_exists",
-      "status": "PASS",
-      "decidability": "data",
-      "citation": "evidence base for a 505(b)(1)",
-      "note": "published evidence located; usable inside a full 505(b)(1), not as a 505(b)(2) bridge, since only 505(b)(1) filings earn the voucher"
-     },
-     {
-      "key": "filed_as_505b1",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(B)(i)(II)",
-      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
-     },
-     {
-      "key": "relies_on_pediatric_data",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(D)",
-      "note": "sponsor's filing decision, not a drug property"
-     },
-     {
-      "key": "no_adult_indication_sought",
-      "status": "HUMAN",
-      "decidability": "design",
-      "citation": "s.529(a)(4)(E)",
-      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
-     },
-     {
-      "key": "voucher_awardable_before_sunset",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(b)(5)",
-      "note": "no projected approval date supplied"
-     },
-     {
-      "key": "approved_after_30_sep_2016",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(4)(F)",
-      "note": "no projected approval date supplied"
-     }
-    ]
-   }
-  },
-  {
-   "unii": "N0JWC7RO00",
-   "name": "POVORCITINIB",
-   "moiety": "POVORCITINIB",
-   "inn": true,
-   "usan": true,
-   "type": "chemical",
-   "sources": [
-    "EMA"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "povorcitinib phosphate"
-   ],
-   "area": "Hidradenitis Suppurativa",
-   "atc": "",
-   "indication": "Povofortay is indicated for the treatment of active moderate to severe hidradenitis suppurativa (acne inversa) in adults who have responded inadequately to, or who are intolerant or contraindicated to an anti-TNF therapy.",
-   "approved": "12/11/2026",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EMA": "authorised"
-   },
-   "n_countries": 0,
-   "countries": [],
-   "pubmed": 1,
-   "trials": 25,
-   "us_orphan": "unknown",
-   "chembl": [
-    {
-     "disease": "Vitiligo",
-     "phase": 3.0
-    },
-    {
-     "disease": "Hidradenitis Suppurativa",
-     "phase": 3.0
-    },
-    {
-     "disease": "Asthma",
-     "phase": 2.0
-    },
-    {
-     "disease": "Prurigo",
-     "phase": 1.0
-    }
-   ],
-   "orpha": null,
-   "eligibility": {
-    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
-    "criteria": [
-     {
-      "key": "no_prior_us_active_moiety",
-      "status": "PASS",
-      "decidability": "machine",
-      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
-      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
-     },
-     {
-      "key": "rare_under_200k",
-      "status": "UNKNOWN",
-      "decidability": "data",
-      "citation": "s.529(a)(3)(B)",
-      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
-     },
-     {
-      "key": "primarily_pediatric",
-      "status": "HUMAN",
-      "decidability": "judgment",
-      "citation": "s.529(a)(3)(A)",
-      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
+      "note": "Orphanet age of onset: Elderly, Adolescent, Adult, Childhood, Infancy \u2014 spans pediatric and adult"
      },
      {
       "key": "serious_or_life_threatening",
@@ -45536,8 +45569,8 @@
    },
    "n_countries": 0,
    "countries": [],
-   "pubmed": 10,
-   "trials": 48,
+   "pubmed": 11,
+   "trials": 52,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -45610,6 +45643,18 @@
     }
    ],
    "orpha": null,
+   "eu_orphan_designations": [
+    {
+     "use": "Treatment of spinal cord injury",
+     "status": "Positive",
+     "number": "EU/3/26/3289"
+    }
+   ],
+   "eu_orphan_designation": {
+    "use": "Treatment of spinal cord injury",
+    "status": "Positive",
+    "number": "EU/3/26/3289"
+   },
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
     "criteria": [
@@ -45986,7 +46031,7 @@
    "n_countries": 0,
    "countries": [],
    "pubmed": 0,
-   "trials": 8,
+   "trials": 9,
    "us_orphan": "unknown",
    "chembl": [
     {
@@ -46425,8 +46470,8 @@
    ],
    "area": "Radionuclide Imaging",
    "atc": "V10X",
-   "indication": "Theralugand is a radiopharmaceutical precursor, and it is not intended for direct use in patients. It is to be used only for the radiolabelling of carrier molecules that have been specifically developed and authorised for radiolabelling with lutetium (177Lu) chloride.",
-   "approved": "22/11/2024",
+   "indication": "EndolucinBeta is a radiopharmaceutical precursor, and it is not intended for direct use in patients. It is to be used only for the radiolabelling of carrier molecules that have been specifically developed and authorised for radiolabelling with Lutetium (177Lu) chloride.",
+   "approved": "06/07/2016",
    "flags": [
     "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT FOR HUMAN PRESCRIPTION COMPOUNDING', 'DRUG FOR FURTHER PROCESSING']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
    ],
@@ -46449,51 +46494,6 @@
     "Portugal",
     "Spain",
     "Sweden",
-    "United Kingdom (Northern Ireland)"
-   ],
-   "orpha": null
-  },
-  {
-   "unii": "CUB7JI0JV3",
-   "name": "CETYLPYRIDINIUM",
-   "moiety": "CETYLPYRIDINIUM",
-   "inn": false,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)",
-    "Health Canada"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "CETYLPYRIDINIUM CHLORIDE",
-    "Cetylpyridinium Chloride",
-    "Cetylpyridinium Chloride Monohydrate"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'DRUG FOR FURTHER PROCESSING', 'OTC MONOGRAPH DRUG', 'UNAPPROVED DRUG OTHER']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised",
-    "Health Canada": "authorised"
-   },
-   "n_countries": 10,
-   "countries": [
-    "Austria",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Italy",
-    "Malta",
-    "Norway",
-    "Poland",
-    "Slovenia",
     "United Kingdom (Northern Ireland)"
    ],
    "orpha": null
@@ -46572,10 +46572,11 @@
     "Health Canada": "authorised",
     "Swissmedic": "authorised"
    },
-   "n_countries": 6,
+   "n_countries": 7,
    "countries": [
     "Bulgaria",
     "Estonia",
+    "France",
     "Germany",
     "Italy",
     "Poland",
@@ -47751,6 +47752,49 @@
    "orpha": null
   },
   {
+   "unii": "CUB7JI0JV3",
+   "name": "CETYLPYRIDINIUM",
+   "moiety": "CETYLPYRIDINIUM",
+   "inn": false,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Cetylpyridinium Chloride",
+    "Cetylpyridinium Chloride Monohydrate",
+    "Cetylpyridinium Chloride Ph. Eur."
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'DRUG FOR FURTHER PROCESSING', 'OTC MONOGRAPH DRUG', 'UNAPPROVED DRUG OTHER']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 10,
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Italy",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Slovenia",
+    "United Kingdom (Northern Ireland)"
+   ],
+   "orpha": null
+  },
+  {
    "unii": "2381769MQC",
    "name": "ORNITHINE, DL-",
    "moiety": "ORNITHINE",
@@ -47948,45 +47992,6 @@
    "orpha": null
   },
   {
-   "unii": "RV6J6604TK",
-   "name": "EUCALYPTOL",
-   "moiety": "CINEOLE",
-   "inn": false,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Cineole"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'OTC MONOGRAPH DRUG', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 8,
-   "countries": [
-    "Austria",
-    "Czech Republic",
-    "Germany",
-    "Hungary",
-    "Poland",
-    "Romania",
-    "Slovakia",
-    "Slovenia"
-   ],
-   "orpha": null
-  },
-  {
    "unii": "A4C6WE7BZN",
    "name": "NOSCAPINE, (+/-)-",
    "moiety": "NOSCAPINE",
@@ -48139,6 +48144,44 @@
     "Netherlands",
     "Poland",
     "United Kingdom (Northern Ireland)"
+   ],
+   "orpha": null
+  },
+  {
+   "unii": "RV6J6604TK",
+   "name": "EUCALYPTOL",
+   "moiety": "CINEOLE",
+   "inn": false,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Cineole"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'OTC MONOGRAPH DRUG', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 7,
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "Germany",
+    "Hungary",
+    "Poland",
+    "Slovakia",
+    "Slovenia"
    ],
    "orpha": null
   },
@@ -48503,42 +48546,6 @@
    "orpha": null
   },
   {
-   "unii": "5TJD82A1ET",
-   "name": "CAMPHOR (SYNTHETIC)",
-   "moiety": "CAMPHOR RACEMIC",
-   "inn": false,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Camphor, Racemic"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'DRUG FOR FURTHER PROCESSING', 'OTC MONOGRAPH DRUG', 'OTC MONOGRAPH FINAL', 'OTC MONOGRAPH NOT FINAL', 'UNAPPROVED DRUG OTHER', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
-   ],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 5,
-   "countries": [
-    "Bulgaria",
-    "France",
-    "Germany",
-    "Latvia",
-    "Lithuania"
-   ],
-   "orpha": null
-  },
-  {
    "unii": "2M105305SU",
    "name": "CLOPERASTINE FENDIZOATE",
    "moiety": "CLOPERASTINE FENDIZOATE",
@@ -48780,6 +48787,41 @@
    "orpha": null
   },
   {
+   "unii": "5TJD82A1ET",
+   "name": "CAMPHOR (SYNTHETIC)",
+   "moiety": "CAMPHOR RACEMIC",
+   "inn": false,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Camphor, Racemic"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'DRUG FOR FURTHER PROCESSING', 'OTC MONOGRAPH DRUG', 'OTC MONOGRAPH FINAL', 'OTC MONOGRAPH NOT FINAL', 'UNAPPROVED DRUG OTHER', 'UNAPPROVED HOMEOPATHIC']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 4,
+   "countries": [
+    "Bulgaria",
+    "Germany",
+    "Latvia",
+    "Lithuania"
+   ],
+   "orpha": null
+  },
+  {
    "unii": "29VT07BGDA",
    "name": "CITRULLINE",
    "moiety": "CITRULLINE",
@@ -48844,39 +48886,6 @@
     "Hungary",
     "Portugal",
     "United Kingdom (Northern Ireland)"
-   ],
-   "orpha": null
-  },
-  {
-   "unii": "T940307O7B",
-   "name": "DISTIGMINE",
-   "moiety": "DISTIGMINE",
-   "inn": false,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "moiety-base",
-   "examples": [
-    "Distigmine Bromide"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 4,
-   "countries": [
-    "Czech Republic",
-    "Germany",
-    "Netherlands",
-    "Poland"
    ],
    "orpha": null
   },
@@ -49085,39 +49094,6 @@
    "orpha": null
   },
   {
-   "unii": "K72K37878A",
-   "name": "RHENIUM HEPTASULFIDE",
-   "moiety": "RHENIUM SULFIDE",
-   "inn": false,
-   "usan": false,
-   "type": "chemical",
-   "sources": [
-    "EU national (Art57)"
-   ],
-   "orphan": false,
-   "tier": "exact-moiety",
-   "examples": [
-    "Rhenium Sulfide"
-   ],
-   "area": "",
-   "atc": "",
-   "indication": "",
-   "approved": "",
-   "flags": [],
-   "foreign_status": "authorised",
-   "status_by_source": {
-    "EU national (Art57)": "authorised"
-   },
-   "n_countries": 4,
-   "countries": [
-    "France",
-    "Malta",
-    "Portugal",
-    "Spain"
-   ],
-   "orpha": null
-  },
-  {
    "unii": "3M4G523W1G",
    "name": "SILVER",
    "moiety": "SILVER",
@@ -49279,7 +49255,19 @@
     "France",
     "Luxembourg"
    ],
-   "orpha": null
+   "orpha": null,
+   "eu_orphan_designations": [
+    {
+     "use": "Treatment of acute radiation syndrome",
+     "status": "Positive",
+     "number": "EU/3/26/3332"
+    }
+   ],
+   "eu_orphan_designation": {
+    "use": "Treatment of acute radiation syndrome",
+    "status": "Positive",
+    "number": "EU/3/26/3332"
+   }
   },
   {
    "unii": "E96303N5PG",
@@ -49734,6 +49722,38 @@
     "Czech Republic",
     "Hungary",
     "Slovakia"
+   ],
+   "orpha": null
+  },
+  {
+   "unii": "K72K37878A",
+   "name": "RHENIUM HEPTASULFIDE",
+   "moiety": "RHENIUM SULFIDE",
+   "inn": false,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "exact-moiety",
+   "examples": [
+    "Rhenium Sulfide"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 3,
+   "countries": [
+    "France",
+    "Malta",
+    "Spain"
    ],
    "orpha": null
   },
@@ -50248,6 +50268,37 @@
    "orpha": null
   },
   {
+   "unii": "T940307O7B",
+   "name": "DISTIGMINE",
+   "moiety": "DISTIGMINE",
+   "inn": false,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EU national (Art57)"
+   ],
+   "orphan": false,
+   "tier": "moiety-base",
+   "examples": [
+    "Distigmine Bromide"
+   ],
+   "area": "",
+   "atc": "",
+   "indication": "",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "authorised",
+   "status_by_source": {
+    "EU national (Art57)": "authorised"
+   },
+   "n_countries": 2,
+   "countries": [
+    "Czech Republic",
+    "Netherlands"
+   ],
+   "orpha": null
+  },
+  {
    "unii": "3G98348KML",
    "name": "ETHYLENEDIAMINE THIOCTATE",
    "moiety": "ETHYLENEDIAMINE THIOCTATE",
@@ -50549,7 +50600,7 @@
    "indication": "",
    "approved": "",
    "flags": [
-    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'UNAPPROVED DRUG FOR USE IN DRUG SHORTAGE', 'UNAPPROVED DRUG OTHER']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['BULK INGREDIENT', 'UNAPPROVED DRUG OTHER']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
    ],
    "foreign_status": "authorised",
    "status_by_source": {
@@ -50581,7 +50632,9 @@
    "atc": "",
    "indication": "",
    "approved": "",
-   "flags": [],
+   "flags": [
+    "US_NON_APPLICATION_MARKETING: sold in the US under ['OTC MONOGRAPH DRUG']. Does NOT disqualify (s.529 bars a prior approval in a 505 application, which these are not) but there is no exclusivity runway and supply already exists \u2014 and rows like this are often excipients or antiseptics rather than drugs."
+   ],
    "foreign_status": "authorised",
    "status_by_source": {
     "EU national (Art57)": "authorised"
@@ -51611,7 +51664,7 @@
   {
    "unii": "NZO8Q0FP2E",
    "name": "ALUMINUM HYDROXIDE OXIDE",
-   "moiety": "BOEHMITE",
+   "moiety": "ALUMINUM HYDROXIDE OXIDE",
    "inn": false,
    "usan": false,
    "type": "chemical",
@@ -51621,7 +51674,7 @@
    "orphan": false,
    "tier": "exact-moiety",
    "examples": [
-    "Boehmite"
+    "Aluminum Hydroxide Oxide"
    ],
    "area": "",
    "atc": "",
@@ -55997,6 +56050,11 @@
    "orpha": null,
    "eu_orphan_designations": [
     {
+     "use": "Treatment of multiple system atrophy",
+     "status": "Positive",
+     "number": "EU/3/26/3329"
+    },
+    {
      "use": "Treatment of CACNA1A disorders",
      "status": "Positive",
      "number": "EU/3/26/3214"
@@ -56033,9 +56091,9 @@
     }
    ],
    "eu_orphan_designation": {
-    "use": "Treatment of CACNA1A disorders",
+    "use": "Treatment of multiple system atrophy",
     "status": "Positive",
-    "number": "EU/3/26/3214"
+    "number": "EU/3/26/3329"
    },
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -56733,7 +56791,7 @@
     "code": "69",
     "name": "Amyloidosis",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (Korea, Republic of) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "mixed",
     "onset_evidence": "Orphanet age of onset: All ages \u2014 spans pediatric and adult"
@@ -56753,7 +56811,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (Korea, Republic of) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -57100,7 +57158,7 @@
     "code": "803",
     "name": "Amyotrophic lateral sclerosis",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (Worldwide) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "adult",
     "onset_evidence": "Orphanet age of onset: Adult \u2014 adult/elderly"
@@ -57120,7 +57178,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (Worldwide) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -57128,6 +57186,128 @@
       "decidability": "judgment",
       "citation": "s.529(a)(3)(A)",
       "note": "Orphanet age of onset: Adult \u2014 adult/elderly"
+     },
+     {
+      "key": "serious_or_life_threatening",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "seriousness not assessed"
+     },
+     {
+      "key": "qualifies_for_priority_review",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(4)(C)",
+      "note": "requires the US treatment landscape for this exact indication and a view on whether the drug is a significant improvement"
+     },
+     {
+      "key": "human_evidence_exists",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "evidence base for a 505(b)(1)",
+      "note": "no published human evidence located"
+     },
+     {
+      "key": "filed_as_505b1",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(B)(i)(II)",
+      "note": "sponsor's filing decision; note Pub. L. 117-9 (2021) narrowed this to 505(b)(1) only, so a 505(b)(2) repurposing filing forfeits the voucher"
+     },
+     {
+      "key": "relies_on_pediatric_data",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(D)",
+      "note": "sponsor's filing decision, not a drug property"
+     },
+     {
+      "key": "no_adult_indication_sought",
+      "status": "HUMAN",
+      "decidability": "design",
+      "citation": "s.529(a)(4)(E)",
+      "note": "sponsor's filing decision, not a drug property. Per FDA's 2019 draft guidance (Q5) a label covering adults AND children with the SAME rare pediatric disease is fine (cf. ZANVASTRO 2026-09, Emcitate 2026-09); what (E) bars is a separate adult indication"
+     },
+     {
+      "key": "voucher_awardable_before_sunset",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(b)(5)",
+      "note": "no projected approval date supplied"
+     },
+     {
+      "key": "approved_after_30_sep_2016",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(4)(F)",
+      "note": "no projected approval date supplied"
+     }
+    ]
+   }
+  },
+  {
+   "unii": "8A5G600D9V",
+   "name": "NORUCHOLIC ACID",
+   "moiety": "NORUCHOLIC",
+   "inn": true,
+   "usan": false,
+   "type": "chemical",
+   "sources": [
+    "EMA"
+   ],
+   "orphan": true,
+   "tier": "moiety-base",
+   "examples": [
+    "norucholic acid"
+   ],
+   "area": "Cholangitis, Sclerosing",
+   "atc": "A05AA",
+   "indication": "Treatment of primary sclerosing cholangitis (PSC) in adults.",
+   "approved": "",
+   "flags": [],
+   "foreign_status": "never_authorised",
+   "status_by_source": {
+    "EMA": "never_authorised"
+   },
+   "n_countries": 0,
+   "countries": [],
+   "orpha": null,
+   "eu_orphan_designations": [
+    {
+     "use": "Treatment of primary biliary cholangitis",
+     "status": "Positive",
+     "number": "EU/3/22/2597"
+    }
+   ],
+   "eu_orphan_designation": {
+    "use": "Treatment of primary biliary cholangitis",
+    "status": "Positive",
+    "number": "EU/3/22/2597"
+   },
+   "eligibility": {
+    "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
+    "criteria": [
+     {
+      "key": "no_prior_us_active_moiety",
+      "status": "PASS",
+      "decidability": "machine",
+      "citation": "s.529(a)(4)(B)(i)(I) / 360ff(a)(4)(B)(i)(I)",
+      "note": "no US approval found across UNII variants, string keys and GSRS relatives"
+     },
+     {
+      "key": "rare_under_200k",
+      "status": "UNKNOWN",
+      "decidability": "data",
+      "citation": "s.529(a)(3)(B)",
+      "note": "US prevalence not supplied; no Orphanet match (a common-disease drug will not match)"
+     },
+     {
+      "key": "primarily_pediatric",
+      "status": "HUMAN",
+      "decidability": "judgment",
+      "citation": "s.529(a)(3)(A)",
+      "note": "no age-of-onset data resolved; must be read from Orphadata (if the disease is listed) or the literature"
      },
      {
       "key": "serious_or_life_threatening",
@@ -57220,7 +57400,7 @@
     "code": "29073",
     "name": "Multiple myeloma",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000",
     "us_prevalence_est": 100499,
     "onset": "adult",
     "onset_evidence": "Orphanet age of onset: Adult \u2014 adult/elderly"
@@ -57262,7 +57442,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000"
+      "note": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -57360,10 +57540,10 @@
     "code": "399",
     "name": "Huntington disease",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (United States) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "mixed",
-    "onset_evidence": "Orphanet age of onset: Adolescent, Adult, Childhood, Elderly \u2014 spans pediatric and adult"
+    "onset_evidence": "Orphanet age of onset: Elderly, Adult, Adolescent, Childhood \u2014 spans pediatric and adult"
    },
    "eligibility": {
     "verdict": "LIKELY_ELIGIBLE_PENDING_REVIEW",
@@ -57380,14 +57560,14 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (United States) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
       "status": "HUMAN",
       "decidability": "judgment",
       "citation": "s.529(a)(3)(A)",
-      "note": "Orphanet age of onset: Adolescent, Adult, Childhood, Elderly \u2014 spans pediatric and adult"
+      "note": "Orphanet age of onset: Elderly, Adult, Adolescent, Childhood \u2014 spans pediatric and adult"
      },
      {
       "key": "serious_or_life_threatening",
@@ -58965,7 +59145,7 @@
     "code": "300912",
     "name": "Marginal zone lymphoma",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-9 / 100 000 (Europe) \u2248 16,750 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000",
     "us_prevalence_est": 16750,
     "onset": "adult",
     "onset_evidence": "Orphanet age of onset: Adult \u2014 adult/elderly"
@@ -59002,7 +59182,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-9 / 100 000 (Europe) \u2248 16,750 in the US, under 200,000"
+      "note": "Orphanet 1-9 / 100 000 () \u2248 16,750 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -59650,7 +59830,7 @@
     "code": "519",
     "name": "Acute myeloid leukemia",
     "rarity": "rare",
-    "rarity_evidence": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000",
+    "rarity_evidence": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000",
     "us_prevalence_est": 100499,
     "onset": "mixed",
     "onset_evidence": "Orphanet age of onset: All ages \u2014 spans pediatric and adult"
@@ -59682,7 +59862,7 @@
       "status": "PASS",
       "decidability": "data",
       "citation": "s.529(a)(3)(B)",
-      "note": "Orphanet 1-5 / 10 000 (Europe) \u2248 100,499 in the US, under 200,000"
+      "note": "Orphanet 1-5 / 10 000 () \u2248 100,499 in the US, under 200,000"
      },
      {
       "key": "primarily_pediatric",
@@ -59864,13 +60044,17 @@
   }
  ],
  "orphadata": {
-  "disorders_loaded": 7888,
+  "disorders_loaded": 8181,
   "candidates_matched": 11
  },
  "monitor": {
   "fedreg": {
-   "count": 160,
+   "count": 161,
    "recent": [
+    {
+     "title": "Notice of Approval of Product Under Voucher: Rare Pediatric Disease Priority Review Voucher; WILSERDLY (giredestrant)",
+     "date": "2026-12-22"
+    },
     {
      "title": "Issuance of Priority Review Voucher; Rare Pediatric Disease Product; EMCITATE (Tiratricol)",
      "date": "2026-10-28"
@@ -59886,15 +60070,11 @@
     {
      "title": "Issuance of Priority Review Voucher; Rare Pediatric Disease Product; ZANVASTRO (Zilganersen)",
      "date": "2026-10-09"
-    },
-    {
-     "title": "Issuance of Priority Review Voucher; Rare Pediatric Disease Product; FAYUVI (rebisufligene etisparvovec-hopf)",
-     "date": "2026-10-06"
     }
    ]
   },
   "edgar": {
-   "total": 695,
+   "total": 698,
    "filers": [
     {
      "name": "Cadrenal Therapeutics, Inc. ",
@@ -59957,17 +60137,12 @@
      "date": "2026-10-13"
     },
     {
-     "name": "Inmune Bio, Inc. ",
-     "form": "EX-99.1",
-     "date": "2025-02-10"
-    },
-    {
      "name": "PRECISION BIOSCIENCES INC ",
      "form": "EX-99.1",
      "date": "2025-08-07"
     }
    ]
   },
-  "as_of": "2026-11-19 20:06"
+  "as_of": "2026-12-27 16:05"
  }
 }

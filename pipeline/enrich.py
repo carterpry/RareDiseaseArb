@@ -19,18 +19,19 @@ Global competitor monitor (top-level 'monitor' block):
 All network calls are wrapped, throttled and cached. A failure degrades to
 'unknown'/empty and keeps going — the build never breaks on a flaky API.
 
-Run:  python3 pipeline/enrich.py            # enrich all (uses cache)
+Run:  python3 pipeline/enrich.py            # enrich all (re-looks up entries over 25 days old)
       python3 pipeline/enrich.py --limit 5  # test on first 5
-      python3 pipeline/enrich.py --fresh     # ignore cache
+      python3 pipeline/enrich.py --fresh    # re-look up everything
 """
-import json, os, sys, time, ssl, urllib.parse, urllib.request
+import datetime, json, os, sys, time, ssl, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "out")
 SUMMARY = os.path.join(OUT, "summary.json")
 CACHE_DIR = os.path.join(HERE, "data", "cache")
 CACHE = os.path.join(CACHE_DIR, "enrich.json")
-UA = "RareDiseaseArb/1.0 (research; carterpry@gmail.com)"
+UA = "python-client/1.0"
 CTX = ssl.create_default_context()
 
 def get(url, headers=None, timeout=25):
@@ -44,6 +45,16 @@ def get(url, headers=None, timeout=25):
 def get_json(url, **kw):
     return json.loads(get(url, **kw))
 
+def get_json_retry(url, tries=3, **kw):
+    """get_json, trying again after a pause; the SEC search often answers 500 once."""
+    for left in range(tries - 1, -1, -1):
+        try:
+            return get_json(url, **kw)
+        except Exception:
+            if not left:
+                raise
+            time.sleep(4)
+
 def q(s):
     return urllib.parse.quote(s)
 
@@ -52,7 +63,7 @@ def pubmed_count(name):
     """PubMed hits for the drug (clean moiety name) in a rare/pediatric context."""
     term = f'{name}[tiab] AND (rare disease[tiab] OR pediatric[tiab] OR paediatric[tiab] OR orphan[tiab] OR congenital[tiab])'
     url = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=0"
-           f"&tool=RareDiseaseArb&email=carterpry@gmail.com&term={q(term)}")
+           f"&term={q(term)}")
     d = get_json(url)
     return int(d["esearchresult"]["count"])
 
@@ -110,7 +121,7 @@ def fedreg_prv():
     try:
         url = ("https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest"
                "&conditions%5Bterm%5D=" + q("rare pediatric disease priority review voucher"))
-        d = get_json(url)
+        d = get_json_retry(url)
         recent = [{"title": (x.get("title") or "")[:120], "date": x.get("publication_date")}
                   for x in (d.get("results") or [])[:5]]
         return {"count": d.get("count", 0), "recent": recent}
@@ -120,8 +131,9 @@ def fedreg_prv():
 def edgar_competitors():
     try:
         url = ('https://efts.sec.gov/LATEST/search-index?q=%22rare+pediatric+disease+designation%22'
-               '&forms=8-K,10-K,10-Q&dateRange=custom&startdt=2025-01-01&enddt=2026-12-31')
-        d = get_json(url, headers={"Accept": "application/json"})
+               '&forms=8-K,10-K,10-Q&dateRange=custom&startdt=2025-01-01&enddt='
+               + time.strftime("%Y-%m-%d"))
+        d = get_json_retry(url, headers={"Accept": "application/json"})
         hits = d.get("hits", {})
         total = hits.get("total", {}).get("value")
         filers = []
@@ -407,6 +419,64 @@ def enrich_eligibility(data):
     print(f"  eligibility: assessed {sum(counts.values())} rows -> {counts}")
 
 
+# ---------------------------------------------------------------- per-drug lookups
+MAX_AGE_DAYS = 25      # under a month, so every monthly refresh re-counts
+LOOKUPS = (            # field, function, pause between calls
+    ("pubmed", pubmed_count, 0.34),          # NCBI: <=3 req/s
+    ("trials", trials_count, 0.2),
+    ("chembl", chembl_indications, 0.15),
+)
+
+def refresh_lookups(cands, cache, fresh=False):
+    """Re-query every candidate whose cached lookups are missing or older than
+    MAX_AGE_DAYS. Until 2026-12-27 a cached entry was never looked up again, so
+    counts stayed at their first value. Each source runs in its own thread, one
+    request at a time. A failed lookup keeps the previous value and leaves the
+    entry undated, so the next run tries again. Returns the number refreshed."""
+    today = datetime.date.today()
+    def stale(e):
+        try:
+            return (today - datetime.date.fromisoformat(e["as_of"])).days > MAX_AGE_DAYS
+        except (KeyError, TypeError, ValueError):
+            return True
+    # Query the CLEAN moiety name, not the salt form (the salt token both misses
+    # PubMed and inflates trial counts).
+    todo = {c["unii"]: (c.get("moiety") or c["name"]).lower() for c in cands
+            if fresh or stale(cache.get(c["unii"]) or {})}
+
+    def run(field, fn, pause):
+        got = {}
+        for key, name in todo.items():
+            for attempt in (1, 2):
+                try:
+                    got[key] = fn(name)
+                    break
+                except Exception as ex:
+                    if attempt == 2:
+                        print(f"  [warn] {field} {name[:40]}: {type(ex).__name__} — kept previous")
+                    time.sleep(1.5)
+            time.sleep(pause)
+        print(f"  {field}: {len(got)}/{len(todo)} looked up", flush=True)
+        return got
+
+    with ThreadPoolExecutor(len(LOOKUPS)) as pool:
+        jobs = {f: pool.submit(run, f, fn, pause) for f, fn, pause in LOOKUPS}
+        got = {f: j.result() for f, j in jobs.items()}
+    for key, name in todo.items():
+        e = cache.setdefault(key, {})
+        for field in got:
+            if key in got[field]:
+                e[field] = got[field][key]
+            else:
+                e.setdefault(field, [] if field == "chembl" else None)
+        e["us_orphan"] = us_orphan(name)
+        if all(key in g for g in got.values()):
+            e["as_of"] = today.isoformat()
+        else:
+            e.pop("as_of", None)
+    return len(todo)
+
+
 # ---------------------------------------------------------------- driver
 def main():
     fresh = "--fresh" in sys.argv
@@ -418,41 +488,15 @@ def main():
         data = json.load(fh)
     os.makedirs(CACHE_DIR, exist_ok=True)
     cache = {}
-    if os.path.exists(CACHE) and not fresh:
+    if os.path.exists(CACHE):
         cache = json.load(open(CACHE, encoding="utf-8"))
 
     cands = data["candidates"]
     todo = cands[:limit] if limit else cands
     print(f"enriching {len(todo)} candidates (cache has {len(cache)})")
-    n_fetched = 0
-    for i, c in enumerate(todo, 1):
-        key = c["unii"]
-        name = (c.get("moiety") or c["name"]).lower()
-        e = cache.get(key) if not fresh else None
-        if e is None:
-            # query on the CLEAN moiety name, not the salt form (the salt token
-            # both misses PubMed and inflates trial counts)
-            e = {}
-            try: e["pubmed"] = pubmed_count(name)
-            except Exception: e["pubmed"] = None
-            time.sleep(0.34)                       # NCBI: <=3 req/s
-            try: e["trials"] = trials_count(name)
-            except Exception: e["trials"] = None
-            time.sleep(0.2)
-            e["us_orphan"] = us_orphan(name)
-            cache[key] = e
-            n_fetched += 1
-        # backfill ChEMBL indications for entries cached before this field existed
-        if "chembl" not in e:
-            try: e["chembl"] = chembl_indications(name)
-            except Exception: e["chembl"] = []
-            time.sleep(0.15)
-            cache[key] = e
-            n_fetched += 1
-            if n_fetched % 10 == 0:
-                json.dump(cache, open(CACHE, "w"), indent=1)   # checkpoint
-                nind = len(e.get("chembl") or [])
-                print(f"  {i}/{len(todo)}  {name[:26]:28} pm={e.get('pubmed')} ct={e.get('trials')} chembl={nind}")
+    n_fetched = refresh_lookups(todo, cache, fresh)
+    for c in todo:
+        e = cache[c["unii"]]
         c["pubmed"] = e.get("pubmed")
         c["trials"] = e.get("trials")
         c["us_orphan"] = e.get("us_orphan")

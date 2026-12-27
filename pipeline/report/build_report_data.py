@@ -49,15 +49,20 @@ PRV_DEALS = [
     (2018, 110.0, "RPD", "LUXTURNA", "RPE65 retinal dystrophy"),
     (2018, 80.0, "MCM", "TPOXX", "smallpox"),
     (2019, 105.0, "RPD", "EPIDIOLEX", "Dravet / LGS"),
+    (2020, 100.0, "TD", "ERVEBO", "Ebola virus disease"),
     (2020, 95.0, "RPD", "ZOKINVY", "Hutchinson-Gilford progeria"),
     (2020, 105.0, "RPD", "DANYELZA", "refractory neuroblastoma"),
     (2021, 100.0, "RPD", "IMCIVREE", "POMC / LEPR obesity"),
+    (2021, 105.0, "RPD", "RYPLAZIM", "plasminogen deficiency type 1"),
+    (2021, 105.0, "RPD", "BYLVAY", "progressive familial intrahepatic cholestasis"),
     (2021, 110.0, "RPD", "LIVMARLI", "Alagille syndrome"),
     (2022, 110.0, "RPD", "VOXZOGO", "achondroplasia"),
+    (2022, 110.0, "RPD", "NULIBRY", "molybdenum cofactor deficiency type A"),
     (2022, 110.0, "RPD", "ZTALMY", "CDKL5 deficiency"),
     (2022, 102.0, "RPD", "SKYSONA", "cerebral adrenoleukodystrophy"),
     (2023, 95.0, "RPD", "ZYNTEGLO", "beta-thalassemia"),
     (2023, 102.0, "RPD", "ELEVIDYS", "Duchenne muscular dystrophy"),
+    (2023, 100.0, "RPD", "VYJUVEK", "dystrophic epidermolysis bullosa"),
     (2023, 103.0, "RPD", "LYFGENIA", "sickle cell disease"),
     (2024, 103.0, "TD", "IXCHIQ", "chikungunya"),
     (2024, 105.0, "RPD", "XOLREMDI", "WHIM syndrome"),
@@ -75,10 +80,13 @@ PRV_DEALS = [
     (2026, 187.5, "RPD", "YUVIWEL", "achondroplasia", "closed"),
     (2026, 200.0, "RPD", "LOARGYS", "arginase 1 deficiency", "closed"),
     (2026, 195.0, "RPD", "AVLAYAH", "MPS II / Hunter syndrome"),
+    # One voucher sold twice; neither its original drug nor its seller is disclosed.
+    (2026, 215.0, "RPD", "Undisclosed (Arrowhead bought)", "original drug not disclosed", "closed"),
     (2026, 210.0, "RPD", "GENGLYCOS", "glycogen storage disease Ia", "closed"),
-    (2026, 203.0, "RPD", "FAYUVI", "Sanfilippo syndrome type A", "agreement"),
-    (2026, 190.0, "RPD", "EMCITATE", "MCT8 deficiency", "agreement"),
-    (2026, 205.0, "RPD", "ISEMBYLD", "spinal muscular atrophy", "agreement"),
+    (2026, 203.0, "RPD", "FAYUVI", "Sanfilippo syndrome type A", "closed"),
+    (2026, 190.0, "RPD", "EMCITATE", "MCT8 deficiency", "closed"),
+    (2026, 205.0, "RPD", "ISEMBYLD", "spinal muscular atrophy", "closed"),
+    (2026, 210.0, "RPD", "Undisclosed (Arrowhead resold)", "original drug not disclosed", "agreement"),
 ]
 
 
@@ -170,7 +178,7 @@ def main():
     payload = {
         "generated": d.get("generated", ""),
         "snapshot": d.get("snapshot", ""),
-        "market_as_of": "2026-11-19",
+        "market_as_of": "2026-12-27",
         "candidates": shortlist,
         "groups": {**ATC_MAIN, **{k: subgroup_label(v) for k, v in atc["levels"].items()
                                   if len(k) == 3}},

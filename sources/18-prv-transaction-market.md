@@ -3,7 +3,7 @@
 **Prepared:** 2026-08-06  
 **Scope:** RPD PRV price series (2014–2026); EDGAR query recipes with measured hit counts; prvwatch.com assessment; forward price range 2027–2029. Does NOT duplicate HSR mechanics, deal structure, or the Cyprium/Fortress split precedent (see `24-prv-deal-mechanics.md`), and does NOT duplicate voucher type comparisons (see `23-voucher-instruments-compared.md`).
 
-## Update through 2026-11-19
+## Update through 2026-12-27
 
 The historical analysis below reflects its original August 2026 research date. The site uses a separately maintained, incomplete transaction sample; it includes the following later verified disclosures and distinguishes signed agreements from completed sales.
 
@@ -11,8 +11,16 @@ The historical analysis below reflects its original August 2026 research date. T
 - Knight's $125M 2014 miltefosine voucher sale is supported by its [announcement](https://www.globenewswire.com/news-release/2014/11/19/1439078/0/en/knight-sells-priority-review-voucher-to-gilead.html) and [2014 results](https://s203.q4cdn.com/535621653/files/doc_financials/2014/q4/t4-2014.pdf).
 - Bavarian Nordic's VIMKUNYA $160M transaction was in 2025, not 2024: [company announcement](https://www.bavarian-nordic.com/investor/news/news.aspx?news=7239). Jazz completed its $200M MODEYSO sale in January 2026: [SEC filing](https://www.sec.gov/Archives/edgar/data/1232524/000123252426000045/jazz-20260630.htm).
 - SEZABY: SPARC reports a $195M sale on April 30, 2026 ([annual report](https://nsearchives.nseindia.com/annual_reports/AR_32139_SPARC_2025_2026_A_6318966_06102026110838.pdf)). YUVIWEL: Ascendis closed its $187.5M sale June 17 ([SEC filing](https://www.sec.gov/Archives/edgar/data/1612042/000119312526274306/d78361d6k.htm)). LOARGYS: Immedica completed its $200M sale May 18 ([announcement](https://news.cision.com/immedica-pharma-ab/r/immedica-announces-sale-of-priority-review-voucher-for-usd-200-million%2Cc4349474)).
-- GENGLYCOS: the $210M sale closed October 30. FAYUVI: a $203M sale remained subject to closing conditions as of Ultragenyx's [November 4 filing](https://ir.ultragenyx.com/node/19351/html).
-- EMCITATE: Egetis announced a $190M agreement subject to closing conditions ([company announcement](https://www.egetis.com/sv/news/egetis-therapeutics-enters-agreement-to-sell-priority-review-voucher-for-usd-190-million/)). ISEMBYLD: Scholar Rock's $205M agreement was also subject to closing conditions ([SEC filing](https://www.sec.gov/Archives/edgar/data/1727196/000119312526454423/srrk-20261110.htm)).
+- GENGLYCOS: the $210M sale closed October 30. FAYUVI: Ultragenyx closed its $203M sale November 20 ([SEC filing](https://www.sec.gov/Archives/edgar/data/1515673/000119312526472306/rare-20261120.htm)).
+- EMCITATE: Egetis announced on December 11 that its $190M sale had closed ([company announcement](https://www.egetis.com/news/egetis-therapeutics-announces-closing-of-sale-of-priority-review-voucher-for-usd-190-million/)). ISEMBYLD: Scholar Rock closed its $205M sale to BioNTech US December 8 ([SEC filing](https://www.sec.gov/Archives/edgar/data/1727196/000119312526496036/srrk-20261214.htm)).
+- Arrowhead bought one voucher and is reselling it, so the same voucher appears twice. It paid $215M ([purchase announcement, August 4](https://arrowheadpharma.com/en-us/newsroom/arrowhead-pharmaceuticals-acquires-fda-priority-review-voucher); the price is from [FDAweb](https://www.fdaweb.com/arrowhead-acquires-priority-voucher-to-speed-plozasiran-expanded-indication/), not a filing) and agreed on December 14 to sell it for $210M, subject to the antitrust waiting period ([announcement](https://ir.arrowheadpharma.com/news-releases/news-release-details/arrowhead-pharmaceuticals-sells-fda-priority-review-voucher-210)). Neither the original drug nor the first seller is disclosed. This is the only unclosed deal in the sample.
+- Earlier sales missing from Table 1, added to the site's sample on 2026-12-27:
+  - ERVEBO (tropical disease, 2020): an agreed value of $100M, of which Merck paid Lumos $60M for its 60% share ([SEC filing](https://www.sec.gov/Archives/edgar/data/1126234/000112623420000095/lumo-20200727x8kxex991.htm)).
+  - RYPLAZIM (2021): $105M ([SEC filing](https://www.sec.gov/Archives/edgar/data/1351172/000156459021049252/lmnl-ex991_6.htm)).
+  - BYLVAY (2021): $105M ([SEC filing](https://www.sec.gov/Archives/edgar/data/1322505/000110465921113212/tm2126788d1_ex99-1.htm)).
+  - NULIBRY (2022): $110M ([SEC filing](https://www.sec.gov/Archives/edgar/data/1743881/000119312522154023/d346652dex991.htm)).
+  - VYJUVEK (2023): $100M ([announcement](https://ir.krystalbio.com/news-releases/news-release-details/krystal-biotech-announces-sale-priority-review-voucher-100)).
+- Left out: Joenja's $21.1M transfer, which was priced in advance under a licence rather than by the market, and Gilead's 2016 purchase from PaxVax, whose exact price is not in a primary source.
 
 ---
 

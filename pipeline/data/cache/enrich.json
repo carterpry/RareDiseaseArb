@@ -25,7 +25,7 @@
   "us_orphan": "unknown"
  },
  "HB6PN45W4J": {
-  "pubmed": 36,
+  "pubmed": 37,
   "trials": 35,
   "us_orphan": "unknown",
   "chembl": [
@@ -61,7 +61,8 @@
     "disease": "Huntington Disease",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "58BH47BV6S": {
   "pubmed": 0,
@@ -75,7 +76,7 @@
  },
  "K824X25AYA": {
   "pubmed": 2,
-  "trials": 2,
+  "trials": 3,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -86,7 +87,8 @@
     "disease": "Friedreich Ataxia",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "M59NC4E26P": {
   "pubmed": 1,
@@ -148,10 +150,11 @@
     "disease": "Obsessive-Compulsive Disorder",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "URQ2517572": {
-  "pubmed": 31,
+  "pubmed": 32,
   "trials": 52,
   "us_orphan": "unknown",
   "chembl": [
@@ -187,7 +190,8 @@
     "disease": "Renal Insufficiency",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "2U0X0JA2NB": {
   "pubmed": 0,
@@ -198,7 +202,8 @@
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "55F75LJQ0V": {
   "pubmed": 0,
@@ -206,7 +211,7 @@
   "us_orphan": "unknown"
  },
  "K16AME9I3V": {
-  "pubmed": 34,
+  "pubmed": 35,
   "trials": 34,
   "us_orphan": "unknown",
   "chembl": [
@@ -234,7 +239,8 @@
     "disease": "Aniridia",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "RZ6I9WX68U": {
   "pubmed": 0,
@@ -284,7 +290,8 @@
     "disease": "Cold Urticaria",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "8NT850T0YS": {
   "pubmed": 0,
@@ -297,7 +304,7 @@
   "us_orphan": "unknown"
  },
  "X015L14V0O": {
-  "pubmed": 6,
+  "pubmed": 7,
   "trials": 5,
   "us_orphan": "unknown",
   "chembl": [
@@ -317,7 +324,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "568ET80C3D": {
   "pubmed": 0,
@@ -368,7 +376,8 @@
     "disease": "Inflammation",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "45I14D8O27": {
   "pubmed": 3,
@@ -379,7 +388,8 @@
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "K848JZ4886": {
   "pubmed": 0,
@@ -387,8 +397,8 @@
   "us_orphan": "unknown"
  },
  "8OOT6M1PC7": {
-  "pubmed": 40,
-  "trials": 44,
+  "pubmed": 43,
+  "trials": 45,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -403,7 +413,8 @@
     "disease": "Tuberculosis, Pulmonary",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "VX29JB5XWV": {
   "pubmed": 0,
@@ -488,11 +499,12 @@
     "disease": "Renal Insufficiency",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "G4PX8C4HKV": {
   "pubmed": 8,
-  "trials": 85,
+  "trials": 87,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -507,7 +519,8 @@
     "disease": "Epilepsy",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "PDC6A3C0OX": {
   "pubmed": 14,
@@ -551,7 +564,8 @@
     "disease": "Hemangiosarcoma",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5KN5Y9V01K": {
   "pubmed": 0,
@@ -584,7 +598,8 @@
     "disease": "Kidney Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "E0QN3D755O": {
   "pubmed": 2,
@@ -610,11 +625,12 @@
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "1LM890Q4FY": {
-  "pubmed": 16,
-  "trials": 8,
+  "pubmed": 17,
+  "trials": 9,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -625,7 +641,8 @@
     "disease": "Neoplasms",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "YA84KI1VEW": {
   "pubmed": 13,
@@ -666,7 +683,8 @@
   "pubmed": 0,
   "trials": 6,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "SE4TWR0K2C": {
   "pubmed": 2,
@@ -681,7 +699,8 @@
     "disease": "Carcinoma, Pancreatic Ductal",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "YQE403BP4D": {
   "pubmed": 0,
@@ -726,11 +745,12 @@
     "disease": "Leukemia, Myeloid, Acute",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "468GE2241L": {
   "pubmed": 15,
-  "trials": 17,
+  "trials": 16,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -745,7 +765,8 @@
     "disease": "Urinary Bladder, Overactive",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "309G9J93TP": {
   "pubmed": 0,
@@ -758,8 +779,8 @@
   "us_orphan": "unknown"
  },
  "X3O30D9YMX": {
-  "pubmed": 5,
-  "trials": 66,
+  "pubmed": 6,
+  "trials": 68,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -782,7 +803,8 @@
     "disease": "Kidney Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "YS90V3DTX0": {
   "pubmed": 0,
@@ -831,7 +853,7 @@
  },
  "FU21S769PF": {
   "pubmed": 0,
-  "trials": 8,
+  "trials": 9,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -862,11 +884,12 @@
     "disease": "Carcinoma",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Z1R9N0A399": {
   "pubmed": 4,
-  "trials": 41,
+  "trials": 44,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -877,7 +900,8 @@
     "disease": "Pain",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "X66NSO3N35": {
   "pubmed": 37,
@@ -891,7 +915,7 @@
  },
  "8CZ82ZYY9X": {
   "pubmed": 0,
-  "trials": 12,
+  "trials": 13,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -906,7 +930,8 @@
     "disease": "Kidney Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "06KB629TKV": {
   "pubmed": 1,
@@ -933,7 +958,8 @@
     "disease": "Eczema",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "QVZ3IAR3JS": {
   "pubmed": 2,
@@ -967,7 +993,7 @@
  },
  "WPY40FTH8K": {
   "pubmed": 10,
-  "trials": 37,
+  "trials": 38,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -982,7 +1008,8 @@
     "disease": "Common Cold",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "03A5ORL08Q": {
   "pubmed": 3,
@@ -1022,11 +1049,12 @@
     "disease": "Endometriosis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "T4RS462G19": {
   "pubmed": 0,
-  "trials": 80,
+  "trials": 87,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1053,7 +1081,8 @@
     "disease": "Liver Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "X32KK4201D": {
   "pubmed": 10,
@@ -1081,8 +1110,8 @@
   "us_orphan": "unknown"
  },
  "3XVL385Q0M": {
-  "pubmed": 11,
-  "trials": 66,
+  "pubmed": 12,
+  "trials": 67,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1137,7 +1166,8 @@
     "disease": "Arthritis, Juvenile",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "V72H9867WB": {
   "pubmed": 6,
@@ -1148,7 +1178,8 @@
   "pubmed": 0,
   "trials": 41,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "908SY76S4G": {
   "pubmed": 1,
@@ -1162,7 +1193,7 @@
  },
  "8O74K609HN": {
   "pubmed": 0,
-  "trials": 20,
+  "trials": 21,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1185,7 +1216,8 @@
     "disease": "Dyslipidemias",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "57370OZ3P1": {
   "pubmed": 0,
@@ -1193,8 +1225,8 @@
   "us_orphan": "unknown"
  },
  "RML78EN3XE": {
-  "pubmed": 10,
-  "trials": 48,
+  "pubmed": 11,
+  "trials": 52,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1265,7 +1297,8 @@
     "disease": "Marijuana Abuse",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "721809WQCP": {
   "pubmed": 0,
@@ -1297,7 +1330,8 @@
     "disease": "Asthma",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "9G468C8B13": {
   "pubmed": 1,
@@ -1316,11 +1350,12 @@
     "disease": "Atrial Flutter",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "I6B4B2U96P": {
   "pubmed": 0,
-  "trials": 209,
+  "trials": 210,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1355,7 +1390,8 @@
     "disease": "Depressive Disorder, Major",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5BF646324K": {
   "pubmed": 0,
@@ -1410,7 +1446,8 @@
     "disease": "Lung Neoplasms",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "47ISU063SG": {
   "pubmed": 3,
@@ -1437,7 +1474,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "WRX4NFY03R": {
   "pubmed": 12,
@@ -1504,17 +1542,19 @@
     "disease": "Tuberculosis",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "59XE10C19C": {
-  "pubmed": 55,
+  "pubmed": 58,
   "trials": 27,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "2AE8M83G3E": {
   "pubmed": 7,
-  "trials": 15,
+  "trials": 17,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1537,7 +1577,8 @@
     "disease": "Cold Urticaria",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "AB0BHP2FH0": {
   "pubmed": 2,
@@ -1548,11 +1589,12 @@
     "disease": "Onychomycosis",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4O21U048EF": {
   "pubmed": 10,
-  "trials": 49,
+  "trials": 52,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -1575,7 +1617,8 @@
     "disease": "Stomatitis",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Q1J152VB1P": {
   "pubmed": 10,
@@ -1583,14 +1626,11 @@
   "us_orphan": "unknown",
   "chembl": [
    {
-    "disease": "Severe Acute Respiratory Syndrome",
-    "phase": 3.0
-   },
-   {
     "disease": "Malaria",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "CC6X0L40GW": {
   "pubmed": 2,
@@ -1609,10 +1649,11 @@
     "disease": "Hypotension, Orthostatic",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "200168S0CL": {
-  "pubmed": 40,
+  "pubmed": 42,
   "trials": 40,
   "us_orphan": "unknown",
   "chembl": [
@@ -1648,7 +1689,8 @@
     "disease": "Lewy Body Disease",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "KZF0XM66JC": {
   "pubmed": 0,
@@ -1663,19 +1705,16 @@
     "disease": "Arthralgia",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "C6T4514L4E": {
-  "pubmed": 117,
-  "trials": 118,
+  "pubmed": 118,
+  "trials": 120,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Heart Failure",
-    "phase": 3.0
-   },
-   {
-    "disease": "Severe Acute Respiratory Syndrome",
     "phase": 3.0
    },
    {
@@ -1730,18 +1769,20 @@
     "disease": "Heart Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "E61Q31EK2F": {
   "pubmed": 33,
-  "trials": 66,
+  "trials": 68,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Polycystic Ovary Syndrome",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "GB2433A4M3": {
   "pubmed": 1,
@@ -1760,7 +1801,8 @@
     "disease": "Premature Ejaculation",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "7F80CC3NNV": {
   "pubmed": 2,
@@ -1775,10 +1817,11 @@
     "disease": "Irritable Bowel Syndrome",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "76K53XP4TO": {
-  "pubmed": 23,
+  "pubmed": 24,
   "trials": 15,
   "us_orphan": "unknown",
   "chembl": [
@@ -1790,7 +1833,8 @@
     "disease": "Diarrhea, Infantile",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "FF9X0205V2": {
   "pubmed": 2,
@@ -1817,7 +1861,8 @@
     "disease": "Depressive Disorder, Major",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "53S5U404NU": {
   "pubmed": 0,
@@ -1836,13 +1881,15 @@
     "disease": "Kidney Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "QG05NRB077": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "ZH516LNZ10": {
   "pubmed": 17,
@@ -1881,10 +1928,11 @@
     "disease": "Cocaine-Related Disorders",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5587267Z69": {
-  "pubmed": 49,
+  "pubmed": 52,
   "trials": 83,
   "us_orphan": "unknown",
   "chembl": [
@@ -1924,13 +1972,15 @@
     "disease": "Parkinson Disease",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "43B2M34G2V": {
-  "pubmed": 62,
+  "pubmed": 64,
   "trials": 33,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "81BMQ80QRL": {
   "pubmed": 0,
@@ -1961,7 +2011,8 @@
     "disease": "Gastroparesis",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "RPK779R03H": {
   "pubmed": 3,
@@ -1996,11 +2047,12 @@
     "disease": "Pulpitis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "88TWF8015Y": {
   "pubmed": 2,
-  "trials": 103,
+  "trials": 105,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2019,7 +2071,8 @@
     "disease": "Leiomyoma",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "661FH77Z3P": {
   "pubmed": 3,
@@ -2028,7 +2081,7 @@
  },
  "N9A0A0R9S8": {
   "pubmed": 3,
-  "trials": 40,
+  "trials": 42,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2067,7 +2120,8 @@
     "disease": "Peripheral Nervous System Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "250PJI13LM": {
   "pubmed": 3,
@@ -2090,17 +2144,19 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "740J2QX53R": {
   "pubmed": 3,
-  "trials": 10,
+  "trials": 11,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "7QM776WJ5N": {
   "pubmed": 1,
-  "trials": 55,
+  "trials": 58,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2135,7 +2191,8 @@
     "disease": "Menorrhagia",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "182ECH14UH": {
   "pubmed": 5,
@@ -2146,7 +2203,8 @@
     "disease": "Acute Kidney Injury",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "9CLV70W7HS": {
   "pubmed": 20,
@@ -2177,7 +2235,8 @@
     "disease": "Epilepsy",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "GVV4Z879SP": {
   "pubmed": 9,
@@ -2208,13 +2267,15 @@
     "disease": "Cognitive Dysfunction",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "I00Q766CZ2": {
   "pubmed": 0,
-  "trials": 5,
+  "trials": 6,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "TQD7Q784P1": {
   "pubmed": 4,
@@ -2229,7 +2290,8 @@
     "disease": "Irritable Bowel Syndrome",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "290ZY759PI": {
   "pubmed": 1,
@@ -2240,18 +2302,20 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "852A84Y8LS": {
   "pubmed": 0,
-  "trials": 5,
+  "trials": 6,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Infections",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "260080034N": {
   "pubmed": 1,
@@ -2270,7 +2334,8 @@
     "disease": "Angina, Stable",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "A78GF17HJS": {
   "pubmed": 2,
@@ -2293,7 +2358,8 @@
     "disease": "Cerebrovascular Disorders",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "M75MZG2236": {
   "pubmed": 2,
@@ -2304,7 +2370,8 @@
     "disease": "Cough",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3483C2H13H": {
   "pubmed": 1,
@@ -2319,7 +2386,8 @@
     "disease": "Eye Infections",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "76J0853EKA": {
   "pubmed": 5,
@@ -2334,7 +2402,8 @@
     "disease": "Bronchitis, Chronic",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "PJ0Y7AZB63": {
   "pubmed": 2,
@@ -2365,7 +2434,8 @@
     "disease": "Substance-Related Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "SLE31693IV": {
   "pubmed": 0,
@@ -2376,11 +2446,12 @@
     "disease": "Nasal Obstruction",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Y9449Q51XH": {
   "pubmed": 10,
-  "trials": 27,
+  "trials": 29,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2415,7 +2486,8 @@
     "disease": "Bipolar Disorder",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "73H7UDN6EC": {
   "pubmed": 1,
@@ -2430,21 +2502,23 @@
     "disease": "Ischemic Stroke",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "OZE0372S5A": {
   "pubmed": 2,
-  "trials": 29,
+  "trials": 32,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "21KOF230FA": {
-  "pubmed": 31,
+  "pubmed": 32,
   "trials": 11,
   "us_orphan": "unknown",
   "chembl": [
@@ -2452,11 +2526,12 @@
     "disease": "Bacterial Infections",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "6E20216Q0L": {
-  "pubmed": 503,
-  "trials": 359,
+  "pubmed": 522,
+  "trials": 367,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2511,10 +2586,11 @@
     "disease": "Hypoglycemia",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "LAH70H9JPH": {
-  "pubmed": 11,
+  "pubmed": 12,
   "trials": 5,
   "us_orphan": "unknown",
   "chembl": [
@@ -2546,7 +2622,8 @@
     "disease": "Tic Disorders",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Y92OUS2H9B": {
   "pubmed": 2,
@@ -2569,7 +2646,8 @@
     "disease": "Diabetes Mellitus, Type 1",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3O31P6T4G3": {
   "pubmed": 9,
@@ -2588,7 +2666,8 @@
     "disease": "Dyspnea",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "7D6EM3S13P": {
   "pubmed": 1,
@@ -2603,10 +2682,11 @@
     "disease": "Acne Vulgaris",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "V4TKW1454M": {
-  "pubmed": 34,
+  "pubmed": 36,
   "trials": 17,
   "us_orphan": "unknown",
   "chembl": [
@@ -2630,7 +2710,8 @@
     "disease": "Pain",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "00DPD30SOY": {
   "pubmed": 16,
@@ -2653,11 +2734,12 @@
     "disease": "Myelodysplastic Syndromes",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5921X1560Q": {
   "pubmed": 0,
-  "trials": 806,
+  "trials": 813,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2677,14 +2759,11 @@
     "phase": 2.0
    },
    {
-    "disease": "Severe Acute Respiratory Syndrome",
-    "phase": 2.0
-   },
-   {
     "disease": "Rosacea",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "947S0YZ36I": {
   "pubmed": 5,
@@ -2735,7 +2814,8 @@
     "disease": "Stress Disorders, Post-Traumatic",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "P67IM25ID8": {
   "pubmed": 1,
@@ -2746,13 +2826,15 @@
     "disease": "Hypertension",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "H6630PU5ZJ": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "8KQ660G60G": {
   "pubmed": 82,
@@ -2767,30 +2849,34 @@
     "disease": "Thyrotoxicosis",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "W13O82Z7HL": {
   "pubmed": 1,
   "trials": 3,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "24YL531VOH": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "C7C2QDD75P": {
   "pubmed": 0,
-  "trials": 5,
+  "trials": 6,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Diabetes Mellitus",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "CV71VTP0VN": {
   "pubmed": 0,
@@ -2801,13 +2887,15 @@
     "disease": "Dementia",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "GRI7WFR424": {
   "pubmed": 3,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "GU56C842ZA": {
   "pubmed": 0,
@@ -2834,7 +2922,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "7Y4N11PXO8": {
   "pubmed": 2,
@@ -2853,10 +2942,11 @@
     "disease": "Inflammation",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "DRB57K47QC": {
-  "pubmed": 3,
+  "pubmed": 4,
   "trials": 4,
   "us_orphan": "unknown",
   "chembl": [
@@ -2868,11 +2958,12 @@
     "disease": "Ehlers-Danlos Syndrome",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "KD510K1IQW": {
   "pubmed": 3,
-  "trials": 376,
+  "trials": 387,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -2883,13 +2974,15 @@
     "disease": "Fever",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "0813BZ6866": {
   "pubmed": 20,
   "trials": 17,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "0C5DBZ19HV": {
   "pubmed": 2,
@@ -2912,13 +3005,15 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "17432CG1KU": {
   "pubmed": 0,
   "trials": 7,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "ER09126G7A": {
   "pubmed": 4,
@@ -2941,7 +3036,8 @@
     "disease": "Migraine Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "G20G12V769": {
   "pubmed": 4,
@@ -2956,7 +3052,8 @@
     "disease": "Eye Infections",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "543512OBTC": {
   "pubmed": 1,
@@ -2975,7 +3072,8 @@
     "disease": "Epilepsy",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "PXW8U3YXDV": {
   "pubmed": 12,
@@ -2998,10 +3096,11 @@
     "disease": "Infertility",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "19KW7PI29F": {
-  "pubmed": 3,
+  "pubmed": 4,
   "trials": 4,
   "us_orphan": "unknown",
   "chembl": [
@@ -3009,7 +3108,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "98QS4N58TW": {
   "pubmed": 1,
@@ -3024,7 +3124,8 @@
     "disease": "Bile Duct Diseases",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "J8WA3K39B7": {
   "pubmed": 0,
@@ -3051,7 +3152,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "80Q9QWN15M": {
   "pubmed": 1,
@@ -3062,11 +3164,12 @@
     "disease": "Ovarian Hyperstimulation Syndrome",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "FCB9EGG971": {
   "pubmed": 8,
-  "trials": 87,
+  "trials": 88,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3121,7 +3224,8 @@
     "disease": "Precursor Cell Lymphoblastic Leukemia-Lymphoma",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5V141XK28X": {
   "pubmed": 2,
@@ -3132,7 +3236,8 @@
     "disease": "Rheumatic Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "2M3055079H": {
   "pubmed": 2,
@@ -3151,7 +3256,8 @@
     "disease": "Colorectal Neoplasms",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5XZM1R3DKF": {
   "pubmed": 1,
@@ -3182,7 +3288,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "ZB6F8MY53V": {
   "pubmed": 7,
@@ -3197,10 +3304,11 @@
     "disease": "Ascites",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "R7PLA2DM0J": {
-  "pubmed": 53,
+  "pubmed": 57,
   "trials": 21,
   "us_orphan": "unknown",
   "chembl": [
@@ -3212,7 +3320,8 @@
     "disease": "Migraine Disorders",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "JCV8365FWN": {
   "pubmed": 1,
@@ -3243,7 +3352,8 @@
     "disease": "Deglutition Disorders",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "C2W72OJ5ZU": {
   "pubmed": 1,
@@ -3254,10 +3364,11 @@
     "disease": "Psoriasis",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "03QB156W6I": {
-  "pubmed": 5,
+  "pubmed": 6,
   "trials": 16,
   "us_orphan": "unknown",
   "chembl": [
@@ -3273,25 +3384,29 @@
     "disease": "Bacteremia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "620X0222FQ": {
   "pubmed": 19,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "N2Z8ALG4U5": {
   "pubmed": 6,
   "trials": 4,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "6V88E24N5T": {
   "pubmed": 0,
   "trials": 4,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "I7GG1YUC5V": {
   "pubmed": 0,
@@ -3302,28 +3417,31 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "42H8PQ0NMJ": {
   "pubmed": 1,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "T1X8S697GT": {
   "pubmed": 3,
-  "trials": 15,
+  "trials": 16,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Low Back Pain",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "U3RSY48JW5": {
-  "pubmed": 49,
-  "trials": 7250,
+  "pubmed": 51,
+  "trials": 7642,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3386,11 +3504,12 @@
     "disease": "Obesity",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "536BQ2JVC7": {
   "pubmed": 6,
-  "trials": 72,
+  "trials": 77,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3432,24 +3551,23 @@
    {
     "disease": "Alcoholism",
     "phase": 2.0
-   },
-   {
-    "disease": "Severe Acute Respiratory Syndrome",
-    "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "9902116282": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "4U5MP5IUD8": {
   "pubmed": 9,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "5402501F0W": {
   "pubmed": 3,
@@ -3480,48 +3598,55 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "DO22K1PRDJ": {
   "pubmed": 0,
   "trials": 5,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "4RP92LYZ2F": {
   "pubmed": 18,
-  "trials": 25,
+  "trials": 26,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Pain",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "0BY8440V3N": {
   "pubmed": 8,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "501Q5EQ1GM": {
   "pubmed": 8,
   "trials": 5,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "M671F9NLEA": {
   "pubmed": 2,
   "trials": 20,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "68P0556B0U": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "F8252JGO9S": {
   "pubmed": 1,
@@ -3532,19 +3657,22 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "K253365DXI": {
   "pubmed": 4,
   "trials": 3,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "776S0UP252": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "BW7H1TJS22": {
   "pubmed": 0,
@@ -3563,7 +3691,8 @@
     "disease": "Polycystic Kidney, Autosomal Dominant",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "JTG7R315LK": {
   "pubmed": 2,
@@ -3582,37 +3711,43 @@
     "disease": "Dyspepsia",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "759N8462G8": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "0SRQ75X9I9": {
   "pubmed": 1,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "U60U6P08SP": {
   "pubmed": 4,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "10F89177CO": {
   "pubmed": 0,
   "trials": 22,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "9E75Q6SUUB": {
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "UZC80HAU42": {
   "pubmed": 1,
@@ -3623,7 +3758,8 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1Z0YFI05OO": {
   "pubmed": 0,
@@ -3638,11 +3774,12 @@
     "disease": "Insulin Resistance",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "EJ27X76M46": {
   "pubmed": 0,
-  "trials": 285,
+  "trials": 291,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3725,7 +3862,8 @@
     "disease": "Wounds and Injuries",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "2K3L8O9SOV": {
   "pubmed": 3,
@@ -3740,7 +3878,8 @@
     "disease": "Hypersensitivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "C7Z4ITI7L7": {
   "pubmed": 20,
@@ -3759,7 +3898,8 @@
     "disease": "Coronary Disease",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "22M9P70OQ9": {
   "pubmed": 12,
@@ -3782,7 +3922,8 @@
     "disease": "Heart Failure",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "P0J3387W3S": {
   "pubmed": 3,
@@ -3793,7 +3934,8 @@
     "disease": "Anxiety",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "244O1F90NA": {
   "pubmed": 2,
@@ -3804,11 +3946,12 @@
     "disease": "Hypersensitivity",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "260456HAM0": {
   "pubmed": 14,
-  "trials": 44,
+  "trials": 46,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3817,10 +3960,6 @@
    },
    {
     "disease": "Myocardial Infarction",
-    "phase": 3.0
-   },
-   {
-    "disease": "Severe Acute Respiratory Syndrome",
     "phase": 3.0
    },
    {
@@ -3843,7 +3982,8 @@
     "disease": "Radiation Pneumonitis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "PM5LI0P38J": {
   "pubmed": 4,
@@ -3858,7 +3998,8 @@
     "disease": "Inflammatory Bowel Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "A8M33244M6": {
   "pubmed": 0,
@@ -3869,23 +4010,26 @@
     "disease": "Bacterial Infections",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "42NCM1BW43": {
   "pubmed": 1,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "3G943U18KM": {
   "pubmed": 4,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "K9AY9IR2SD": {
   "pubmed": 1,
-  "trials": 25,
+  "trials": 26,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3916,11 +4060,12 @@
     "disease": "Feeding and Eating Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "7LP2MPO46S": {
   "pubmed": 0,
-  "trials": 69,
+  "trials": 72,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -3967,7 +4112,8 @@
     "disease": "Hyperhomocysteinemia",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "P55703ZRZY": {
   "pubmed": 3,
@@ -3978,13 +4124,15 @@
     "disease": "Digestive System Diseases",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "T3CHA1B51H": {
   "pubmed": 2,
-  "trials": 47,
+  "trials": 48,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "2VBY96ASWJ": {
   "pubmed": 0,
@@ -3995,13 +4143,15 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "W4K0AE8XW9": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "LYH6F7I22E": {
   "pubmed": 0,
@@ -4028,7 +4178,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "MM6384NG73": {
   "pubmed": 19,
@@ -4043,7 +4194,8 @@
     "disease": "Peptic Ulcer",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "R8I97I2L24": {
   "pubmed": 1,
@@ -4058,13 +4210,15 @@
     "disease": "Digestive System Diseases",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "LT69WY1J6D": {
   "pubmed": 3,
   "trials": 5,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "69M5L7BXEK": {
   "pubmed": 4,
@@ -4075,7 +4229,8 @@
     "disease": "Cough",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "ZCN055599V": {
   "pubmed": 0,
@@ -4086,7 +4241,8 @@
     "disease": "Anxiety",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4HU6J11EL5": {
   "pubmed": 4,
@@ -4130,10 +4286,6 @@
     "phase": 2.0
    },
    {
-    "disease": "Severe Acute Respiratory Syndrome",
-    "phase": 2.0
-   },
-   {
     "disease": "Pemphigoid, Bullous",
     "phase": 2.0
    },
@@ -4149,7 +4301,8 @@
     "disease": "Epidermolysis Bullosa, Junctional",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "269M3QL74S": {
   "pubmed": 0,
@@ -4160,7 +4313,8 @@
     "disease": "Eye Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "VJB5FW9W9J": {
   "pubmed": 0,
@@ -4171,7 +4325,8 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "C5QA4GLR9M": {
   "pubmed": 0,
@@ -4198,7 +4353,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3T5NG4Q468": {
   "pubmed": 0,
@@ -4217,11 +4373,12 @@
     "disease": "Respiratory Tract Diseases",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "6T9949G4LZ": {
   "pubmed": 0,
-  "trials": 14,
+  "trials": 15,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -4232,13 +4389,15 @@
     "disease": "Atrial Fibrillation",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "G5B860B0G1": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "C1LJO185Q9": {
   "pubmed": 0,
@@ -4265,18 +4424,20 @@
     "disease": "Obesity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "2H52Z9F2Q5": {
   "pubmed": 12,
-  "trials": 2,
+  "trials": 3,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Bacterial Infections",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3405M6FD73": {
   "pubmed": 1,
@@ -4287,7 +4448,8 @@
     "disease": "Psychotic Disorders",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "GXM4PER6WZ": {
   "pubmed": 0,
@@ -4298,7 +4460,8 @@
     "disease": "Hypospadias",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5O6VWA87VA": {
   "pubmed": 0,
@@ -4325,10 +4488,11 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "RSA8KO39WH": {
-  "pubmed": 26,
+  "pubmed": 27,
   "trials": 85,
   "us_orphan": "unknown",
   "chembl": [
@@ -4388,13 +4552,15 @@
     "disease": "Lymphoma, Non-Hodgkin",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "BYK4592A3Q": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "Y6BHZ28O92": {
   "pubmed": 0,
@@ -4409,7 +4575,8 @@
     "disease": "Hypersensitivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4POG0RL69O": {
   "pubmed": 3,
@@ -4428,7 +4595,8 @@
     "disease": "Familial Primary Pulmonary Hypertension",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "I0A84520Y9": {
   "pubmed": 0,
@@ -4439,31 +4607,36 @@
     "disease": "Digestive System Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Z05HCY0X1T": {
   "pubmed": 1,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "48TCX9A1VT": {
   "pubmed": 4,
-  "trials": 31,
+  "trials": 32,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "WH41D8433D": {
   "pubmed": 3,
-  "trials": 27,
+  "trials": 28,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "WIX85M1A6R": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "X24X82MX4X": {
   "pubmed": 0,
@@ -4474,7 +4647,8 @@
     "disease": "Anxiety",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1326R5J1IA": {
   "pubmed": 0,
@@ -4486,7 +4660,8 @@
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "G9L6B3W684": {
   "pubmed": 1,
@@ -4497,18 +4672,20 @@
     "disease": "Lung Diseases, Obstructive",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "6CL9Y5YZEQ": {
   "pubmed": 1,
-  "trials": 3,
+  "trials": 4,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Acne Vulgaris",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "15B0523P5L": {
   "pubmed": 0,
@@ -4519,7 +4696,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "D23ZXO613C": {
   "pubmed": 0,
@@ -4546,7 +4724,8 @@
     "disease": "Substance-Related Disorders",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "62XCK0G93T": {
   "pubmed": 6,
@@ -4569,7 +4748,8 @@
     "disease": "Colonic Neoplasms",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Q0XV76B96L": {
   "pubmed": 0,
@@ -4580,7 +4760,8 @@
     "disease": "Rheumatic Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "EEO29FZT86": {
   "pubmed": 0,
@@ -4615,7 +4796,8 @@
     "disease": "Prostatic Neoplasms",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "G083B71P98": {
   "pubmed": 7,
@@ -4626,18 +4808,20 @@
     "disease": "Neuroendocrine Tumors",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4449F8I3LE": {
   "pubmed": 0,
-  "trials": 0,
+  "trials": 1,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Attention Deficit Disorder with Hyperactivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "J42298IESW": {
   "pubmed": 1,
@@ -4664,7 +4848,8 @@
     "disease": "Prostatitis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1199LEX5N8": {
   "pubmed": 3,
@@ -4679,13 +4864,15 @@
     "disease": "Tuberculosis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1LS1T6R34C": {
   "pubmed": 1,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "ZX3KEK657Z": {
   "pubmed": 5,
@@ -4701,7 +4888,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "40257685LM": {
   "pubmed": 0,
@@ -4712,7 +4900,8 @@
     "disease": "Eye Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "6I97Z6S135": {
   "pubmed": 0,
@@ -4723,7 +4912,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "97O6X78C53": {
   "pubmed": 2,
@@ -4750,7 +4940,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "9M363FGA7J": {
   "pubmed": 0,
@@ -4761,13 +4952,15 @@
     "disease": "Parkinson Disease",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "SDS4N642GG": {
   "pubmed": 7,
   "trials": 4,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "3UVD77BP8R": {
   "pubmed": 0,
@@ -4782,7 +4975,8 @@
     "disease": "Hypersensitivity",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "D6VHC87LLS": {
   "pubmed": 0,
@@ -4793,11 +4987,12 @@
     "disease": "Amebiasis",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "60M22SGW66": {
   "pubmed": 2,
-  "trials": 28,
+  "trials": 29,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -4808,7 +5003,8 @@
     "disease": "Cognitive Dysfunction",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "17S83WON0I": {
   "pubmed": 1,
@@ -4819,11 +5015,12 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "F0R1QK73KB": {
   "pubmed": 0,
-  "trials": 3,
+  "trials": 4,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -4834,7 +5031,8 @@
     "disease": "Dermatitis, Atopic",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "A2JGV5CNU4": {
   "pubmed": 1,
@@ -4845,13 +5043,15 @@
     "disease": "Psychotic Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "NH5000009I": {
   "pubmed": 5,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "PCU411F5L6": {
   "pubmed": 4,
@@ -4866,13 +5066,15 @@
     "disease": "Aortic Valve Stenosis",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "L164909TBI": {
   "pubmed": 1,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "94WNJ5U8L7": {
   "pubmed": 1,
@@ -4903,41 +5105,46 @@
     "disease": "Acute Kidney Injury",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "X3FZE77O60": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "R8M46911LR": {
   "pubmed": 2,
-  "trials": 1,
+  "trials": 2,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Helminthiasis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "EQ35YMS20Q": {
   "pubmed": 3,
-  "trials": 14,
+  "trials": 15,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Thrombosis",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "A571S2B3JE": {
   "pubmed": 1,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "0Z802HMY7H": {
   "pubmed": 0,
@@ -4948,7 +5155,8 @@
     "disease": "Hypertension",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "903A9K181P": {
   "pubmed": 0,
@@ -4959,7 +5167,8 @@
     "disease": "Migraine Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "OCA4JT7PAW": {
   "pubmed": 0,
@@ -4970,13 +5179,15 @@
     "disease": "Depressive Disorder",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1501393LY5": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "S5969B6237": {
   "pubmed": 0,
@@ -4987,7 +5198,8 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "R133MWH7X1": {
   "pubmed": 4,
@@ -4998,7 +5210,8 @@
     "disease": "Rheumatic Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "25TLU22Q8H": {
   "pubmed": 4,
@@ -5009,13 +5222,15 @@
     "disease": "Psychotic Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "EFA30X554H": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "LPP64AWZ7L": {
   "pubmed": 2,
@@ -5026,7 +5241,8 @@
     "disease": "Cough",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "362QBC4NL0": {
   "pubmed": 0,
@@ -5041,19 +5257,22 @@
     "disease": "Myalgia",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "27L0EP6IZK": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "S491HH391H": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "76YOO33643": {
   "pubmed": 2,
@@ -5068,7 +5287,8 @@
     "disease": "Tuberculosis, Pulmonary",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "AK5Q5FZH2R": {
   "pubmed": 0,
@@ -5095,7 +5315,8 @@
     "disease": "Schizophrenia",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "W9A18RJ49B": {
   "pubmed": 0,
@@ -5106,19 +5327,22 @@
     "disease": "Hypersensitivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "9164VT6ANB": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "X81L78B3RB": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "Z7N0Y673NU": {
   "pubmed": 2,
@@ -5133,13 +5357,15 @@
     "disease": "Hemorrhoids",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "IN1233R0JO": {
   "pubmed": 1,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "RUA6CWU76G": {
   "pubmed": 9,
@@ -5150,7 +5376,8 @@
     "disease": "Epilepsy",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "G54D0HMY25": {
   "pubmed": 0,
@@ -5161,7 +5388,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "U29O83JAZW": {
   "pubmed": 0,
@@ -5172,60 +5400,69 @@
     "disease": "Psychotic Disorders",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3VQ38D63M7": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "568Z59H7ZJ": {
   "pubmed": 1,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "OZQ8O62H53": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "TYR2U59WMA": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "08J2K08A3Y": {
   "pubmed": 1,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "5L16LKN964": {
   "pubmed": 0,
-  "trials": 0,
+  "trials": 1,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Attention Deficit Disorder with Hyperactivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "U8CJK0JH5M": {
   "pubmed": 4,
   "trials": 6,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "VLL71EBS9Z": {
-  "pubmed": 42,
-  "trials": 241,
+  "pubmed": 43,
+  "trials": 247,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "3AA6IZ48YK": {
   "pubmed": 0,
@@ -5236,10 +5473,11 @@
     "disease": "Cough",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "75473V2YZK": {
-  "pubmed": 1,
+  "pubmed": 2,
   "trials": 1,
   "us_orphan": "unknown",
   "chembl": [
@@ -5251,30 +5489,34 @@
     "disease": "Digestive System Diseases",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "6PU1E16C9W": {
   "pubmed": 2,
   "trials": 4,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "6931E8LH07": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "81F061RQS4": {
   "pubmed": 1,
-  "trials": 1,
+  "trials": 2,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Hemorrhage",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "XJ73B0K6KB": {
   "pubmed": 0,
@@ -5285,7 +5527,8 @@
     "disease": "Digestive System Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "8P4W949T8K": {
   "pubmed": 6,
@@ -5296,7 +5539,8 @@
     "disease": "Bacterial Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "HM4YQM8WRC": {
   "pubmed": 2,
@@ -5307,13 +5551,15 @@
     "disease": "Nausea",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "36W53O7109": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "CHG7QC509W": {
   "pubmed": 0,
@@ -5328,13 +5574,15 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Z7489237QT": {
   "pubmed": 3,
   "trials": 3,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "704083NI0R": {
   "pubmed": 0,
@@ -5345,19 +5593,22 @@
     "disease": "Bacterial Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "V7DXN0M42R": {
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "SYP56O3GJG": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "GYL649Z0HY": {
   "pubmed": 0,
@@ -5368,7 +5619,8 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "YM183K0H63": {
   "pubmed": 2,
@@ -5379,31 +5631,36 @@
     "disease": "Pain",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "O91W32476G": {
   "pubmed": 2,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "2N9HM3X95F": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "W656S9I00W": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "772EN3BH6I": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "MPM23GMO7Z": {
   "pubmed": 4,
@@ -5418,13 +5675,15 @@
     "disease": "Asthma",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "V7O1U41C9B": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "MH922908EB": {
   "pubmed": 0,
@@ -5441,19 +5700,22 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "60GCX7Y6BH": {
   "pubmed": 3,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "M7522JYX1H": {
   "pubmed": 35,
   "trials": 39,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "GQ7JL9P5I2": {
   "pubmed": 4,
@@ -5495,7 +5757,8 @@
     "disease": "Osteomyelitis",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "7OW73204U1": {
   "pubmed": 4,
@@ -5506,7 +5769,8 @@
     "disease": "Amebiasis",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4V7M9137X9": {
   "pubmed": 2,
@@ -5517,7 +5781,8 @@
     "disease": "Liver Diseases",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "3DQS188SY5": {
   "pubmed": 0,
@@ -5528,7 +5793,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "8ZCA2I2L11": {
   "pubmed": 0,
@@ -5539,7 +5805,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "D892HFI3XA": {
   "pubmed": 0,
@@ -5550,7 +5817,8 @@
     "disease": "Depressive Disorder",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "WVZ7K9P0JY": {
   "pubmed": 0,
@@ -5565,7 +5833,8 @@
     "disease": "Hypersensitivity",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "HV13HFS217": {
   "pubmed": 26,
@@ -5580,19 +5849,22 @@
     "disease": "Bacterial Infections",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "EK22QV7701": {
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "077DN93G5B": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "ZF3786Q2E8": {
   "pubmed": 3,
@@ -5607,28 +5879,31 @@
     "disease": "Leishmaniasis",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "CZ87T54W8W": {
   "pubmed": 0,
-  "trials": 18,
+  "trials": 19,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "M0T18YH28D": {
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "BR1SN1JS2W": {
   "pubmed": 17,
-  "trials": 627,
+  "trials": 660,
   "us_orphan": "unknown",
   "chembl": [
    {
@@ -5639,7 +5914,8 @@
     "disease": "Multiple Sclerosis",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "238S75V9AV": {
   "pubmed": 4,
@@ -5650,7 +5926,8 @@
     "disease": "Nausea",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "PW8QYA7KI0": {
   "pubmed": 0,
@@ -5665,13 +5942,15 @@
     "disease": "Erectile Dysfunction",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "8U27U3RIN4": {
   "pubmed": 13,
-  "trials": 7,
+  "trials": 9,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "368IVD6M32": {
   "pubmed": 0,
@@ -5682,7 +5961,8 @@
     "disease": "Respiratory Tract Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "469ULX0H4G": {
   "pubmed": 0,
@@ -5697,7 +5977,8 @@
     "disease": "Carcinoma, Squamous Cell",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "S846B891OR": {
   "pubmed": 0,
@@ -5708,7 +5989,8 @@
     "disease": "Low Back Pain",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "67220MCM01": {
   "pubmed": 0,
@@ -5719,7 +6001,8 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "P7W01638W6": {
   "pubmed": 2,
@@ -5730,7 +6013,8 @@
     "disease": "Leukemia, Myeloid, Acute",
     "phase": 3.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "J31IL9Z2EE": {
   "pubmed": 10,
@@ -5745,7 +6029,8 @@
     "disease": "Muscular Dystrophy, Duchenne",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "T3XOS33TIQ": {
   "pubmed": 0,
@@ -5756,13 +6041,15 @@
     "disease": "Migraine Disorders",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "T2M58D6LA8": {
   "pubmed": 0,
   "trials": 2,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "6QK969R2IF": {
   "pubmed": 4,
@@ -5773,7 +6060,8 @@
     "disease": "Constipation",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "707484X33X": {
   "pubmed": 2,
@@ -5784,18 +6072,20 @@
     "disease": "Ectoparasitic Infestations",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "4YC2PY3AEU": {
   "pubmed": 0,
-  "trials": 0,
+  "trials": 1,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Eye Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "785363R681": {
   "pubmed": 18,
@@ -5806,7 +6096,8 @@
     "disease": "Neoplasms",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5286RBZ882": {
   "pubmed": 0,
@@ -5817,19 +6108,22 @@
     "disease": "Anxiety",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "LT12J5HVR8": {
   "pubmed": 3,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "L903J9JPYV": {
   "pubmed": 0,
   "trials": 3,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "3G0285N20N": {
   "pubmed": 7,
@@ -5856,7 +6150,8 @@
     "disease": "Stomach Ulcer",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "DQ6KK6GV93": {
   "pubmed": 0,
@@ -5867,30 +6162,34 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "V39YPH45FZ": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "7E8Q32N75N": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "2R7O1ET613": {
   "pubmed": 1,
-  "trials": 8,
+  "trials": 9,
   "us_orphan": "unknown",
   "chembl": [
    {
     "disease": "Eye Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "CY3RNB3K4T": {
   "pubmed": 0,
@@ -5917,7 +6216,8 @@
     "disease": "Mouth Neoplasms",
     "phase": 0.5
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "11941YC6RN": {
   "pubmed": 1,
@@ -5932,7 +6232,8 @@
     "disease": "Asthma",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "VI08KS44V0": {
   "pubmed": 0,
@@ -5943,7 +6244,8 @@
     "disease": "Digestive System Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "Y521XM2900": {
   "pubmed": 0,
@@ -5954,13 +6256,15 @@
     "disease": "Bacterial Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "5G06TVY3R7": {
   "pubmed": 3,
-  "trials": 55,
+  "trials": 59,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "CKS1YQ9W1J": {
   "pubmed": 0,
@@ -5971,19 +6275,22 @@
     "disease": "Rheumatic Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1W6L629B4K": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "55FE6NPG89": {
   "pubmed": 0,
   "trials": 0,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "0D771IS0FH": {
   "pubmed": 0,
@@ -5994,7 +6301,8 @@
     "disease": "Ectoparasitic Infestations",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "H1187LU49Q": {
   "pubmed": 0,
@@ -6005,13 +6313,15 @@
     "disease": "Digestive System Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "1M2IB31DTS": {
   "pubmed": 1,
-  "trials": 3,
+  "trials": 4,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "H64JRU6GJ0": {
   "pubmed": 11,
@@ -6034,7 +6344,8 @@
     "disease": "Melanoma",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "H191JFG8WA": {
   "pubmed": 0,
@@ -6045,7 +6356,8 @@
     "disease": "Virus Diseases",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "C27HY5RFU5": {
   "pubmed": 0,
@@ -6056,7 +6368,8 @@
     "disease": "Parkinson Disease",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "996XVD0JHT": {
   "pubmed": 2,
@@ -6067,7 +6380,8 @@
     "disease": "Cardiovascular Diseases",
     "phase": 4.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "RQ12GMY0FZ": {
   "pubmed": 1,
@@ -6078,13 +6392,15 @@
     "disease": "Bacterial Infections",
     "phase": 2.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "03J11K103C": {
   "pubmed": 0,
   "trials": 1,
   "us_orphan": "unknown",
-  "chembl": []
+  "chembl": [],
+  "as_of": "2026-12-27"
  },
  "N0JWC7RO00": {
   "pubmed": 1,
@@ -6107,7 +6423,8 @@
     "disease": "Prurigo",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  },
  "MNZ4OP95CF": {
   "pubmed": 0,
@@ -6130,6 +6447,7 @@
     "disease": "Prostatic Neoplasms, Castration-Resistant",
     "phase": 1.0
    }
-  ]
+  ],
+  "as_of": "2026-12-27"
  }
 }

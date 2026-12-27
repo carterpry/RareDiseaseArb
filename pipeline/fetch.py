@@ -14,15 +14,16 @@ sources/_recovered/MINED-drug-data-sources.md.
 Run:  python3 pipeline/fetch.py            # refresh all
       python3 pipeline/fetch.py ema fda    # refresh only named sources
 """
-import os, re, sys, ssl, zipfile, urllib.request, tempfile
+import os, re, sys, ssl, zipfile, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "data", "raw")
-UA = "RareDiseaseArb/1.0 (research; carterpry@gmail.com)"
+UA = "python-client/1.0"
 
 # name -> (url, local filename, kind)   kind in {zip, xlsx, bin}
 #
-# Every URL below was re-verified live on 2026-08-29 (PMDA entries 2026-10-11).
+# Every URL below was re-verified live on 2026-08-29 (PMDA and Swissmedic
+# entries 2026-12-27).
 SOURCES = {
     "ema":       ("https://www.ema.europa.eu/en/documents/report/medicines-output-medicines-report_en.xlsx",
                   "ema_med.xlsx", "xlsx"),
@@ -39,11 +40,10 @@ SOURCES = {
                   "ingred_ap.zip", "zip"),
     "canada_drug":("https://www.canada.ca/content/dam/hc-sc/documents/services/drug-product-database/drug_ap.zip",
                   "drug_ap.zip", "zip"),
-    # Swissmedic renamed this list: the old zugelassene_wirkstoffe_ham /
-    # Zugelassene_Wirkstoffe_HAM.xlsx path has returned 404 for some time, so
-    # every "refresh" silently kept the stale local copy. Current path scraped
-    # from the published list index 2026-08-29; file is "Stand vom 31.07.2026".
-    "swissmedic":("https://www.swissmedic.ch/dam/swissmedic/de/dokumente/internetlisten/zugelassen_wirkstoffe.xlsx.download.xlsx/Stoffliste.xlsx",
+    # Swissmedic has moved this list twice. Since its site rebuild (seen
+    # 2026-12-02) every edition gets a new address, Stoffliste_<date>.<hash>.xlsx,
+    # so this is the list PAGE and LINK_ON_PAGE finds the current file on it.
+    "swissmedic":("https://www.swissmedic.ch/de/therapeutic-products-lists-data/listen-und-verzeichnisse/verzeichnisse-zugelassene-verfahren-und-wirkstoffe.html",
                   "sm_stoff.xlsx", "xlsx"),
     # openFDA bulk exports, refreshed daily. marketing_category on the NDC
     # directory separates a real 505/351 approval from an OTC-monograph or
@@ -64,13 +64,15 @@ SOURCES = {
                   "orphadata_ages.xml", "bin"),
     # PMDA (Japan) new-approval lists, one xlsx per fiscal year. Until 2026-10-11
     # these were never fetched: the FY2025 file lived only on one laptop, raw/
-    # is gitignored, so every CI refresh printed "PMDA MISSING". The /files/ id
-    # is stable for a published edition but changes if PMDA republishes; the
-    # index page is https://www.pmda.go.jp/review-services/drug-reviews/
-    # review-information/p-drugs/0010.html. sources.load_pmda reads every
-    # pmda_fy*.xlsx and every worksheet (FY2026 is split into month sheets).
-    "pmda_fy2025":("https://www.pmda.go.jp/files/000277966.xlsx", "pmda_fy2025.xlsx", "xlsx"),
-    "pmda_fy2026":("https://www.pmda.go.jp/files/000281578.xlsx", "pmda_fy2026.xlsx", "xlsx"),
+    # is gitignored, so every CI refresh printed "PMDA MISSING". PMDA gives the
+    # file a new /files/ id each time it adds a month, so these are the year
+    # PAGES and LINK_ON_PAGE finds the file; .../p-drugs/0010.html lists the
+    # years. sources.load_pmda reads every pmda_fy*.xlsx and every worksheet
+    # (FY2026 is split into month sheets).
+    "pmda_fy2025":("https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0039.html",
+                  "pmda_fy2025.xlsx", "xlsx"),
+    "pmda_fy2026":("https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0040.html",
+                  "pmda_fy2026.xlsx", "xlsx"),
     # The UNII identity index — the join layer the whole diff depends on.
     # These are served through an AWS API Gateway that 308->302-redirects to a
     # presigned S3 URL and accepts GET ONLY: a HEAD request (curl -I) gets a
@@ -80,6 +82,14 @@ SOURCES = {
                   "UNIIs.zip", "zip"),
     "unii_data": ("https://precision.fda.gov/uniisearch/archive/latest/UNII_Data.zip",
                   "UNII_Data.zip", "zip"),
+}
+
+# Sources whose URL above is a page linking to the file. Group 1 is the link,
+# group 2 the edition date as ddmmyyyy (empty if undated); the newest edition wins.
+LINK_ON_PAGE = {
+    "swissmedic": r'href="([^"]*/Stoffliste_(\d{8})\.[^"]*xlsx)"',
+    "pmda_fy2025": r'href="(/files/\d+\.xlsx)()"',
+    "pmda_fy2026": r'href="(/files/\d+\.xlsx)()"',
 }
 
 # Zips whose payload must be EXTRACTED, because rdh_diff.py reads the flat files
@@ -128,6 +138,15 @@ def unii_staleness():
     return newest, local
 
 
+def link_on_page(html, pattern, page_url):
+    """Absolute URL of the newest dated file a list page links to, or None."""
+    links = re.findall(pattern, html)
+    if not links:
+        return None
+    href, _ = max(links, key=lambda m: (m[1][4:], m[1][2:4], m[1][:2]))
+    return urllib.parse.urljoin(page_url, href)
+
+
 def fetch_one(name):
     url, fn, kind = SOURCES[name]
     dest = os.path.join(RAW, fn)
@@ -138,8 +157,17 @@ def fetch_one(name):
     # verify cleanly. Disabling verification on the inputs to an investment
     # thesis bought nothing and allowed silent substitution of every file.
     ctx = ssl.create_default_context()
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     try:
+        if name in LINK_ON_PAGE:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+                page = r.read().decode("utf-8", "replace")
+            link = link_on_page(page, LINK_ON_PAGE[name], url)
+            if not link:
+                print(f"  [skip] {name}: no file link on {url} — kept existing")
+                return False
+            url = link
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
         with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
             data = r.read()
     except Exception as e:

@@ -76959,5 +76959,17 @@
    ]
   ],
   "name": "BORTEZOMIB D-MANNITOL"
+ },
+ "8A5G600D9V": {
+  "ok": true,
+  "forward": [
+   [
+    "ACTIVE MOIETY",
+    "8A5G600D9V",
+    "NORUCHOLIC ACID"
+   ]
+  ],
+  "reverse": [],
+  "name": "NORUCHOLIC ACID"
  }
 }
