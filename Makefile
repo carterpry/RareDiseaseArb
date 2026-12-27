@@ -6,9 +6,9 @@
 #   make deps      install Python deps
 #   make fetch     refresh source data (skips dead/manual sources gracefully)
 #   make pipeline  run the candidate-discovery diff -> summary.json
-#   make enrich    add PubMed/trials/ChEMBL/Orphadata/EU-orphan/CRL/eligibility
+#   make enrich    add PubMed/trials/ChEMBL/Orphadata/EU-orphan/CRL/eligibility/ATC
 #   make ui        build the card-list dashboard (pipeline/ui)
-#   make report    build the almanac data + assemble the deployable _site/
+#   make report    build the explorer data + assemble the deployable _site/
 #   make deploy    push _site/ to Cloudflare Pages (needs wrangler auth)
 #   make test      offline accuracy harness (fast, no data/network)
 #   make test-real accuracy harness against the real data files
@@ -33,6 +33,7 @@ pipeline:
 
 enrich:
 	$(PY) $(PIPE)/enrich.py
+	$(PY) $(PIPE)/atc.py
 
 ui:
 	$(PY) $(PIPE)/build_ui.py

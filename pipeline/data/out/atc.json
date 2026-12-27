@@ -1,0 +1,2077 @@
+{
+ "levels": {
+  "A": "ALIMENTARY TRACT AND METABOLISM",
+  "A01": "STOMATOLOGICAL PREPARATIONS",
+  "A01A": "STOMATOLOGICAL PREPARATIONS",
+  "A02": "DRUGS FOR ACID RELATED DISORDERS",
+  "A02A": "ANTACIDS",
+  "A02B": "DRUGS FOR PEPTIC ULCER AND GASTRO-OESOPHAGEAL REFLUX DISEASE (GORD)",
+  "A03": "DRUGS FOR FUNCTIONAL GASTROINTESTINAL DISORDERS",
+  "A03A": "DRUGS FOR FUNCTIONAL GASTROINTESTINAL DISORDERS",
+  "A03F": "PROPULSIVES",
+  "A04": "ANTIEMETICS AND ANTINAUSEANTS",
+  "A04A": "ANTIEMETICS AND ANTINAUSEANTS",
+  "A05": "BILE AND LIVER THERAPY",
+  "A05A": "BILE THERAPY",
+  "A06": "DRUGS FOR CONSTIPATION",
+  "A06A": "DRUGS FOR CONSTIPATION",
+  "A07": "ANTIDIARRHEALS, INTESTINAL ANTIINFLAMMATORY/ANTIINFECTIVE AGENTS",
+  "A07A": "INTESTINAL ANTIINFECTIVES",
+  "A07X": "OTHER ANTIDIARRHEALS",
+  "A08": "ANTIOBESITY PREPARATIONS, EXCL. DIET PRODUCTS",
+  "A08A": "ANTIOBESITY PREPARATIONS, EXCL. DIET PRODUCTS",
+  "A10": "DRUGS USED IN DIABETES",
+  "A10B": "BLOOD GLUCOSE LOWERING DRUGS, EXCL. INSULINS",
+  "A11": "VITAMINS",
+  "A11C": "VITAMIN A AND D, INCL. COMBINATIONS OF THE TWO",
+  "A11D": "VITAMIN B1, PLAIN AND IN COMBINATION WITH VITAMIN B6 AND B12",
+  "A14": "ANABOLIC AGENTS FOR SYSTEMIC USE",
+  "A14A": "ANABOLIC STEROIDS",
+  "A16": "OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS",
+  "A16A": "OTHER ALIMENTARY TRACT AND METABOLISM PRODUCTS",
+  "B": "BLOOD AND BLOOD FORMING ORGANS",
+  "B01": "ANTITHROMBOTIC AGENTS",
+  "B01A": "ANTITHROMBOTIC AGENTS",
+  "B02": "ANTIHEMORRHAGICS",
+  "B02B": "VITAMIN K AND OTHER HEMOSTATICS",
+  "B03": "ANTIANEMIC PREPARATIONS",
+  "B03B": "VITAMIN B12 AND FOLIC ACID",
+  "B03X": "OTHER ANTIANEMIC PREPARATIONS",
+  "C": "CARDIOVASCULAR SYSTEM",
+  "C01": "CARDIAC THERAPY",
+  "C01A": "CARDIAC GLYCOSIDES",
+  "C01B": "ANTIARRHYTHMICS, CLASS I AND III",
+  "C01C": "CARDIAC STIMULANTS EXCL. CARDIAC GLYCOSIDES",
+  "C01D": "VASODILATORS USED IN CARDIAC DISEASES",
+  "C01E": "OTHER CARDIAC PREPARATIONS",
+  "C02": "ANTIHYPERTENSIVES",
+  "C02A": "ANTIADRENERGIC AGENTS, CENTRALLY ACTING",
+  "C02C": "ANTIADRENERGIC AGENTS, PERIPHERALLY ACTING",
+  "C02D": "ARTERIOLAR SMOOTH MUSCLE, AGENTS ACTING ON",
+  "C02K": "OTHER ANTIHYPERTENSIVES",
+  "C03": "DIURETICS",
+  "C03B": "LOW-CEILING DIURETICS, EXCL. THIAZIDES",
+  "C03C": "HIGH-CEILING DIURETICS",
+  "C03D": "ALDOSTERONE ANTAGONISTS AND OTHER POTASSIUM-SPARING AGENTS",
+  "C04": "PERIPHERAL VASODILATORS",
+  "C04A": "PERIPHERAL VASODILATORS",
+  "C05": "VASOPROTECTIVES",
+  "C05A": "AGENTS FOR TREATMENT OF HEMORRHOIDS AND ANAL FISSURES FOR TOPICAL USE",
+  "C05B": "ANTIVARICOSE THERAPY",
+  "C05C": "CAPILLARY STABILIZING AGENTS",
+  "C07": "BETA BLOCKING AGENTS",
+  "C07A": "BETA BLOCKING AGENTS",
+  "C08": "CALCIUM CHANNEL BLOCKERS",
+  "C08C": "SELECTIVE CALCIUM CHANNEL BLOCKERS WITH MAINLY VASCULAR EFFECTS",
+  "C09": "AGENTS ACTING ON THE RENIN-ANGIOTENSIN SYSTEM",
+  "C09A": "ACE INHIBITORS, PLAIN",
+  "C10": "LIPID MODIFYING AGENTS",
+  "C10A": "LIPID MODIFYING AGENTS, PLAIN",
+  "D": "DERMATOLOGICALS",
+  "D01": "ANTIFUNGALS FOR DERMATOLOGICAL USE",
+  "D01A": "ANTIFUNGALS FOR TOPICAL USE",
+  "D04": "ANTIPRURITICS, INCL. ANTIHISTAMINES, ANESTHETICS, ETC.",
+  "D04A": "ANTIPRURITICS, INCL. ANTIHISTAMINES, ANESTHETICS, ETC.",
+  "D05": "ANTIPSORIATICS",
+  "D05A": "ANTIPSORIATICS FOR TOPICAL USE",
+  "D06": "ANTIBIOTICS AND CHEMOTHERAPEUTICS FOR DERMATOLOGICAL USE",
+  "D06A": "ANTIBIOTICS FOR TOPICAL USE",
+  "D06B": "CHEMOTHERAPEUTICS FOR TOPICAL USE",
+  "D07": "CORTICOSTEROIDS, DERMATOLOGICAL PREPARATIONS",
+  "D07A": "CORTICOSTEROIDS, PLAIN",
+  "D07X": "CORTICOSTEROIDS, OTHER COMBINATIONS",
+  "D08": "ANTISEPTICS AND DISINFECTANTS",
+  "D08A": "ANTISEPTICS AND DISINFECTANTS",
+  "D09": "MEDICATED DRESSINGS",
+  "D09A": "MEDICATED DRESSINGS",
+  "D10": "ANTI-ACNE PREPARATIONS",
+  "D10A": "ANTI-ACNE PREPARATIONS FOR TOPICAL USE",
+  "D11": "OTHER DERMATOLOGICAL PREPARATIONS",
+  "D11A": "OTHER DERMATOLOGICAL PREPARATIONS",
+  "G": "GENITO URINARY SYSTEM AND SEX HORMONES",
+  "G01": "GYNECOLOGICAL ANTIINFECTIVES AND ANTISEPTICS",
+  "G01A": "ANTIINFECTIVES AND ANTISEPTICS, EXCL. COMBINATIONS WITH CORTICOSTEROIDS",
+  "G02": "OTHER GYNECOLOGICALS",
+  "G02A": "UTEROTONICS",
+  "G02C": "OTHER GYNECOLOGICALS",
+  "G03": "SEX HORMONES AND MODULATORS OF THE GENITAL SYSTEM",
+  "G03A": "HORMONAL CONTRACEPTIVES FOR SYSTEMIC USE",
+  "G03B": "ANDROGENS",
+  "G03C": "ESTROGENS",
+  "G03D": "PROGESTOGENS",
+  "G03H": "ANTIANDROGENS",
+  "G03X": "OTHER SEX HORMONES AND MODULATORS OF THE GENITAL SYSTEM",
+  "G04": "UROLOGICALS",
+  "G04B": "UROLOGICALS",
+  "H": "SYSTEMIC HORMONAL PREPARATIONS, EXCL. SEX HORMONES AND INSULINS",
+  "H01": "PITUITARY AND HYPOTHALAMIC HORMONES AND ANALOGUES",
+  "H01B": "POSTERIOR PITUITARY LOBE HORMONES",
+  "H01C": "HYPOTHALAMIC HORMONES",
+  "H02": "CORTICOSTEROIDS FOR SYSTEMIC USE",
+  "H02A": "CORTICOSTEROIDS FOR SYSTEMIC USE, PLAIN",
+  "H03": "THYROID THERAPY",
+  "H03B": "ANTITHYROID PREPARATIONS",
+  "J": "ANTIINFECTIVES FOR SYSTEMIC USE",
+  "J01": "ANTIBACTERIALS FOR SYSTEMIC USE",
+  "J01A": "TETRACYCLINES",
+  "J01C": "BETA-LACTAM ANTIBACTERIALS, PENICILLINS",
+  "J01D": "OTHER BETA-LACTAM ANTIBACTERIALS",
+  "J01F": "MACROLIDES, LINCOSAMIDES AND STREPTOGRAMINS",
+  "J01M": "QUINOLONE ANTIBACTERIALS",
+  "J01X": "OTHER ANTIBACTERIALS",
+  "J04": "ANTIMYCOBACTERIALS",
+  "J04A": "DRUGS FOR TREATMENT OF TUBERCULOSIS",
+  "J05": "ANTIVIRALS FOR SYSTEMIC USE",
+  "J05A": "DIRECT ACTING ANTIVIRALS",
+  "L": "ANTINEOPLASTIC AND IMMUNOMODULATING AGENTS",
+  "L01": "ANTINEOPLASTIC AGENTS",
+  "L01A": "ALKYLATING AGENTS",
+  "L01B": "ANTIMETABOLITES",
+  "L01C": "PLANT ALKALOIDS AND OTHER NATURAL PRODUCTS",
+  "L01D": "CYTOTOXIC ANTIBIOTICS AND RELATED SUBSTANCES",
+  "L01E": "PROTEIN KINASE INHIBITORS",
+  "L01X": "OTHER ANTINEOPLASTIC AGENTS",
+  "L02": "ENDOCRINE THERAPY",
+  "L02A": "HORMONES AND RELATED AGENTS",
+  "L03": "IMMUNOSTIMULANTS",
+  "L03A": "IMMUNOSTIMULANTS",
+  "L04": "IMMUNOSUPPRESSANTS",
+  "L04A": "IMMUNOSUPPRESSANTS",
+  "M": "MUSCULO-SKELETAL SYSTEM",
+  "M01": "ANTIINFLAMMATORY AND ANTIRHEUMATIC PRODUCTS",
+  "M01A": "ANTIINFLAMMATORY AND ANTIRHEUMATIC PRODUCTS, NON-STEROIDS",
+  "M02": "TOPICAL PRODUCTS FOR JOINT AND MUSCULAR PAIN",
+  "M02A": "TOPICAL PRODUCTS FOR JOINT AND MUSCULAR PAIN",
+  "M03": "MUSCLE RELAXANTS",
+  "M03B": "MUSCLE RELAXANTS, CENTRALLY ACTING AGENTS",
+  "M04": "ANTIGOUT PREPARATIONS",
+  "M04A": "ANTIGOUT PREPARATIONS",
+  "M05": "DRUGS FOR TREATMENT OF BONE DISEASES",
+  "M05B": "DRUGS AFFECTING BONE STRUCTURE AND MINERALIZATION",
+  "M09": "OTHER DRUGS FOR DISORDERS OF THE MUSCULO-SKELETAL SYSTEM",
+  "M09A": "OTHER DRUGS FOR DISORDERS OF THE MUSCULO-SKELETAL SYSTEM",
+  "N": "NERVOUS SYSTEM",
+  "N01": "ANESTHETICS",
+  "N01B": "ANESTHETICS, LOCAL",
+  "N02": "ANALGESICS",
+  "N02A": "OPIOIDS",
+  "N02B": "OTHER ANALGESICS AND ANTIPYRETICS",
+  "N02C": "ANTIMIGRAINE PREPARATIONS",
+  "N03": "ANTIEPILEPTICS",
+  "N03A": "ANTIEPILEPTICS",
+  "N04": "ANTI-PARKINSON DRUGS",
+  "N04A": "ANTICHOLINERGIC AGENTS",
+  "N04B": "DOPAMINERGIC AGENTS",
+  "N05": "PSYCHOLEPTICS",
+  "N05A": "ANTIPSYCHOTICS",
+  "N05B": "ANXIOLYTICS",
+  "N05C": "HYPNOTICS AND SEDATIVES",
+  "N06": "PSYCHOANALEPTICS",
+  "N06A": "ANTIDEPRESSANTS",
+  "N06B": "PSYCHOSTIMULANTS, AGENTS USED FOR ADHD AND NOOTROPICS",
+  "N06D": "ANTI-DEMENTIA DRUGS",
+  "N07": "OTHER NERVOUS SYSTEM DRUGS",
+  "N07A": "PARASYMPATHOMIMETICS",
+  "N07B": "DRUGS USED IN ADDICTIVE DISORDERS",
+  "N07C": "ANTIVERTIGO PREPARATIONS",
+  "P": "ANTIPARASITIC PRODUCTS, INSECTICIDES AND REPELLENTS",
+  "P01": "ANTIPROTOZOALS",
+  "P01A": "AGENTS AGAINST AMOEBIASIS AND OTHER PROTOZOAL DISEASES",
+  "P01C": "AGENTS AGAINST LEISHMANIASIS AND TRYPANOSOMIASIS",
+  "P02": "ANTHELMINTICS",
+  "P02C": "ANTINEMATODAL AGENTS",
+  "P03": "ECTOPARASITICIDES, INCL. SCABICIDES, INSECTICIDES AND REPELLENTS",
+  "P03A": "ECTOPARASITICIDES, INCL. SCABICIDES",
+  "R": "RESPIRATORY SYSTEM",
+  "R01": "NASAL PREPARATIONS",
+  "R01A": "DECONGESTANTS AND OTHER NASAL PREPARATIONS FOR TOPICAL USE",
+  "R02": "THROAT PREPARATIONS",
+  "R02A": "THROAT PREPARATIONS",
+  "R03": "DRUGS FOR OBSTRUCTIVE AIRWAY DISEASES",
+  "R03A": "ADRENERGICS, INHALANTS",
+  "R03C": "ADRENERGICS FOR SYSTEMIC USE",
+  "R03D": "OTHER SYSTEMIC DRUGS FOR OBSTRUCTIVE AIRWAY DISEASES",
+  "R05": "COUGH AND COLD PREPARATIONS",
+  "R05C": "EXPECTORANTS, EXCL. COMBINATIONS WITH COUGH SUPPRESSANTS",
+  "R05D": "COUGH SUPPRESSANTS, EXCL. COMBINATIONS WITH EXPECTORANTS",
+  "R06": "ANTIHISTAMINES FOR SYSTEMIC USE",
+  "R06A": "ANTIHISTAMINES FOR SYSTEMIC USE",
+  "R07": "OTHER RESPIRATORY SYSTEM PRODUCTS",
+  "R07A": "OTHER RESPIRATORY SYSTEM PRODUCTS",
+  "S": "SENSORY ORGANS",
+  "S01": "OPHTHALMOLOGICALS",
+  "S01A": "ANTIINFECTIVES",
+  "S01B": "ANTIINFLAMMATORY AGENTS",
+  "S01F": "MYDRIATICS AND CYCLOPLEGICS",
+  "S01G": "DECONGESTANTS AND ANTIALLERGICS",
+  "S02": "OTOLOGICALS",
+  "S02D": "OTHER OTOLOGICALS",
+  "S03": "OPHTHALMOLOGICAL AND OTOLOGICAL PREPARATIONS",
+  "S03A": "ANTIINFECTIVES",
+  "V": "VARIOUS",
+  "V08": "CONTRAST MEDIA",
+  "V08A": "X-RAY CONTRAST MEDIA, IODINATED",
+  "V08D": "ULTRASOUND CONTRAST MEDIA"
+ },
+ "drugs": {
+  "00DPD30SOY": {
+   "codes": [
+    "L01XX01"
+   ],
+   "via": "wikidata"
+  },
+  "03J11K103C": {
+   "codes": [
+    "A02AB02"
+   ],
+   "via": "wikidata"
+  },
+  "03QB156W6I": {
+   "codes": [
+    "J01CA17"
+   ],
+   "via": "wikidata"
+  },
+  "06KB629TKV": {
+   "codes": [
+    "D01AE18"
+   ],
+   "via": "wikidata"
+  },
+  "077DN93G5B": {
+   "codes": [
+    "G03DB03"
+   ],
+   "via": "wikidata"
+  },
+  "0813BZ6866": {
+   "codes": [
+    "M05BA02"
+   ],
+   "via": "wikidata"
+  },
+  "081D12SI0Z": {
+   "codes": [
+    "G02CX01"
+   ],
+   "via": "ema"
+  },
+  "08J2K08A3Y": {
+   "codes": [
+    "A14AA01"
+   ],
+   "via": "wikidata"
+  },
+  "0BY8440V3N": {
+   "codes": [
+    "N02CX01"
+   ],
+   "via": "wikidata"
+  },
+  "0C5DBZ19HV": {
+   "codes": [
+    "N05CM02"
+   ],
+   "via": "wikidata"
+  },
+  "0D771IS0FH": {
+   "codes": [
+    "P03AA05"
+   ],
+   "via": "wikidata"
+  },
+  "0F32U78V2Q": {
+   "codes": [
+    "D08AE05"
+   ],
+   "via": "wikidata"
+  },
+  "0SRQ75X9I9": {
+   "codes": [
+    "G03BB01"
+   ],
+   "via": "wikidata"
+  },
+  "0Z802HMY7H": {
+   "codes": [
+    "C02CA02"
+   ],
+   "via": "wikidata"
+  },
+  "10F89177CO": {
+   "codes": [
+    "G03DB04"
+   ],
+   "via": "wikidata"
+  },
+  "11941YC6RN": {
+   "codes": [
+    "R03AC15",
+    "R03CC14"
+   ],
+   "via": "wikidata"
+  },
+  "1199LEX5N8": {
+   "codes": [
+    "J04AK"
+   ],
+   "via": "rxnav"
+  },
+  "137R1N49AD": {
+   "codes": [
+    "N06AX22"
+   ],
+   "via": "ema"
+  },
+  "1501393LY5": {
+   "codes": [
+    "G02CB05"
+   ],
+   "via": "wikidata"
+  },
+  "15B0523P5L": {
+   "codes": [
+    "C05CX02"
+   ],
+   "via": "wikidata"
+  },
+  "17432CG1KU": {
+   "codes": [
+    "A02AD04"
+   ],
+   "via": "wikidata"
+  },
+  "17S83WON0I": {
+   "codes": [
+    "C03BA03"
+   ],
+   "via": "wikidata"
+  },
+  "182ECH14UH": {
+   "codes": [
+    "V08AB11"
+   ],
+   "via": "wikidata"
+  },
+  "19KW7PI29F": {
+   "codes": [
+    "C09AA"
+   ],
+   "via": "rxnav"
+  },
+  "1LM890Q4FY": {
+   "codes": [
+    "L03AX15"
+   ],
+   "via": "ema"
+  },
+  "1LS1T6R34C": {
+   "codes": [
+    "M01AE11"
+   ],
+   "via": "wikidata"
+  },
+  "1Z0YFI05OO": {
+   "codes": [
+    "B01AC18"
+   ],
+   "via": "wikidata"
+  },
+  "200168S0CL": {
+   "codes": [
+    "R05CB06"
+   ],
+   "via": "wikidata"
+  },
+  "21KOF230FA": {
+   "codes": [
+    "J01FA06"
+   ],
+   "via": "wikidata"
+  },
+  "22M9P70OQ9": {
+   "codes": [
+    "G02CA03",
+    "R03AC04",
+    "R03CC04"
+   ],
+   "via": "wikidata"
+  },
+  "238S75V9AV": {
+   "codes": [
+    "A04AD05"
+   ],
+   "via": "wikidata"
+  },
+  "244O1F90NA": {
+   "codes": [
+    "R06AX25"
+   ],
+   "via": "wikidata"
+  },
+  "24YL531VOH": {
+   "codes": [
+    "B02BX01"
+   ],
+   "via": "wikidata"
+  },
+  "250PJI13LM": {
+   "codes": [
+    "N06AX03"
+   ],
+   "via": "wikidata"
+  },
+  "25TLU22Q8H": {
+   "codes": [
+    "N05AG03"
+   ],
+   "via": "wikidata"
+  },
+  "260080034N": {
+   "codes": [
+    "C08CA09"
+   ],
+   "via": "wikidata"
+  },
+  "260456HAM0": {
+   "codes": [
+    "C01DX16"
+   ],
+   "via": "wikidata"
+  },
+  "269M3QL74S": {
+   "codes": [
+    "D08AC01",
+    "S01AX14"
+   ],
+   "via": "wikidata"
+  },
+  "290ZY759PI": {
+   "codes": [
+    "C09AA15"
+   ],
+   "via": "wikidata"
+  },
+  "2AE8M83G3E": {
+   "codes": [
+    "R06AX28"
+   ],
+   "via": "wikidata"
+  },
+  "2H52Z9F2Q5": {
+   "codes": [
+    "J01MA03"
+   ],
+   "via": "wikidata"
+  },
+  "2K3L8O9SOV": {
+   "codes": [
+    "D04AA09",
+    "R06AC03"
+   ],
+   "via": "wikidata"
+  },
+  "2M3055079H": {
+   "codes": [
+    "J05AB15"
+   ],
+   "via": "wikidata"
+  },
+  "2N9HM3X95F": {
+   "codes": [
+    "H01BB01"
+   ],
+   "via": "wikidata"
+  },
+  "2R7O1ET613": {
+   "codes": [
+    "S01BC09"
+   ],
+   "via": "wikidata"
+  },
+  "2VBY96ASWJ": {
+   "codes": [
+    "C08CA12"
+   ],
+   "via": "wikidata"
+  },
+  "337G83N988": {
+   "codes": [
+    "G03",
+    "G03XC03"
+   ],
+   "via": "ema"
+  },
+  "3405M6FD73": {
+   "codes": [
+    "N05AC01"
+   ],
+   "via": "wikidata"
+  },
+  "3483C2H13H": {
+   "codes": [
+    "D08AC04",
+    "R01AX07",
+    "R02AA18",
+    "S01AX08",
+    "S03AA05"
+   ],
+   "via": "wikidata"
+  },
+  "362QBC4NL0": {
+   "codes": [
+    "M02AA28"
+   ],
+   "via": "wikidata"
+  },
+  "368IVD6M32": {
+   "codes": [
+    "R07AB02"
+   ],
+   "via": "wikidata"
+  },
+  "3AA6IZ48YK": {
+   "codes": [
+    "R05DB02"
+   ],
+   "via": "wikidata"
+  },
+  "3DQS188SY5": {
+   "codes": [
+    "C01DX08"
+   ],
+   "via": "wikidata"
+  },
+  "3G0285N20N": {
+   "codes": [
+    "A02BX03"
+   ],
+   "via": "wikidata"
+  },
+  "3G943U18KM": {
+   "codes": [
+    "M01AG02"
+   ],
+   "via": "wikidata"
+  },
+  "3O31P6T4G3": {
+   "codes": [
+    "R05DB27"
+   ],
+   "via": "wikidata"
+  },
+  "3T5NG4Q468": {
+   "codes": [
+    "A05AX02"
+   ],
+   "via": "wikidata"
+  },
+  "3UVD77BP8R": {
+   "codes": [
+    "D04AA34",
+    "R06AA06"
+   ],
+   "via": "wikidata"
+  },
+  "3XVL385Q0M": {
+   "codes": [
+    "L04AF04"
+   ],
+   "via": "ema"
+  },
+  "40257685LM": {
+   "codes": [
+    "S01AA25"
+   ],
+   "via": "wikidata"
+  },
+  "42H8PQ0NMJ": {
+   "codes": [
+    "C04AX21"
+   ],
+   "via": "wikidata"
+  },
+  "42NCM1BW43": {
+   "codes": [
+    "A11DA02"
+   ],
+   "via": "wikidata"
+  },
+  "43B2M34G2V": {
+   "codes": [
+    "J01CF05"
+   ],
+   "via": "wikidata"
+  },
+  "4449F8I3LE": {
+   "codes": [
+    "N06BX16"
+   ],
+   "via": "wikidata"
+  },
+  "468GE2241L": {
+   "codes": [
+    "G04BD06"
+   ],
+   "via": "wikidata"
+  },
+  "469ULX0H4G": {
+   "codes": [
+    "P01AB06"
+   ],
+   "via": "wikidata"
+  },
+  "47ISU063SG": {
+   "codes": [
+    "N05AF05"
+   ],
+   "via": "wikidata"
+  },
+  "483AU1Y5CZ": {
+   "codes": [
+    "V08DA",
+    "V08DA03"
+   ],
+   "via": "ema"
+  },
+  "4BOC774388": {
+   "codes": [
+    "D09AA01",
+    "R01AX08",
+    "S01AA07"
+   ],
+   "via": "wikidata"
+  },
+  "4HU6J11EL5": {
+   "codes": [
+    "M01AX21"
+   ],
+   "via": "wikidata"
+  },
+  "4O21U048EF": {
+   "codes": [
+    "A01AD02",
+    "G02CC03",
+    "M01AX07",
+    "M02AA05",
+    "R02AX03"
+   ],
+   "via": "wikidata"
+  },
+  "4POG0RL69O": {
+   "codes": [
+    "M04AB03"
+   ],
+   "via": "wikidata"
+  },
+  "4RP92LYZ2F": {
+   "codes": [
+    "N02AC03"
+   ],
+   "via": "wikidata"
+  },
+  "4S9EY0NUEC": {
+   "codes": [
+    "C03BA10"
+   ],
+   "via": "wikidata"
+  },
+  "4U5MP5IUD8": {
+   "codes": [
+    "M01AX02",
+    "M02AA17"
+   ],
+   "via": "wikidata"
+  },
+  "4YC2PY3AEU": {
+   "codes": [
+    "S01AX16"
+   ],
+   "via": "wikidata"
+  },
+  "501Q5EQ1GM": {
+   "codes": [
+    "G02AD05"
+   ],
+   "via": "wikidata"
+  },
+  "5286RBZ882": {
+   "codes": [
+    "N05BA14"
+   ],
+   "via": "wikidata"
+  },
+  "536BQ2JVC7": {
+   "codes": [
+    "N06BX06"
+   ],
+   "via": "wikidata"
+  },
+  "53S5U404NU": {
+   "codes": [
+    "N07BA04"
+   ],
+   "via": "wikidata"
+  },
+  "5402501F0W": {
+   "codes": [
+    "N05AD05"
+   ],
+   "via": "wikidata"
+  },
+  "543512OBTC": {
+   "codes": [
+    "N06BX18"
+   ],
+   "via": "wikidata"
+  },
+  "5587267Z69": {
+   "codes": [
+    "A03FA03"
+   ],
+   "via": "wikidata"
+  },
+  "568Z59H7ZJ": {
+   "codes": [
+    "A02AD03"
+   ],
+   "via": "wikidata"
+  },
+  "5921X1560Q": {
+   "codes": [
+    "C05BX01"
+   ],
+   "via": "wikidata"
+  },
+  "59XE10C19C": {
+   "codes": [
+    "D06AX01",
+    "D09AA02",
+    "J01XC01",
+    "S01AA13"
+   ],
+   "via": "wikidata"
+  },
+  "5BF646324K": {
+   "codes": [
+    "L01CA05"
+   ],
+   "via": "ema"
+  },
+  "5G06TVY3R7": {
+   "codes": [
+    "C05CA01"
+   ],
+   "via": "wikidata"
+  },
+  "5L16LKN964": {
+   "codes": [
+    "N06BX11"
+   ],
+   "via": "wikidata"
+  },
+  "5O6VWA87VA": {
+   "codes": [
+    "N05AX07"
+   ],
+   "via": "wikidata"
+  },
+  "5V141XK28X": {
+   "codes": [
+    "M01AB11"
+   ],
+   "via": "wikidata"
+  },
+  "5XZM1R3DKF": {
+   "codes": [
+    "N05CD09"
+   ],
+   "via": "wikidata"
+  },
+  "60GCX7Y6BH": {
+   "codes": [
+    "M01AG03"
+   ],
+   "via": "wikidata"
+  },
+  "60M22SGW66": {
+   "codes": [
+    "N07AX02"
+   ],
+   "via": "wikidata"
+  },
+  "620X0222FQ": {
+   "codes": [
+    "N05CD03"
+   ],
+   "via": "wikidata"
+  },
+  "62XCK0G93T": {
+   "codes": [
+    "G01AF06",
+    "J01XD03",
+    "P01AB03"
+   ],
+   "via": "wikidata"
+  },
+  "67220MCM01": {
+   "codes": [
+    "N05BA16"
+   ],
+   "via": "wikidata"
+  },
+  "68P0556B0U": {
+   "codes": [
+    "N05CD13"
+   ],
+   "via": "wikidata"
+  },
+  "69M5L7BXEK": {
+   "codes": [
+    "R05DB21"
+   ],
+   "via": "wikidata"
+  },
+  "6CL9Y5YZEQ": {
+   "codes": [
+    "D10AF05"
+   ],
+   "via": "wikidata"
+  },
+  "6E20216Q0L": {
+   "codes": [
+    "H01CB01"
+   ],
+   "via": "wikidata"
+  },
+  "6I97Z6S135": {
+   "codes": [
+    "C04AX11"
+   ],
+   "via": "wikidata"
+  },
+  "6K6L7E3F1L": {
+   "codes": [
+    "R05DB29"
+   ],
+   "via": "ema"
+  },
+  "6QK969R2IF": {
+   "codes": [
+    "A06AB04"
+   ],
+   "via": "wikidata"
+  },
+  "6T9949G4LZ": {
+   "codes": [
+    "B01AC10"
+   ],
+   "via": "wikidata"
+  },
+  "6V88E24N5T": {
+   "codes": [
+    "A02AD"
+   ],
+   "via": "rxnav"
+  },
+  "704083NI0R": {
+   "codes": [
+    "J01XX03"
+   ],
+   "via": "wikidata"
+  },
+  "707484X33X": {
+   "codes": [
+    "P03AC03"
+   ],
+   "via": "wikidata"
+  },
+  "73H7UDN6EC": {
+   "codes": [
+    "C01EB22"
+   ],
+   "via": "wikidata"
+  },
+  "740J2QX53R": {
+   "codes": [
+    "R05CB03"
+   ],
+   "via": "wikidata"
+  },
+  "75473V2YZK": {
+   "codes": [
+    "A03FA04"
+   ],
+   "via": "wikidata"
+  },
+  "759N8462G8": {
+   "codes": [
+    "N05CD11"
+   ],
+   "via": "wikidata"
+  },
+  "76J0853EKA": {
+   "codes": [
+    "R05CB15"
+   ],
+   "via": "wikidata"
+  },
+  "76K53XP4TO": {
+   "codes": [
+    "A07XA04"
+   ],
+   "via": "wikidata"
+  },
+  "76YOO33643": {
+   "codes": [
+    "J04AD01"
+   ],
+   "via": "wikidata"
+  },
+  "772EN3BH6I": {
+   "codes": [
+    "D04AB05"
+   ],
+   "via": "wikidata"
+  },
+  "776S0UP252": {
+   "codes": [
+    "D01AC16",
+    "G01AF18"
+   ],
+   "via": "wikidata"
+  },
+  "785363R681": {
+   "codes": [
+    "L03AX05"
+   ],
+   "via": "wikidata"
+  },
+  "7CDW97HUEX": {
+   "codes": [
+    "H01CC04"
+   ],
+   "via": "ema"
+  },
+  "7D6EM3S13P": {
+   "codes": [
+    "J01AA"
+   ],
+   "via": "rxnav"
+  },
+  "7F80CC3NNV": {
+   "codes": [
+    "A03AA04"
+   ],
+   "via": "wikidata"
+  },
+  "7LP2MPO46S": {
+   "codes": [
+    "A16AA02"
+   ],
+   "via": "wikidata"
+  },
+  "7OW73204U1": {
+   "codes": [
+    "P01AX10"
+   ],
+   "via": "wikidata"
+  },
+  "7QM776WJ5N": {
+   "codes": [
+    "C05CA03"
+   ],
+   "via": "wikidata"
+  },
+  "7Y4N11PXO8": {
+   "codes": [
+    "C05CA"
+   ],
+   "via": "rxnav"
+  },
+  "80Q9QWN15M": {
+   "codes": [
+    "G02CB04"
+   ],
+   "via": "wikidata"
+  },
+  "81BMQ80QRL": {
+   "codes": [
+    "A03FA07"
+   ],
+   "via": "wikidata"
+  },
+  "81F061RQS4": {
+   "codes": [
+    "B02BX02"
+   ],
+   "via": "wikidata"
+  },
+  "852A84Y8LS": {
+   "codes": [
+    "A01AB12",
+    "G01AX16"
+   ],
+   "via": "wikidata"
+  },
+  "88TWF8015Y": {
+   "codes": [
+    "H01BB03"
+   ],
+   "via": "wikidata"
+  },
+  "8CZ82ZYY9X": {
+   "codes": [
+    "L04AA62"
+   ],
+   "via": "ema"
+  },
+  "8KQ660G60G": {
+   "codes": [
+    "H03BB01"
+   ],
+   "via": "wikidata"
+  },
+  "8O74K609HN": {
+   "codes": [
+    "C10A"
+   ],
+   "via": "ema"
+  },
+  "8OOT6M1PC7": {
+   "codes": [
+    "J04AK06"
+   ],
+   "via": "ema"
+  },
+  "8P4W949T8K": {
+   "codes": [
+    "J01DB07"
+   ],
+   "via": "wikidata"
+  },
+  "8ZCA2I2L11": {
+   "codes": [
+    "C01CA16",
+    "S01FB03"
+   ],
+   "via": "wikidata"
+  },
+  "903A9K181P": {
+   "codes": [
+    "N02CX"
+   ],
+   "via": "rxnav"
+  },
+  "947S0YZ36I": {
+   "codes": [
+    "N06AX18"
+   ],
+   "via": "wikidata"
+  },
+  "94WNJ5U8L7": {
+   "codes": [
+    "M02AA08"
+   ],
+   "via": "wikidata"
+  },
+  "97O6X78C53": {
+   "codes": [
+    "N05AD07"
+   ],
+   "via": "wikidata"
+  },
+  "98QS4N58TW": {
+   "codes": [
+    "A03AD02"
+   ],
+   "via": "wikidata"
+  },
+  "996XVD0JHT": {
+   "codes": [
+    "C04AX07"
+   ],
+   "via": "wikidata"
+  },
+  "9CLV70W7HS": {
+   "codes": [
+    "N05CD02"
+   ],
+   "via": "wikidata"
+  },
+  "9E75Q6SUUB": {
+   "codes": [
+    "M03BX03"
+   ],
+   "via": "wikidata"
+  },
+  "9G468C8B13": {
+   "codes": [
+    "C01BG11"
+   ],
+   "via": "ema"
+  },
+  "9M363FGA7J": {
+   "codes": [
+    "N04AA"
+   ],
+   "via": "rxnav"
+  },
+  "A2JGV5CNU4": {
+   "codes": [
+    "N05AA06"
+   ],
+   "via": "wikidata"
+  },
+  "A76XI0HL37": {
+   "codes": [
+    "N05BA19"
+   ],
+   "via": "wikidata"
+  },
+  "A78GF17HJS": {
+   "codes": [
+    "C02CA06"
+   ],
+   "via": "wikidata"
+  },
+  "A8M33244M6": {
+   "codes": [
+    "J01XX07"
+   ],
+   "via": "wikidata"
+  },
+  "AB0BHP2FH0": {
+   "codes": [
+    "D01AE16"
+   ],
+   "via": "wikidata"
+  },
+  "AK5Q5FZH2R": {
+   "codes": [
+    "N06BX02"
+   ],
+   "via": "wikidata"
+  },
+  "BR1SN1JS2W": {
+   "codes": [
+    "B03BA05"
+   ],
+   "via": "wikidata"
+  },
+  "BW7H1TJS22": {
+   "codes": [
+    "C09AA16"
+   ],
+   "via": "wikidata"
+  },
+  "BYK4592A3Q": {
+   "codes": [
+    "R02AA01"
+   ],
+   "via": "wikidata"
+  },
+  "C1LJO185Q9": {
+   "codes": [
+    "N06AX01"
+   ],
+   "via": "wikidata"
+  },
+  "C27HY5RFU5": {
+   "codes": [
+    "N04AA"
+   ],
+   "via": "rxnav"
+  },
+  "C2W72OJ5ZU": {
+   "codes": [
+    "D05AX04"
+   ],
+   "via": "wikidata"
+  },
+  "C5QA4GLR9M": {
+   "codes": [
+    "N05AG01"
+   ],
+   "via": "wikidata"
+  },
+  "C6T4514L4E": {
+   "codes": [
+    "C01CX08"
+   ],
+   "via": "wikidata"
+  },
+  "C7C2QDD75P": {
+   "codes": [
+    "A10BB08"
+   ],
+   "via": "wikidata"
+  },
+  "C7Z4ITI7L7": {
+   "codes": [
+    "C01CE03"
+   ],
+   "via": "wikidata"
+  },
+  "CC6X0L40GW": {
+   "codes": [
+    "C02AC05"
+   ],
+   "via": "wikidata"
+  },
+  "CHG7QC509W": {
+   "codes": [
+    "C03BX03"
+   ],
+   "via": "wikidata"
+  },
+  "CV71VTP0VN": {
+   "codes": [
+    "N06DA05"
+   ],
+   "via": "wikidata"
+  },
+  "CZ87T54W8W": {
+   "codes": [
+    "N05BX01"
+   ],
+   "via": "wikidata"
+  },
+  "D23ZXO613C": {
+   "codes": [
+    "N06AA05"
+   ],
+   "via": "wikidata"
+  },
+  "D6VHC87LLS": {
+   "codes": [
+    "D08AH02",
+    "G01AC03",
+    "P01AA04",
+    "R02AA11"
+   ],
+   "via": "wikidata"
+  },
+  "D892HFI3XA": {
+   "codes": [
+    "N06AF05"
+   ],
+   "via": "wikidata"
+  },
+  "DO22K1PRDJ": {
+   "codes": [
+    "N04BC08"
+   ],
+   "via": "wikidata"
+  },
+  "DQ6KK6GV93": {
+   "codes": [
+    "C03CA03"
+   ],
+   "via": "wikidata"
+  },
+  "DRB57K47QC": {
+   "codes": [
+    "C07AB08"
+   ],
+   "via": "wikidata"
+  },
+  "E61Q31EK2F": {
+   "codes": [
+    "G03HA01"
+   ],
+   "via": "wikidata"
+  },
+  "EEO29FZT86": {
+   "codes": [
+    "L01XD07"
+   ],
+   "via": "wikidata"
+  },
+  "EFA30X554H": {
+   "codes": [
+    "J01CE05"
+   ],
+   "via": "wikidata"
+  },
+  "EJ27X76M46": {
+   "codes": [
+    "C01EB09"
+   ],
+   "via": "wikidata"
+  },
+  "EQ35YMS20Q": {
+   "codes": [
+    "B01AA12"
+   ],
+   "via": "wikidata"
+  },
+  "ER09126G7A": {
+   "codes": [
+    "M01AC05"
+   ],
+   "via": "wikidata"
+  },
+  "F0R1QK73KB": {
+   "codes": [
+    "B03BA04"
+   ],
+   "via": "wikidata"
+  },
+  "F5SXN2KNMR": {
+   "codes": [
+    "L01DB11"
+   ],
+   "via": "ema"
+  },
+  "F8252JGO9S": {
+   "codes": [
+    "C10AB08"
+   ],
+   "via": "wikidata"
+  },
+  "FA517NS3N7": {
+   "codes": [
+    "D07AB07",
+    "D07XB03"
+   ],
+   "via": "wikidata"
+  },
+  "FCB9EGG971": {
+   "codes": [
+    "L01BA03"
+   ],
+   "via": "wikidata"
+  },
+  "FF9X0205V2": {
+   "codes": [
+    "G03CX01"
+   ],
+   "via": "wikidata"
+  },
+  "FU21S769PF": {
+   "codes": [
+    "L01XD05"
+   ],
+   "via": "ema"
+  },
+  "G20G12V769": {
+   "codes": [
+    "D08AC03",
+    "S01AX15"
+   ],
+   "via": "wikidata"
+  },
+  "G4PX8C4HKV": {
+   "codes": [
+    "A10BB"
+   ],
+   "via": "rxnav"
+  },
+  "G54D0HMY25": {
+   "codes": [
+    "C04AX17"
+   ],
+   "via": "wikidata"
+  },
+  "G9L6B3W684": {
+   "codes": [
+    "R03AC06",
+    "R03CC05"
+   ],
+   "via": "wikidata"
+  },
+  "GB2433A4M3": {
+   "codes": [
+    "G04BX14"
+   ],
+   "via": "wikidata"
+  },
+  "GRI7WFR424": {
+   "codes": [
+    "D01AC05",
+    "G01AF07"
+   ],
+   "via": "wikidata"
+  },
+  "GU56C842ZA": {
+   "codes": [
+    "N05CD06"
+   ],
+   "via": "wikidata"
+  },
+  "GVV4Z879SP": {
+   "codes": [
+    "N05AE03"
+   ],
+   "via": "wikidata"
+  },
+  "GXM4PER6WZ": {
+   "codes": [
+    "G03CA"
+   ],
+   "via": "rxnav"
+  },
+  "GYL649Z0HY": {
+   "codes": [
+    "N05BA22"
+   ],
+   "via": "wikidata"
+  },
+  "H1187LU49Q": {
+   "codes": [
+    "A03AX09"
+   ],
+   "via": "wikidata"
+  },
+  "H191JFG8WA": {
+   "codes": [
+    "D06BB02",
+    "J05AC03"
+   ],
+   "via": "wikidata"
+  },
+  "H64JRU6GJ0": {
+   "codes": [
+    "L01AA07"
+   ],
+   "via": "wikidata"
+  },
+  "HB6PN45W4J": {
+   "codes": [
+    "N06BX13"
+   ],
+   "via": "ema"
+  },
+  "HM4YQM8WRC": {
+   "codes": [
+    "A04AD04"
+   ],
+   "via": "wikidata"
+  },
+  "HV13HFS217": {
+   "codes": [
+    "J01FA07"
+   ],
+   "via": "wikidata"
+  },
+  "I00Q766CZ2": {
+   "codes": [
+    "N03AX03"
+   ],
+   "via": "wikidata"
+  },
+  "I0A84520Y9": {
+   "codes": [
+    "A03FA06"
+   ],
+   "via": "wikidata"
+  },
+  "I6B4B2U96P": {
+   "codes": [
+    "A10BH02"
+   ],
+   "via": "ema"
+  },
+  "I7GG1YUC5V": {
+   "codes": [
+    "C01AA08"
+   ],
+   "via": "wikidata"
+  },
+  "J31IL9Z2EE": {
+   "codes": [
+    "R06AE06"
+   ],
+   "via": "wikidata"
+  },
+  "J42298IESW": {
+   "codes": [
+    "J01MA17"
+   ],
+   "via": "wikidata"
+  },
+  "J8WA3K39B7": {
+   "codes": [
+    "N05AD03"
+   ],
+   "via": "wikidata"
+  },
+  "J9QH779MEM": {
+   "codes": [
+    "C02KX03"
+   ],
+   "via": "ema"
+  },
+  "JCV8365FWN": {
+   "codes": [
+    "C04AE02"
+   ],
+   "via": "wikidata"
+  },
+  "JTG7R315LK": {
+   "codes": [
+    "N05AL07"
+   ],
+   "via": "wikidata"
+  },
+  "K16AME9I3V": {
+   "codes": [
+    "M09AX03"
+   ],
+   "via": "ema"
+  },
+  "K253365DXI": {
+   "codes": [
+    "D07AC06",
+    "D07XC04"
+   ],
+   "via": "wikidata"
+  },
+  "K824X25AYA": {
+   "codes": [
+    "A16AX23"
+   ],
+   "via": "ema"
+  },
+  "K9AY9IR2SD": {
+   "codes": [
+    "C10AD06"
+   ],
+   "via": "wikidata"
+  },
+  "KD510K1IQW": {
+   "codes": [
+    "N02BA03"
+   ],
+   "via": "wikidata"
+  },
+  "KZF0XM66JC": {
+   "codes": [
+    "M02AA06"
+   ],
+   "via": "wikidata"
+  },
+  "L903J9JPYV": {
+   "codes": [
+    "N05AC04"
+   ],
+   "via": "wikidata"
+  },
+  "LAH70H9JPH": {
+   "codes": [
+    "N05AL03"
+   ],
+   "via": "wikidata"
+  },
+  "LPP64AWZ7L": {
+   "codes": [
+    "R05DA08"
+   ],
+   "via": "wikidata"
+  },
+  "LT12J5HVR8": {
+   "codes": [
+    "J01MB04"
+   ],
+   "via": "wikidata"
+  },
+  "LT69WY1J6D": {
+   "codes": [
+    "D07AB01",
+    "S01BA09"
+   ],
+   "via": "wikidata"
+  },
+  "LYH6F7I22E": {
+   "codes": [
+    "N05AD06"
+   ],
+   "via": "wikidata"
+  },
+  "M0T18YH28D": {
+   "codes": [
+    "D08AK04"
+   ],
+   "via": "wikidata"
+  },
+  "M671F9NLEA": {
+   "codes": [
+    "C03DA"
+   ],
+   "via": "rxnav"
+  },
+  "M7522JYX1H": {
+   "codes": [
+    "C01EB"
+   ],
+   "via": "rxnav"
+  },
+  "M75MZG2236": {
+   "codes": [
+    "R05DB13"
+   ],
+   "via": "wikidata"
+  },
+  "MM6384NG73": {
+   "codes": [
+    "A02BX01"
+   ],
+   "via": "wikidata"
+  },
+  "MNZ4OP95CF": {
+   "codes": [
+    "L01XK07"
+   ],
+   "via": "ema"
+  },
+  "MPM23GMO7Z": {
+   "codes": [
+    "R03DA11"
+   ],
+   "via": "wikidata"
+  },
+  "N2Z8ALG4U5": {
+   "codes": [
+    "G03AC02",
+    "G03DC03"
+   ],
+   "via": "wikidata"
+  },
+  "N9A0A0R9S8": {
+   "codes": [
+    "C01EB15"
+   ],
+   "via": "wikidata"
+  },
+  "OCA4JT7PAW": {
+   "codes": [
+    "N06AA07"
+   ],
+   "via": "wikidata"
+  },
+  "OZE0372S5A": {
+   "codes": [
+    "R02AA21"
+   ],
+   "via": "wikidata"
+  },
+  "OZQ8O62H53": {
+   "codes": [
+    "A02AD05"
+   ],
+   "via": "wikidata"
+  },
+  "P0J3387W3S": {
+   "codes": [
+    "N05BA03"
+   ],
+   "via": "wikidata"
+  },
+  "P55703ZRZY": {
+   "codes": [
+    "A03FA05"
+   ],
+   "via": "wikidata"
+  },
+  "P67IM25ID8": {
+   "codes": [
+    "C02AC06"
+   ],
+   "via": "wikidata"
+  },
+  "P7W01638W6": {
+   "codes": [
+    "A14AA09"
+   ],
+   "via": "wikidata"
+  },
+  "PA1123N395": {
+   "codes": [
+    "R06AX29"
+   ],
+   "via": "wikidata"
+  },
+  "PCU411F5L6": {
+   "codes": [
+    "C02DB01"
+   ],
+   "via": "wikidata"
+  },
+  "PJ0Y7AZB63": {
+   "codes": [
+    "N06AG02"
+   ],
+   "via": "wikidata"
+  },
+  "PM5LI0P38J": {
+   "codes": [
+    "A07AX03"
+   ],
+   "via": "wikidata"
+  },
+  "PW8QYA7KI0": {
+   "codes": [
+    "C04AX10",
+    "G04BE06"
+   ],
+   "via": "wikidata"
+  },
+  "PXW8U3YXDV": {
+   "codes": [
+    "L02AE01"
+   ],
+   "via": "wikidata"
+  },
+  "Q0XV76B96L": {
+   "codes": [
+    "D11AX09",
+    "M01AX24"
+   ],
+   "via": "wikidata"
+  },
+  "Q1J152VB1P": {
+   "codes": [
+    "R05CB02"
+   ],
+   "via": "wikidata"
+  },
+  "QG05NRB077": {
+   "codes": [
+    "D01AC12",
+    "G01AF12"
+   ],
+   "via": "wikidata"
+  },
+  "R133MWH7X1": {
+   "codes": [
+    "M01AX22"
+   ],
+   "via": "wikidata"
+  },
+  "R7PLA2DM0J": {
+   "codes": [
+    "N07CA03"
+   ],
+   "via": "wikidata"
+  },
+  "R8I97I2L24": {
+   "codes": [
+    "A03FA08"
+   ],
+   "via": "wikidata"
+  },
+  "R8M46911LR": {
+   "codes": [
+    "P02CA05"
+   ],
+   "via": "wikidata"
+  },
+  "RML78EN3XE": {
+   "codes": [
+    "A08AX01"
+   ],
+   "via": "ema"
+  },
+  "RPK779R03H": {
+   "codes": [
+    "M01AB16",
+    "M02AA25"
+   ],
+   "via": "wikidata"
+  },
+  "RQ12GMY0FZ": {
+   "codes": [
+    "J01XX"
+   ],
+   "via": "rxnav"
+  },
+  "RSA8KO39WH": {
+   "codes": [
+    "L01CA03"
+   ],
+   "via": "wikidata"
+  },
+  "RUA6CWU76G": {
+   "codes": [
+    "N03AG02"
+   ],
+   "via": "wikidata"
+  },
+  "S491HH391H": {
+   "codes": [
+    "R05DB18"
+   ],
+   "via": "wikidata"
+  },
+  "SDS4N642GG": {
+   "codes": [
+    "G03DB"
+   ],
+   "via": "rxnav"
+  },
+  "SE4TWR0K2C": {
+   "codes": [
+    "V08D"
+   ],
+   "via": "ema"
+  },
+  "SLE31693IV": {
+   "codes": [
+    "R01AA09"
+   ],
+   "via": "wikidata"
+  },
+  "SYP56O3GJG": {
+   "codes": [
+    "H02AB14"
+   ],
+   "via": "wikidata"
+  },
+  "T1X8S697GT": {
+   "codes": [
+    "M03BX"
+   ],
+   "via": "rxnav"
+  },
+  "T2M58D6LA8": {
+   "codes": [
+    "N06BX22"
+   ],
+   "via": "wikidata"
+  },
+  "T3CHA1B51H": {
+   "codes": [
+    "N02BB01",
+    "S02DA03"
+   ],
+   "via": "wikidata"
+  },
+  "T3XOS33TIQ": {
+   "codes": [
+    "N02CX06"
+   ],
+   "via": "wikidata"
+  },
+  "T4RS462G19": {
+   "codes": [
+    "L01EB11"
+   ],
+   "via": "ema"
+  },
+  "TQD7Q784P1": {
+   "codes": [
+    "R06AX22"
+   ],
+   "via": "wikidata"
+  },
+  "U29O83JAZW": {
+   "codes": [
+    "N05AX11"
+   ],
+   "via": "wikidata"
+  },
+  "U3RSY48JW5": {
+   "codes": [
+    "C05AD03",
+    "D04AB04",
+    "N01BA05",
+    "R02AD01"
+   ],
+   "via": "wikidata"
+  },
+  "U60U6P08SP": {
+   "codes": [
+    "G01AX05"
+   ],
+   "via": "wikidata"
+  },
+  "U8CJK0JH5M": {
+   "codes": [
+    "D05AC01"
+   ],
+   "via": "wikidata"
+  },
+  "URQ2517572": {
+   "codes": [
+    "A11CC03"
+   ],
+   "via": "wikidata"
+  },
+  "UZC80HAU42": {
+   "codes": [
+    "N05BA23"
+   ],
+   "via": "wikidata"
+  },
+  "V4TKW1454M": {
+   "codes": [
+    "M01AX17",
+    "M02AA26"
+   ],
+   "via": "wikidata"
+  },
+  "V7O1U41C9B": {
+   "codes": [
+    "D01AC17"
+   ],
+   "via": "wikidata"
+  },
+  "VI08KS44V0": {
+   "codes": [
+    "A03AA06"
+   ],
+   "via": "wikidata"
+  },
+  "VJB5FW9W9J": {
+   "codes": [
+    "N05BA18"
+   ],
+   "via": "wikidata"
+  },
+  "W13O82Z7HL": {
+   "codes": [
+    "N06AA"
+   ],
+   "via": "rxnav"
+  },
+  "W9A18RJ49B": {
+   "codes": [
+    "R06AX31"
+   ],
+   "via": "wikidata"
+  },
+  "WH41D8433D": {
+   "codes": [
+    "G02AB03"
+   ],
+   "via": "wikidata"
+  },
+  "WPY40FTH8K": {
+   "codes": [
+    "R01AA07",
+    "R01AB06",
+    "S01GA03"
+   ],
+   "via": "wikidata"
+  },
+  "WRX4NFY03R": {
+   "codes": [
+    "M01AH05"
+   ],
+   "via": "wikidata"
+  },
+  "WVZ7K9P0JY": {
+   "codes": [
+    "D04AA22",
+    "R06AD09"
+   ],
+   "via": "wikidata"
+  },
+  "X015L14V0O": {
+   "codes": [
+    "N05BA08"
+   ],
+   "via": "wikidata"
+  },
+  "X24X82MX4X": {
+   "codes": [
+    "N05BX03"
+   ],
+   "via": "wikidata"
+  },
+  "X3O30D9YMX": {
+   "codes": [
+    "B03XA05"
+   ],
+   "via": "ema"
+  },
+  "X81L78B3RB": {
+   "codes": [
+    "R01AC05",
+    "S01GX03"
+   ],
+   "via": "wikidata"
+  },
+  "XJ73B0K6KB": {
+   "codes": [
+    "A03AX11"
+   ],
+   "via": "wikidata"
+  },
+  "Y521XM2900": {
+   "codes": [
+    "J01MA10"
+   ],
+   "via": "wikidata"
+  },
+  "Y6BHZ28O92": {
+   "codes": [
+    "D04AA15",
+    "R06AX01"
+   ],
+   "via": "wikidata"
+  },
+  "Y9449Q51XH": {
+   "codes": [
+    "C10AB02"
+   ],
+   "via": "wikidata"
+  },
+  "YM183K0H63": {
+   "codes": [
+    "H02AB17"
+   ],
+   "via": "wikidata"
+  },
+  "Z05HCY0X1T": {
+   "codes": [
+    "N05AH06"
+   ],
+   "via": "wikidata"
+  },
+  "Z1R9N0A399": {
+   "codes": [
+    "M01AC02"
+   ],
+   "via": "wikidata"
+  },
+  "Z7489237QT": {
+   "codes": [
+    "C01BG07"
+   ],
+   "via": "wikidata"
+  },
+  "Z7N0Y673NU": {
+   "codes": [
+    "C05AX05",
+    "C05CX01"
+   ],
+   "via": "wikidata"
+  },
+  "ZB6F8MY53V": {
+   "codes": [
+    "C01CA01"
+   ],
+   "via": "wikidata"
+  },
+  "ZCN055599V": {
+   "codes": [
+    "N05BA21"
+   ],
+   "via": "wikidata"
+  },
+  "ZF3786Q2E8": {
+   "codes": [
+    "P01CD01"
+   ],
+   "via": "wikidata"
+  },
+  "ZH516LNZ10": {
+   "codes": [
+    "N06BX03"
+   ],
+   "via": "wikidata"
+  }
+ }
+}

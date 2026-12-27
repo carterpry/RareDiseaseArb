@@ -80,6 +80,13 @@ def main():
     check(any(c.get("us_crl") for c in d["candidates"] + d.get("dossier_only", [])),
           "US CRL signal wired")
 
+    # ---- therapeutic areas for the site's treemap ----
+    atc = json.load(open(os.path.join(os.path.dirname(SUMMARY), "atc.json"), encoding="utf-8"))
+    coded = [c for c in cands if atc["drugs"].get(c.get("unii"), {}).get("codes")]
+    check(len(coded) >= .75 * len(cands), f"candidates with an ATC class >= 75% ({len(coded)}/{len(cands)})")
+    unnamed = {x[:k] for v in atc["drugs"].values() for x in v["codes"] for k in (1, 3)} - set(atc["levels"])
+    check(not unnamed, f"every ATC class in use has a name: {sorted(unnamed)[:5]}")
+
     print("\n".join(notes))
     if fails:
         print("\n" + "\n".join(fails))

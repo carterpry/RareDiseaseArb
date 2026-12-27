@@ -26,6 +26,17 @@ window.BIO = {
     "Multiple Sclerosis, Chronic Progressive"
    ],
    "atc": "N06BX13",
+   "codes": [
+    "N06BX13"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway",
+    "Portugal"
+   ],
    "pubmed": 36,
    "trials": 35,
    "flags": [
@@ -144,6 +155,12 @@ window.BIO = {
     "Friedreich Ataxia"
    ],
    "atc": "A16AX23",
+   "codes": [
+    "A16AX23"
+   ],
+   "cat": "A",
+   "sub": "A16",
+   "countries": [],
    "pubmed": 2,
    "trials": 2,
    "flags": [
@@ -261,6 +278,43 @@ window.BIO = {
     "Diabetes, Gestational"
    ],
    "atc": "A10BH02",
+   "codes": [
+    "A10BH02"
+   ],
+   "cat": "A",
+   "sub": "A10",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 209,
    "flags": [
@@ -380,7 +434,43 @@ window.BIO = {
     "Calcinosis",
     "Death, Sudden, Cardiac"
    ],
-   "atc": "",
+   "atc": "A11CC03",
+   "codes": [
+    "A11CC03"
+   ],
+   "cat": "A",
+   "sub": "A11",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 31,
    "trials": 52,
    "flags": [],
@@ -492,7 +582,43 @@ window.BIO = {
     "Rhinitis, Allergic, Perennial",
     "Conjunctivitis, Allergic"
    ],
-   "atc": "",
+   "atc": "R06AX29",
+   "codes": [
+    "R06AX29"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 12,
    "trials": 28,
    "flags": [
@@ -605,7 +731,43 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AF05",
+   "codes": [
+    "N05AF05"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 10,
    "flags": [],
@@ -714,7 +876,41 @@ window.BIO = {
     "Diabetes Mellitus, Type 2",
     "Epilepsy"
    ],
-   "atc": "",
+   "atc": "A10BB",
+   "codes": [
+    "A10BB"
+   ],
+   "cat": "A",
+   "sub": "A10",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 8,
    "trials": 85,
    "flags": [
@@ -825,6 +1021,37 @@ window.BIO = {
     "Endometriosis"
    ],
    "atc": "G02CX01",
+   "codes": [
+    "G02CX01"
+   ],
+   "cat": "G",
+   "sub": "G02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Iceland",
+    "Italy",
+    "Latvia",
+    "Liechtenstein",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 7,
    "trials": 23,
    "flags": [
@@ -936,7 +1163,38 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05BA08",
+   "codes": [
+    "N05BA08"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 6,
    "trials": 5,
    "flags": [],
@@ -1049,6 +1307,35 @@ window.BIO = {
     "Obsessive-Compulsive Disorder"
    ],
    "atc": "N06AX22",
+   "codes": [
+    "N06AX22"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Liechtenstein",
+    "Lithuania",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 9,
    "trials": 27,
    "flags": [
@@ -1159,7 +1446,28 @@ window.BIO = {
     "Polyuria",
     "Urinary Bladder, Overactive"
    ],
-   "atc": "",
+   "atc": "G04BD06",
+   "codes": [
+    "G04BD06"
+   ],
+   "cat": "G",
+   "sub": "G04",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Czech Republic",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Portugal",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 15,
    "trials": 17,
    "flags": [],
@@ -1267,7 +1575,25 @@ window.BIO = {
     "Rheumatic Diseases",
     "Pain"
    ],
-   "atc": "",
+   "atc": "M01AC02",
+   "codes": [
+    "M01AC02"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Belgium",
+    "Cyprus",
+    "France",
+    "Greece",
+    "Italy",
+    "Luxembourg",
+    "Portugal",
+    "Romania",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 4,
    "trials": 41,
    "flags": [
@@ -1379,6 +1705,16 @@ window.BIO = {
     "Tuberculosis, Pulmonary"
    ],
    "atc": "J04AK06",
+   "codes": [
+    "J04AK06"
+   ],
+   "cat": "J",
+   "sub": "J04",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 40,
    "trials": 44,
    "flags": [],
@@ -1496,6 +1832,16 @@ window.BIO = {
     "Spondylarthropathies"
    ],
    "atc": "L04AF04",
+   "codes": [
+    "L04AF04"
+   ],
+   "cat": "L",
+   "sub": "L04",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 11,
    "trials": 66,
    "flags": [
@@ -1616,6 +1962,16 @@ window.BIO = {
     "Sleep Apnea, Obstructive"
    ],
    "atc": "R05DB29",
+   "codes": [
+    "R05DB29"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 27,
    "flags": [],
@@ -1732,6 +2088,16 @@ window.BIO = {
     "Kidney Diseases"
    ],
    "atc": "H01CC04",
+   "codes": [
+    "H01CC04"
+   ],
+   "cat": "H",
+   "sub": "H01",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 18,
    "flags": [
@@ -1848,6 +2214,16 @@ window.BIO = {
     "Neoplasms"
    ],
    "atc": "L03AX15",
+   "codes": [
+    "L03AX15"
+   ],
+   "cat": "L",
+   "sub": "L03",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 16,
    "trials": 8,
    "flags": [],
@@ -1973,6 +2349,16 @@ window.BIO = {
     "Dyslipidemias"
    ],
    "atc": "C10A",
+   "codes": [
+    "C10A"
+   ],
+   "cat": "C",
+   "sub": "C10",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 20,
    "flags": [],
@@ -2081,6 +2467,16 @@ window.BIO = {
     "Carcinoma, Pancreatic Ductal"
    ],
    "atc": "V08D",
+   "codes": [
+    "V08D"
+   ],
+   "cat": "V",
+   "sub": "V08",
+   "countries": [
+    "Denmark",
+    "Norway",
+    "Sweden"
+   ],
    "pubmed": 2,
    "trials": 20,
    "flags": [],
@@ -2192,6 +2588,16 @@ window.BIO = {
     "Kidney Diseases"
    ],
    "atc": "B03XA05",
+   "codes": [
+    "B03XA05"
+   ],
+   "cat": "B",
+   "sub": "B03",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 5,
    "trials": 66,
    "flags": [
@@ -2310,6 +2716,16 @@ window.BIO = {
     "Kidney Diseases"
    ],
    "atc": "L04AA62",
+   "codes": [
+    "L04AA62"
+   ],
+   "cat": "L",
+   "sub": "L04",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 12,
    "flags": [],
@@ -2427,6 +2843,16 @@ window.BIO = {
     "Atrial Flutter"
    ],
    "atc": "C01BG11",
+   "codes": [
+    "C01BG11"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 1,
    "trials": 17,
    "flags": [],
@@ -2545,6 +2971,16 @@ window.BIO = {
     "Small Cell Lung Carcinoma"
    ],
    "atc": "L01CA05",
+   "codes": [
+    "L01CA05"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 35,
    "flags": [],
@@ -2650,6 +3086,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Portugal",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -2760,7 +3203,44 @@ window.BIO = {
     "Osteoarthritis, Knee",
     "Wounds and Injuries"
    ],
-   "atc": "",
+   "atc": "M01AH05",
+   "codes": [
+    "M01AH05"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 12,
    "trials": 129,
    "flags": [
@@ -2866,7 +3346,47 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D06AX01",
+   "codes": [
+    "D06AX01",
+    "D09AA02",
+    "J01XC01",
+    "S01AA13"
+   ],
+   "cat": "D",
+   "sub": "D06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 55,
    "trials": 27,
    "flags": [
@@ -2978,7 +3498,44 @@ window.BIO = {
     "Mastocytosis",
     "Cold Urticaria"
    ],
-   "atc": "",
+   "atc": "R06AX28",
+   "codes": [
+    "R06AX28"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 7,
    "trials": 15,
    "flags": [],
@@ -3084,7 +3641,43 @@ window.BIO = {
    "chembl": [
     "Onychomycosis"
    ],
-   "atc": "",
+   "atc": "D01AE16",
+   "codes": [
+    "D01AE16"
+   ],
+   "cat": "D",
+   "sub": "D01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 13,
    "flags": [],
@@ -3192,7 +3785,45 @@ window.BIO = {
     "Nasal Obstruction",
     "Common Cold"
    ],
-   "atc": "",
+   "atc": "R01AA07",
+   "codes": [
+    "R01AA07",
+    "R01AB06",
+    "S01GA03"
+   ],
+   "cat": "R",
+   "sub": "R01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 10,
    "trials": 37,
    "flags": [
@@ -3304,7 +3935,46 @@ window.BIO = {
     "Myalgia",
     "Stomatitis"
    ],
-   "atc": "",
+   "atc": "M01AX07",
+   "codes": [
+    "A01AD02",
+    "G02CC03",
+    "M01AX07",
+    "M02AA05",
+    "R02AX03"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 10,
    "trials": 49,
    "flags": [],
@@ -3410,7 +4080,42 @@ window.BIO = {
    "chembl": [
     "Malaria"
    ],
-   "atc": "",
+   "atc": "R05CB02",
+   "codes": [
+    "R05CB02"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 10,
    "trials": 30,
    "flags": [
@@ -3520,7 +4225,42 @@ window.BIO = {
     "Heart Diseases",
     "Hypotension, Orthostatic"
    ],
-   "atc": "",
+   "atc": "C02AC05",
+   "codes": [
+    "C02AC05"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 21,
    "flags": [],
@@ -3631,7 +4371,41 @@ window.BIO = {
     "Dementia",
     "Gaucher Disease"
    ],
-   "atc": "",
+   "atc": "R05CB06",
+   "codes": [
+    "R05CB06"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 40,
    "trials": 40,
    "flags": [
@@ -3740,7 +4514,41 @@ window.BIO = {
     "Myalgia",
     "Arthralgia"
    ],
-   "atc": "",
+   "atc": "M02AA06",
+   "codes": [
+    "M02AA06"
+   ],
+   "cat": "M",
+   "sub": "M02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -3851,7 +4659,41 @@ window.BIO = {
     "Amyotrophic Lateral Sclerosis",
     "Shock, Septic"
    ],
-   "atc": "",
+   "atc": "C01CX08",
+   "codes": [
+    "C01CX08"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 117,
    "trials": 118,
    "flags": [
@@ -3963,7 +4805,40 @@ window.BIO = {
    "chembl": [
     "Polycystic Ovary Syndrome"
    ],
-   "atc": "",
+   "atc": "G03HA01",
+   "codes": [
+    "G03HA01"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 33,
    "trials": 66,
    "flags": [
@@ -4073,7 +4948,40 @@ window.BIO = {
     "Sexual Dysfunction, Physiological",
     "Premature Ejaculation"
    ],
-   "atc": "",
+   "atc": "G04BX14",
+   "codes": [
+    "G04BX14"
+   ],
+   "cat": "G",
+   "sub": "G04",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 33,
    "flags": [
@@ -4182,7 +5090,40 @@ window.BIO = {
     "Digestive System Diseases",
     "Irritable Bowel Syndrome"
    ],
-   "atc": "",
+   "atc": "A03AA04",
+   "codes": [
+    "A03AA04"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 20,
    "flags": [],
@@ -4289,7 +5230,40 @@ window.BIO = {
     "Diarrhea",
     "Diarrhea, Infantile"
    ],
-   "atc": "",
+   "atc": "A07XA04",
+   "codes": [
+    "A07XA04"
+   ],
+   "cat": "A",
+   "sub": "A07",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 23,
    "trials": 15,
    "flags": [
@@ -4401,7 +5375,40 @@ window.BIO = {
     "Menopause",
     "Depressive Disorder, Major"
    ],
-   "atc": "",
+   "atc": "G03CX01",
+   "codes": [
+    "G03CX01"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 28,
    "flags": [
@@ -4511,7 +5518,39 @@ window.BIO = {
     "Smoking Cessation",
     "Kidney Diseases"
    ],
-   "atc": "",
+   "atc": "N07BA04",
+   "codes": [
+    "N07BA04"
+   ],
+   "cat": "N",
+   "sub": "N07",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 34,
    "flags": [],
@@ -4623,7 +5662,40 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G01AF12",
+   "codes": [
+    "D01AC12",
+    "G01AF12"
+   ],
+   "cat": "G",
+   "sub": "G01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -4732,7 +5804,38 @@ window.BIO = {
     "Uterine Inertia",
     "Leiomyoma"
    ],
-   "atc": "",
+   "atc": "H01BB03",
+   "codes": [
+    "H01BB03"
+   ],
+   "cat": "H",
+   "sub": "H01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 103,
    "flags": [],
@@ -4846,7 +5949,38 @@ window.BIO = {
     "Dementia",
     "Depressive Disorder"
    ],
-   "atc": "",
+   "atc": "N06BX03",
+   "codes": [
+    "N06BX03"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 17,
    "trials": 16,
    "flags": [],
@@ -4957,7 +6091,37 @@ window.BIO = {
     "Dyspepsia",
     "Multiple Sclerosis, Relapsing-Remitting"
    ],
-   "atc": "",
+   "atc": "A03FA03",
+   "codes": [
+    "A03FA03"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Denmark",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Liechtenstein",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 49,
    "trials": 83,
    "flags": [
@@ -5063,7 +6227,37 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "J01CF05",
+   "codes": [
+    "J01CF05"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Portugal",
+    "Slovakia",
+    "Slovenia",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 62,
    "trials": 33,
    "flags": [],
@@ -5174,7 +6368,37 @@ window.BIO = {
     "Constipation",
     "Gastroparesis"
    ],
-   "atc": "",
+   "atc": "A03FA07",
+   "codes": [
+    "A03FA07"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 33,
    "flags": [],
@@ -5285,7 +6509,37 @@ window.BIO = {
     "Spondylitis",
     "Osteoarthritis"
    ],
-   "atc": "",
+   "atc": "M01AB16",
+   "codes": [
+    "M01AB16",
+    "M02AA25"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 22,
    "flags": [],
@@ -5396,7 +6650,36 @@ window.BIO = {
     "Diabetic Nephropathies",
     "Non-alcoholic Fatty Liver Disease"
    ],
-   "atc": "",
+   "atc": "C01EB15",
+   "codes": [
+    "C01EB15"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "France",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 3,
    "trials": 40,
    "flags": [
@@ -5507,7 +6790,35 @@ window.BIO = {
     "Dementia",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N06AX03",
+   "codes": [
+    "N06AX03"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Hungary",
+    "Iceland",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 5,
    "flags": [],
@@ -5611,7 +6922,34 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "R05CB03",
+   "codes": [
+    "R05CB03"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Estonia",
+    "France",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 10,
    "flags": [
@@ -5719,7 +7057,34 @@ window.BIO = {
    "chembl": [
     "Acute Kidney Injury"
    ],
-   "atc": "",
+   "atc": "V08AB11",
+   "codes": [
+    "V08AB11"
+   ],
+   "cat": "V",
+   "sub": "V08",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Portugal",
+    "Romania",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 5,
    "trials": 9,
    "flags": [],
@@ -5830,7 +7195,34 @@ window.BIO = {
     "Schizophrenia",
     "Epilepsy"
    ],
-   "atc": "",
+   "atc": "N05CD02",
+   "codes": [
+    "N05CD02"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Cyprus",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Romania",
+    "Slovenia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 20,
    "trials": 12,
    "flags": [],
@@ -5941,7 +7333,34 @@ window.BIO = {
     "Schizophrenia",
     "Cognitive Dysfunction"
    ],
-   "atc": "",
+   "atc": "N05AE03",
+   "codes": [
+    "N05AE03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Iceland",
+    "Latvia",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 9,
    "trials": 17,
    "flags": [],
@@ -6045,7 +7464,34 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N03AX03",
+   "codes": [
+    "N03AX03"
+   ],
+   "cat": "N",
+   "sub": "N03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "Germany",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 5,
    "flags": [],
@@ -6152,7 +7598,33 @@ window.BIO = {
     "Hypersensitivity",
     "Irritable Bowel Syndrome"
    ],
-   "atc": "",
+   "atc": "R06AX22",
+   "codes": [
+    "R06AX22"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Belgium",
+    "Cyprus",
+    "Denmark",
+    "Estonia",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Iceland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 4,
    "trials": 10,
    "flags": [],
@@ -6258,7 +7730,33 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C09AA15",
+   "codes": [
+    "C09AA15"
+   ],
+   "cat": "C",
+   "sub": "C09",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -6369,7 +7867,32 @@ window.BIO = {
     "Peptic Ulcer",
     "Non-alcoholic Fatty Liver Disease"
    ],
-   "atc": "",
+   "atc": "C05CA03",
+   "codes": [
+    "C05CA03"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 55,
    "flags": [
@@ -6477,7 +8000,33 @@ window.BIO = {
    "chembl": [
     "Infections"
    ],
-   "atc": "",
+   "atc": "G01AX16",
+   "codes": [
+    "A01AB12",
+    "G01AX16"
+   ],
+   "cat": "G",
+   "sub": "G01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Latvia",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 5,
    "flags": [],
@@ -6585,7 +8134,32 @@ window.BIO = {
     "Hypertension",
     "Angina, Stable"
    ],
-   "atc": "",
+   "atc": "C08CA09",
+   "codes": [
+    "C08CA09"
+   ],
+   "cat": "C",
+   "sub": "C08",
+   "countries": [
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Slovenia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 15,
    "flags": [
@@ -6696,7 +8270,32 @@ window.BIO = {
     "Stroke",
     "Cerebrovascular Disorders"
    ],
-   "atc": "",
+   "atc": "C02CA06",
+   "codes": [
+    "C02CA06"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 2,
    "trials": 32,
    "flags": [
@@ -6804,7 +8403,31 @@ window.BIO = {
    "chembl": [
     "Cough"
    ],
-   "atc": "",
+   "atc": "R05DB13",
+   "codes": [
+    "R05DB13"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 2,
    "trials": 2,
    "flags": [],
@@ -6911,7 +8534,35 @@ window.BIO = {
     "Nasal Obstruction",
     "Eye Infections"
    ],
-   "atc": "",
+   "atc": "R01AX07",
+   "codes": [
+    "D08AC04",
+    "R01AX07",
+    "R02AA18",
+    "S01AX08",
+    "S03AA05"
+   ],
+   "cat": "R",
+   "sub": "R01",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Iceland",
+    "Italy",
+    "Luxembourg",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Sweden"
+   ],
    "pubmed": 1,
    "trials": 2,
    "flags": [
@@ -7020,7 +8671,30 @@ window.BIO = {
     "Pulmonary Disease, Chronic Obstructive",
     "Bronchitis, Chronic"
    ],
-   "atc": "",
+   "atc": "R05CB15",
+   "codes": [
+    "R05CB15"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 5,
    "trials": 10,
    "flags": [],
@@ -7130,7 +8804,30 @@ window.BIO = {
     "Cardiovascular Diseases",
     "Ischemic Stroke"
    ],
-   "atc": "",
+   "atc": "C01EB22",
+   "codes": [
+    "C01EB22"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Finland",
+    "Ireland",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 1,
    "trials": 7,
    "flags": [],
@@ -7241,7 +8938,30 @@ window.BIO = {
     "Tobacco Use Disorder",
     "Substance-Related Disorders"
    ],
-   "atc": "",
+   "atc": "N06AG02",
+   "codes": [
+    "N06AG02"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Finland",
+    "France",
+    "Germany",
+    "Hungary",
+    "Ireland",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 9,
    "flags": [],
@@ -7347,7 +9067,30 @@ window.BIO = {
    "chembl": [
     "Nasal Obstruction"
    ],
-   "atc": "",
+   "atc": "R01AA09",
+   "codes": [
+    "R01AA09"
+   ],
+   "cat": "R",
+   "sub": "R01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -7458,7 +9201,29 @@ window.BIO = {
     "Myelodysplastic Syndromes",
     "Diabetes Mellitus, Type 2"
    ],
-   "atc": "",
+   "atc": "C10AB02",
+   "codes": [
+    "C10AB02"
+   ],
+   "cat": "C",
+   "sub": "C10",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Cyprus",
+    "Finland",
+    "France",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 10,
    "trials": 27,
    "flags": [
@@ -7569,7 +9334,29 @@ window.BIO = {
    "chembl": [
     "Infections"
    ],
-   "atc": "",
+   "atc": "R02AA21",
+   "codes": [
+    "R02AA21"
+   ],
+   "cat": "R",
+   "sub": "R02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "Estonia",
+    "Germany",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 2,
    "trials": 29,
    "flags": [
@@ -7677,7 +9464,29 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01FA06",
+   "codes": [
+    "J01FA06"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Malta",
+    "Poland",
+    "Spain",
+    "Sweden"
+   ],
    "pubmed": 31,
    "trials": 11,
    "flags": [],
@@ -7788,7 +9597,29 @@ window.BIO = {
     "Polycystic Kidney, Autosomal Dominant",
     "Pancreatitis"
    ],
-   "atc": "",
+   "atc": "H01CB01",
+   "codes": [
+    "H01CB01"
+   ],
+   "cat": "H",
+   "sub": "H01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 503,
    "trials": 359,
    "flags": [],
@@ -7907,7 +9738,29 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AL03",
+   "codes": [
+    "N05AL03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Lithuania",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 11,
    "trials": 5,
    "flags": [],
@@ -8017,6 +9870,25 @@ window.BIO = {
     "Diabetes Mellitus, Type 1"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Czech Republic",
+    "Estonia",
+    "Germany",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 2,
    "trials": 21,
    "flags": [],
@@ -8123,7 +9995,28 @@ window.BIO = {
     "Bacterial Infections",
     "Acne Vulgaris"
    ],
-   "atc": "",
+   "atc": "J01AA",
+   "codes": [
+    "J01AA"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Denmark",
+    "Finland",
+    "France",
+    "Hungary",
+    "Iceland",
+    "Ireland",
+    "Malta",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -8233,7 +10126,29 @@ window.BIO = {
     "Breast Neoplasms",
     "Pain"
    ],
-   "atc": "",
+   "atc": "M01AX17",
+   "codes": [
+    "M01AX17",
+    "M02AA26"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Bulgaria",
+    "Croatia",
+    "Cyprus",
+    "Czech Republic",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia"
+   ],
    "pubmed": 34,
    "trials": 17,
    "flags": [
@@ -8346,7 +10261,28 @@ window.BIO = {
     "Schizophrenia",
     "Fatigue"
    ],
-   "atc": "",
+   "atc": "N06AX18",
+   "codes": [
+    "N06AX18"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Germany",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 5,
    "trials": 41,
    "flags": [
@@ -8457,7 +10393,27 @@ window.BIO = {
     "Leukemia, Myeloid, Acute",
     "Myelodysplastic Syndromes"
    ],
-   "atc": "",
+   "atc": "L01XX01",
+   "codes": [
+    "L01XX01"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "Austria",
+    "Croatia",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Iceland",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Norway",
+    "Sweden"
+   ],
    "pubmed": 16,
    "trials": 11,
    "flags": [],
@@ -8567,7 +10523,27 @@ window.BIO = {
     "Diabetes Mellitus, Type 2",
     "Rosacea"
    ],
-   "atc": "",
+   "atc": "C05BX01",
+   "codes": [
+    "C05BX01"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Greece",
+    "Hungary",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 806,
    "flags": [],
@@ -8675,7 +10651,27 @@ window.BIO = {
     "Bronchial Diseases",
     "Dyspnea"
    ],
-   "atc": "",
+   "atc": "R05DB27",
+   "codes": [
+    "R05DB27"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Belgium",
+    "Czech Republic",
+    "Finland",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 9,
    "trials": 10,
    "flags": [
@@ -8784,7 +10780,28 @@ window.BIO = {
     "Acanthamoeba Keratitis",
     "Eye Infections"
    ],
-   "atc": "",
+   "atc": "S01AX15",
+   "codes": [
+    "D08AC03",
+    "S01AX15"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "Belgium",
+    "Denmark",
+    "Finland",
+    "France",
+    "Ireland",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Norway",
+    "Portugal",
+    "Romania",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 4,
    "trials": 1,
    "flags": [],
@@ -8890,7 +10907,27 @@ window.BIO = {
    "chembl": [
     "Hypertension"
    ],
-   "atc": "",
+   "atc": "C02AC06",
+   "codes": [
+    "C02AC06"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia"
+   ],
    "pubmed": 1,
    "trials": 2,
    "flags": [],
@@ -8995,6 +11032,24 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Belgium",
+    "Denmark",
+    "Finland",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Portugal",
+    "Slovakia",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -9101,7 +11156,26 @@ window.BIO = {
     "Thyroid Diseases",
     "Thyrotoxicosis"
    ],
-   "atc": "",
+   "atc": "H03BB01",
+   "codes": [
+    "H03BB01"
+   ],
+   "cat": "H",
+   "sub": "H03",
+   "countries": [
+    "Cyprus",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Malta",
+    "Norway",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 82,
    "trials": 7,
    "flags": [
@@ -9207,7 +11281,26 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N06AA",
+   "codes": [
+    "N06AA"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Belgium",
+    "Czech Republic",
+    "Denmark",
+    "France",
+    "Germany",
+    "Ireland",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Portugal",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 3,
    "flags": [
@@ -9313,7 +11406,26 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "B02BX01",
+   "codes": [
+    "B02BX01"
+   ],
+   "cat": "B",
+   "sub": "B02",
+   "countries": [
+    "Belgium",
+    "Bulgaria",
+    "Czech Republic",
+    "France",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -9419,7 +11531,26 @@ window.BIO = {
    "chembl": [
     "Diabetes Mellitus"
    ],
-   "atc": "",
+   "atc": "A10BB08",
+   "codes": [
+    "A10BB08"
+   ],
+   "cat": "A",
+   "sub": "A10",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Croatia",
+    "Czech Republic",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Lithuania",
+    "Luxembourg",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 0,
    "trials": 5,
    "flags": [],
@@ -9525,7 +11656,26 @@ window.BIO = {
    "chembl": [
     "Dementia"
    ],
-   "atc": "",
+   "atc": "N06DA05",
+   "codes": [
+    "N06DA05"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Finland",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Norway",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -9635,7 +11785,26 @@ window.BIO = {
     "Sleep Wake Disorders",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05CD06",
+   "codes": [
+    "N05CD06"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Cyprus",
+    "France",
+    "Germany",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 6,
    "flags": [
@@ -9745,7 +11914,26 @@ window.BIO = {
     "Angina, Stable",
     "Inflammation"
    ],
-   "atc": "",
+   "atc": "C05CA",
+   "codes": [
+    "C05CA"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Germany",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 2,
    "trials": 6,
    "flags": [
@@ -9854,7 +12042,25 @@ window.BIO = {
     "Cardiovascular Diseases",
     "Ehlers-Danlos Syndrome"
    ],
-   "atc": "",
+   "atc": "C07AB08",
+   "codes": [
+    "C07AB08"
+   ],
+   "cat": "C",
+   "sub": "C07",
+   "countries": [
+    "Czech Republic",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Netherlands",
+    "Poland",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 4,
    "flags": [
@@ -9963,7 +12169,25 @@ window.BIO = {
     "Pain",
     "Fever"
    ],
-   "atc": "",
+   "atc": "N02BA03",
+   "codes": [
+    "N02BA03"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "Austria",
+    "Cyprus",
+    "Czech Republic",
+    "Estonia",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Slovakia"
+   ],
    "pubmed": 3,
    "trials": 376,
    "flags": [
@@ -10074,7 +12298,25 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05CM02",
+   "codes": [
+    "N05CM02"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Cyprus",
+    "Czech Republic",
+    "Germany",
+    "Hungary",
+    "Iceland",
+    "Norway",
+    "Poland",
+    "Slovenia",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 1,
    "flags": [],
@@ -10178,7 +12420,25 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A02AD04",
+   "codes": [
+    "A02AD04"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Croatia",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Luxembourg",
+    "Slovakia",
+    "Slovenia"
+   ],
    "pubmed": 0,
    "trials": 7,
    "flags": [
@@ -10284,7 +12544,26 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G01AF07",
+   "codes": [
+    "D01AC05",
+    "G01AF07"
+   ],
+   "cat": "G",
+   "sub": "G01",
+   "countries": [
+    "Austria",
+    "Cyprus",
+    "Estonia",
+    "France",
+    "Greece",
+    "Italy",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Portugal",
+    "Romania"
+   ],
    "pubmed": 3,
    "trials": 1,
    "flags": [
@@ -10395,7 +12674,25 @@ window.BIO = {
     "Alzheimer Disease",
     "Migraine Disorders"
    ],
-   "atc": "",
+   "atc": "M01AC05",
+   "codes": [
+    "M01AC05"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Denmark",
+    "Greece",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Romania",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 4,
    "trials": 21,
    "flags": [],
@@ -10503,7 +12800,25 @@ window.BIO = {
     "Diabetic Nephropathies",
     "Epilepsy"
    ],
-   "atc": "",
+   "atc": "N06BX18",
+   "codes": [
+    "N06BX18"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 9,
    "flags": [],
@@ -10612,7 +12927,24 @@ window.BIO = {
     "Prostatic Neoplasms",
     "Infertility"
    ],
-   "atc": "",
+   "atc": "L02AE01",
+   "codes": [
+    "L02AE01"
+   ],
+   "cat": "L",
+   "sub": "L02",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 12,
    "trials": 42,
    "flags": [
@@ -10720,7 +13052,24 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C09AA",
+   "codes": [
+    "C09AA"
+   ],
+   "cat": "C",
+   "sub": "C09",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Poland",
+    "Portugal",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 4,
    "flags": [],
@@ -10824,7 +13173,24 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M05BA02",
+   "codes": [
+    "M05BA02"
+   ],
+   "cat": "M",
+   "sub": "M05",
+   "countries": [
+    "Austria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Italy",
+    "Netherlands",
+    "Portugal",
+    "Romania",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 20,
    "trials": 17,
    "flags": [
@@ -10933,7 +13299,24 @@ window.BIO = {
     "Digestive System Diseases",
     "Bile Duct Diseases"
    ],
-   "atc": "",
+   "atc": "A03AD02",
+   "codes": [
+    "A03AD02"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Estonia",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Malta",
+    "Poland",
+    "Romania",
+    "Slovakia"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -11043,7 +13426,24 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AD03",
+   "codes": [
+    "N05AD03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "Denmark",
+    "Estonia",
+    "Germany",
+    "Iceland",
+    "Latvia",
+    "Lithuania",
+    "Portugal",
+    "Sweden"
+   ],
    "pubmed": 0,
    "trials": 4,
    "flags": [],
@@ -11149,7 +13549,24 @@ window.BIO = {
    "chembl": [
     "Ovarian Hyperstimulation Syndrome"
    ],
-   "atc": "",
+   "atc": "G02CB04",
+   "codes": [
+    "G02CB04"
+   ],
+   "cat": "G",
+   "sub": "G02",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Netherlands",
+    "Poland",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -11260,7 +13677,24 @@ window.BIO = {
     "Carcinoma, Hepatocellular",
     "Liver Neoplasms"
    ],
-   "atc": "",
+   "atc": "L01BA03",
+   "codes": [
+    "L01BA03"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "France",
+    "Hungary",
+    "Italy",
+    "Luxembourg",
+    "Malta",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 8,
    "trials": 87,
    "flags": [],
@@ -11366,7 +13800,23 @@ window.BIO = {
    "chembl": [
     "Rheumatic Diseases"
    ],
-   "atc": "",
+   "atc": "M01AB11",
+   "codes": [
+    "M01AB11"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Austria",
+    "Croatia",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Luxembourg",
+    "Malta",
+    "Poland",
+    "Portugal"
+   ],
    "pubmed": 2,
    "trials": 2,
    "flags": [],
@@ -11474,7 +13924,23 @@ window.BIO = {
     "Pancreatic Neoplasms",
     "Colorectal Neoplasms"
    ],
-   "atc": "",
+   "atc": "J05AB15",
+   "codes": [
+    "J05AB15"
+   ],
+   "cat": "J",
+   "sub": "J05",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Portugal",
+    "Romania",
+    "Slovakia",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 2,
    "trials": 2,
    "flags": [],
@@ -11588,7 +14054,23 @@ window.BIO = {
     "Sleep Wake Disorders",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05CD09",
+   "codes": [
+    "N05CD09"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Luxembourg",
+    "Netherlands",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 10,
    "flags": [],
@@ -11695,7 +14177,23 @@ window.BIO = {
     "Cardiovascular Diseases",
     "Ascites"
    ],
-   "atc": "",
+   "atc": "C01CA01",
+   "codes": [
+    "C01CA01"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Finland",
+    "France",
+    "Germany",
+    "Italy",
+    "Luxembourg",
+    "Poland",
+    "Sweden"
+   ],
    "pubmed": 7,
    "trials": 2,
    "flags": [],
@@ -11805,7 +14303,23 @@ window.BIO = {
     "Vertigo",
     "Migraine Disorders"
    ],
-   "atc": "",
+   "atc": "N07CA03",
+   "codes": [
+    "N07CA03"
+   ],
+   "cat": "N",
+   "sub": "N07",
+   "countries": [
+    "Bulgaria",
+    "France",
+    "Germany",
+    "Italy",
+    "Liechtenstein",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 53,
    "trials": 21,
    "flags": [
@@ -11918,7 +14432,23 @@ window.BIO = {
     "Schizophrenia",
     "Deglutition Disorders"
    ],
-   "atc": "",
+   "atc": "C04AE02",
+   "codes": [
+    "C04AE02"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Germany",
+    "Hungary",
+    "Latvia",
+    "Poland",
+    "Portugal",
+    "Romania",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -12024,7 +14554,23 @@ window.BIO = {
    "chembl": [
     "Psoriasis"
    ],
-   "atc": "",
+   "atc": "D05AX04",
+   "codes": [
+    "D05AX04"
+   ],
+   "cat": "D",
+   "sub": "D05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Germany",
+    "Hungary",
+    "Luxembourg",
+    "Poland",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 2,
    "flags": [],
@@ -12132,7 +14678,23 @@ window.BIO = {
     "Bacterial Infections",
     "Bacteremia"
    ],
-   "atc": "",
+   "atc": "J01CA17",
+   "codes": [
+    "J01CA17"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Belgium",
+    "France",
+    "Germany",
+    "Ireland",
+    "Luxembourg",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 5,
    "trials": 16,
    "flags": [],
@@ -12238,7 +14800,22 @@ window.BIO = {
    "chembl": [
     "Inflammation"
    ],
-   "atc": "",
+   "atc": "D08AE05",
+   "codes": [
+    "D08AE05"
+   ],
+   "cat": "D",
+   "sub": "D08",
+   "countries": [
+    "Belgium",
+    "Germany",
+    "Greece",
+    "Ireland",
+    "Luxembourg",
+    "Malta",
+    "Netherlands",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 9,
    "flags": [
@@ -12344,7 +14921,22 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N05CD03",
+   "codes": [
+    "N05CD03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Cyprus",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Luxembourg",
+    "Netherlands"
+   ],
    "pubmed": 19,
    "trials": 2,
    "flags": [],
@@ -12448,7 +15040,23 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G03AC02",
+   "codes": [
+    "G03AC02",
+    "G03DC03"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Finland",
+    "Luxembourg",
+    "Netherlands",
+    "Poland",
+    "Sweden"
+   ],
    "pubmed": 6,
    "trials": 4,
    "flags": [],
@@ -12554,7 +15162,22 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C01AA08",
+   "codes": [
+    "C01AA08"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Bulgaria",
+    "Croatia",
+    "Germany",
+    "Portugal",
+    "Slovenia",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -12658,7 +15281,22 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "C04AX21",
+   "codes": [
+    "C04AX21"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "Estonia",
+    "France",
+    "Latvia",
+    "Slovakia",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -12764,7 +15402,22 @@ window.BIO = {
    "chembl": [
     "Low Back Pain"
    ],
-   "atc": "",
+   "atc": "M03BX",
+   "codes": [
+    "M03BX"
+   ],
+   "cat": "M",
+   "sub": "M03",
+   "countries": [
+    "Bulgaria",
+    "Cyprus",
+    "Czech Republic",
+    "France",
+    "Greece",
+    "Italy",
+    "Poland",
+    "Portugal"
+   ],
    "pubmed": 3,
    "trials": 15,
    "flags": [],
@@ -12875,7 +15528,24 @@ window.BIO = {
     "Sunburn",
     "Burns"
    ],
-   "atc": "",
+   "atc": "N01BA05",
+   "codes": [
+    "C05AD03",
+    "D04AB04",
+    "N01BA05",
+    "R02AD01"
+   ],
+   "cat": "N",
+   "sub": "N01",
+   "countries": [
+    "Germany",
+    "Malta",
+    "Netherlands",
+    "Poland",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 49,
    "trials": 7250,
    "flags": [
@@ -12988,7 +15658,21 @@ window.BIO = {
     "Brain Ischemia",
     "Brain Injuries"
    ],
-   "atc": "",
+   "atc": "N06BX06",
+   "codes": [
+    "N06BX06"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Italy",
+    "Malta",
+    "Poland",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 6,
    "trials": 72,
    "flags": [
@@ -13094,7 +15778,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A02AD",
+   "codes": [
+    "A02AD"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Luxembourg",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 4,
    "flags": [
@@ -13201,6 +15899,18 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "Germany",
+    "Greece",
+    "Portugal",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -13304,7 +16014,22 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M01AX02",
+   "codes": [
+    "M01AX02",
+    "M02AA17"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Belgium",
+    "France",
+    "Greece",
+    "Hungary",
+    "Italy",
+    "Luxembourg",
+    "Spain"
+   ],
    "pubmed": 9,
    "trials": 1,
    "flags": [],
@@ -13415,7 +16140,21 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AD05",
+   "codes": [
+    "N05AD05"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "Denmark",
+    "France",
+    "Germany",
+    "Greece",
+    "Luxembourg",
+    "Netherlands"
+   ],
    "pubmed": 3,
    "trials": 6,
    "flags": [
@@ -13521,7 +16260,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N04BC08",
+   "codes": [
+    "N04BC08"
+   ],
+   "cat": "N",
+   "sub": "N04",
+   "countries": [
+    "France",
+    "Germany",
+    "Lithuania",
+    "Luxembourg",
+    "Poland",
+    "Portugal",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 5,
    "flags": [],
@@ -13627,7 +16380,21 @@ window.BIO = {
    "chembl": [
     "Pain"
    ],
-   "atc": "",
+   "atc": "N02AC03",
+   "codes": [
+    "N02AC03"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Czech Republic",
+    "Germany",
+    "Luxembourg",
+    "Netherlands",
+    "Slovenia"
+   ],
    "pubmed": 18,
    "trials": 25,
    "flags": [],
@@ -13731,7 +16498,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N02CX01",
+   "codes": [
+    "N02CX01"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "Cyprus",
+    "France",
+    "Ireland",
+    "Netherlands",
+    "Slovakia",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 8,
    "trials": 2,
    "flags": [],
@@ -13835,7 +16616,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G02AD05",
+   "codes": [
+    "G02AD05"
+   ],
+   "cat": "G",
+   "sub": "G02",
+   "countries": [
+    "Austria",
+    "France",
+    "Germany",
+    "Hungary",
+    "Italy",
+    "Netherlands",
+    "Portugal"
+   ],
    "pubmed": 8,
    "trials": 5,
    "flags": [],
@@ -13939,7 +16734,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "C03DA",
+   "codes": [
+    "C03DA"
+   ],
+   "cat": "C",
+   "sub": "C03",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Italy",
+    "Poland"
+   ],
    "pubmed": 2,
    "trials": 20,
    "flags": [],
@@ -14043,7 +16851,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N05CD13",
+   "codes": [
+    "N05CD13"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Czech Republic",
+    "Hungary",
+    "Romania",
+    "Slovakia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -14147,7 +16968,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D07AC06",
+   "codes": [
+    "D07AC06",
+    "D07XC04"
+   ],
+   "cat": "D",
+   "sub": "D07",
+   "countries": [
+    "Austria",
+    "France",
+    "Germany",
+    "Italy",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 4,
    "trials": 3,
    "flags": [],
@@ -14251,7 +17086,21 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G01AF18",
+   "codes": [
+    "D01AC16",
+    "G01AF18"
+   ],
+   "cat": "G",
+   "sub": "G01",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "Greece",
+    "Hungary",
+    "Slovakia",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -14359,7 +17208,20 @@ window.BIO = {
     "Psychomotor Agitation",
     "Dyspepsia"
    ],
-   "atc": "",
+   "atc": "N05AL07",
+   "codes": [
+    "N05AL07"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Bulgaria",
+    "Cyprus",
+    "Italy",
+    "Malta",
+    "Romania",
+    "Spain"
+   ],
    "pubmed": 2,
    "trials": 5,
    "flags": [
@@ -14465,7 +17327,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N05CD11",
+   "codes": [
+    "N05CD11"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "France",
+    "Luxembourg",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -14569,7 +17444,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G03BB01",
+   "codes": [
+    "G03BB01"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "Belgium",
+    "Greece",
+    "Luxembourg",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -14673,7 +17561,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G01AX05",
+   "codes": [
+    "G01AX05"
+   ],
+   "cat": "G",
+   "sub": "G01",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Italy",
+    "Lithuania",
+    "Poland",
+    "Slovakia"
+   ],
    "pubmed": 4,
    "trials": 0,
    "flags": [],
@@ -14777,7 +17678,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G03DB04",
+   "codes": [
+    "G03DB04"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "Belgium",
+    "France",
+    "Italy",
+    "Luxembourg",
+    "Poland",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 22,
    "flags": [
@@ -14883,7 +17797,20 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M03BX03",
+   "codes": [
+    "M03BX03"
+   ],
+   "cat": "M",
+   "sub": "M03",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Italy",
+    "Poland",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [
@@ -14991,7 +17918,20 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA23",
+   "codes": [
+    "N05BA23"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Slovakia"
+   ],
    "pubmed": 1,
    "trials": 2,
    "flags": [],
@@ -15098,7 +18038,20 @@ window.BIO = {
     "Thrombosis",
     "Insulin Resistance"
    ],
-   "atc": "",
+   "atc": "B01AC18",
+   "codes": [
+    "B01AC18"
+   ],
+   "cat": "B",
+   "sub": "B01",
+   "countries": [
+    "Bulgaria",
+    "Greece",
+    "Hungary",
+    "Portugal",
+    "Romania",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 6,
    "flags": [],
@@ -15209,7 +18162,20 @@ window.BIO = {
     "Carcinoma, Hepatocellular",
     "Death, Sudden, Cardiac"
    ],
-   "atc": "",
+   "atc": "C01EB09",
+   "codes": [
+    "C01EB09"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Denmark",
+    "Hungary",
+    "Italy",
+    "Latvia",
+    "Poland",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 285,
    "flags": [
@@ -15318,7 +18284,20 @@ window.BIO = {
     "Pruritus",
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AC03",
+   "codes": [
+    "D04AA09",
+    "R06AC03"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Bulgaria",
+    "Croatia",
+    "Hungary",
+    "Latvia",
+    "Lithuania"
+   ],
    "pubmed": 3,
    "trials": 1,
    "flags": [],
@@ -15426,7 +18405,19 @@ window.BIO = {
     "Heart Failure",
     "Coronary Disease"
    ],
-   "atc": "",
+   "atc": "C01CE03",
+   "codes": [
+    "C01CE03"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "France",
+    "Germany",
+    "Italy",
+    "Netherlands",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 20,
    "trials": 8,
    "flags": [],
@@ -15534,7 +18525,19 @@ window.BIO = {
     "Essential Hypertension",
     "Polycystic Kidney, Autosomal Dominant"
    ],
-   "atc": "",
+   "atc": "C09AA16",
+   "codes": [
+    "C09AA16"
+   ],
+   "cat": "C",
+   "sub": "C09",
+   "countries": [
+    "Austria",
+    "Czech Republic",
+    "Portugal",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 5,
    "flags": [],
@@ -15640,7 +18643,19 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA03",
+   "codes": [
+    "N05BA03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Germany",
+    "Hungary",
+    "Lithuania",
+    "Poland",
+    "Romania"
+   ],
    "pubmed": 3,
    "trials": 2,
    "flags": [],
@@ -15746,7 +18761,19 @@ window.BIO = {
    "chembl": [
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AX25",
+   "codes": [
+    "R06AX25"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "France",
+    "Germany",
+    "Greece",
+    "Italy",
+    "Netherlands"
+   ],
    "pubmed": 2,
    "trials": 1,
    "flags": [],
@@ -15857,7 +18884,19 @@ window.BIO = {
     "Coronary Disease",
     "Cognitive Dysfunction"
    ],
-   "atc": "",
+   "atc": "C01DX16",
+   "codes": [
+    "C01DX16"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Austria",
+    "Denmark",
+    "France",
+    "Netherlands",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 14,
    "trials": 44,
    "flags": [],
@@ -15964,7 +19003,19 @@ window.BIO = {
     "Brain Diseases",
     "Inflammatory Bowel Diseases"
    ],
-   "atc": "",
+   "atc": "A07AX03",
+   "codes": [
+    "A07AX03"
+   ],
+   "cat": "A",
+   "sub": "A07",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Germany",
+    "Greece",
+    "Poland"
+   ],
    "pubmed": 4,
    "trials": 3,
    "flags": [],
@@ -16070,7 +19121,19 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01XX07",
+   "codes": [
+    "J01XX07"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Bulgaria",
+    "Croatia",
+    "Germany",
+    "Poland",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -16174,7 +19237,19 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A11DA02",
+   "codes": [
+    "A11DA02"
+   ],
+   "cat": "A",
+   "sub": "A11",
+   "countries": [
+    "France",
+    "Malta",
+    "Portugal",
+    "Romania",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -16278,7 +19353,19 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M01AG02",
+   "codes": [
+    "M01AG02"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Denmark",
+    "Finland",
+    "Greece",
+    "Norway",
+    "Poland"
+   ],
    "pubmed": 4,
    "trials": 2,
    "flags": [],
@@ -16392,7 +19479,18 @@ window.BIO = {
     "Bulimia Nervosa",
     "Diabetes Mellitus, Type 2"
    ],
-   "atc": "",
+   "atc": "C10AD06",
+   "codes": [
+    "C10AD06"
+   ],
+   "cat": "C",
+   "sub": "C10",
+   "countries": [
+    "Denmark",
+    "Italy",
+    "Netherlands",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 25,
    "flags": [],
@@ -16503,7 +19601,18 @@ window.BIO = {
     "Liver Cirrhosis, Biliary",
     "Depressive Disorder, Major"
    ],
-   "atc": "",
+   "atc": "A16AA02",
+   "codes": [
+    "A16AA02"
+   ],
+   "cat": "A",
+   "sub": "A16",
+   "countries": [
+    "Bulgaria",
+    "Czech Republic",
+    "Italy",
+    "Lithuania"
+   ],
    "pubmed": 0,
    "trials": 69,
    "flags": [
@@ -16611,7 +19720,18 @@ window.BIO = {
    "chembl": [
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03FA05",
+   "codes": [
+    "A03FA05"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Belgium",
+    "France",
+    "Italy",
+    "Luxembourg"
+   ],
    "pubmed": 3,
    "trials": 3,
    "flags": [],
@@ -16715,7 +19835,19 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N02BB01",
+   "codes": [
+    "N02BB01",
+    "S02DA03"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "Germany",
+    "Ireland",
+    "Lithuania",
+    "Malta"
+   ],
    "pubmed": 2,
    "trials": 47,
    "flags": [
@@ -16823,7 +19955,18 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C08CA12",
+   "codes": [
+    "C08CA12"
+   ],
+   "cat": "C",
+   "sub": "C08",
+   "countries": [
+    "Italy",
+    "Netherlands",
+    "Poland",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -16928,6 +20071,15 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "France",
+    "Latvia",
+    "Lithuania",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -17037,7 +20189,18 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AD06",
+   "codes": [
+    "N05AD06"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "Germany",
+    "Luxembourg",
+    "Netherlands"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [],
@@ -17144,7 +20307,18 @@ window.BIO = {
     "Gastroesophageal Reflux",
     "Peptic Ulcer"
    ],
-   "atc": "",
+   "atc": "A02BX01",
+   "codes": [
+    "A02BX01"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Hungary",
+    "Ireland",
+    "Lithuania",
+    "Malta"
+   ],
    "pubmed": 19,
    "trials": 0,
    "flags": [],
@@ -17251,7 +20425,18 @@ window.BIO = {
     "Dyspepsia",
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03FA08",
+   "codes": [
+    "A03FA08"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Croatia",
+    "Czech Republic",
+    "Malta",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -17357,7 +20542,18 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C10AB08",
+   "codes": [
+    "C10AB08"
+   ],
+   "cat": "C",
+   "sub": "C10",
+   "countries": [
+    "France",
+    "Netherlands",
+    "Poland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 4,
    "flags": [],
@@ -17461,7 +20657,19 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "S01BA09",
+   "codes": [
+    "D07AB01",
+    "S01BA09"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "Ireland",
+    "Italy",
+    "Sweden",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 5,
    "flags": [
@@ -17569,7 +20777,18 @@ window.BIO = {
    "chembl": [
     "Cough"
    ],
-   "atc": "",
+   "atc": "R05DB21",
+   "codes": [
+    "R05DB21"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Belgium",
+    "Italy",
+    "Luxembourg",
+    "Spain"
+   ],
    "pubmed": 4,
    "trials": 0,
    "flags": [],
@@ -17675,7 +20894,18 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA21",
+   "codes": [
+    "N05BA21"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "France",
+    "Italy",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -17786,7 +21016,18 @@ window.BIO = {
     "Arthritis, Rheumatoid",
     "Gout"
    ],
-   "atc": "",
+   "atc": "M01AX21",
+   "codes": [
+    "M01AX21"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Austria",
+    "France",
+    "Greece",
+    "Italy"
+   ],
    "pubmed": 4,
    "trials": 39,
    "flags": [
@@ -17897,7 +21138,19 @@ window.BIO = {
    "chembl": [
     "Eye Infections"
    ],
-   "atc": "",
+   "atc": "S01AX14",
+   "codes": [
+    "D08AC01",
+    "S01AX14"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "Cyprus",
+    "Ireland",
+    "Malta",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -18003,7 +21256,18 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA18",
+   "codes": [
+    "N05BA18"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "France",
+    "Luxembourg",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -18112,7 +21376,20 @@ window.BIO = {
     "Asthma",
     "Heart Failure"
    ],
-   "atc": "",
+   "atc": "R03AC04",
+   "codes": [
+    "G02CA03",
+    "R03AC04",
+    "R03CC04"
+   ],
+   "cat": "R",
+   "sub": "R03",
+   "countries": [
+    "Estonia",
+    "Germany",
+    "Lithuania",
+    "Poland"
+   ],
    "pubmed": 12,
    "trials": 25,
    "flags": [
@@ -18224,7 +21501,18 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AG01",
+   "codes": [
+    "N05AG01"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "Germany",
+    "Luxembourg",
+    "Netherlands"
+   ],
    "pubmed": 0,
    "trials": 19,
    "flags": [],
@@ -18330,7 +21618,19 @@ window.BIO = {
    "chembl": [
     "Lung Diseases, Obstructive"
    ],
-   "atc": "",
+   "atc": "R03AC06",
+   "codes": [
+    "R03AC06",
+    "R03CC05"
+   ],
+   "cat": "R",
+   "sub": "R03",
+   "countries": [
+    "Austria",
+    "Bulgaria",
+    "Czech Republic",
+    "Romania"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -18438,7 +21738,18 @@ window.BIO = {
     "Hypertension, Pulmonary",
     "Respiratory Tract Diseases"
    ],
-   "atc": "",
+   "atc": "A05AX02",
+   "codes": [
+    "A05AX02"
+   ],
+   "cat": "A",
+   "sub": "A05",
+   "countries": [
+    "Czech Republic",
+    "France",
+    "Poland",
+    "Slovakia"
+   ],
    "pubmed": 0,
    "trials": 6,
    "flags": [],
@@ -18548,7 +21859,18 @@ window.BIO = {
     "Thrombosis",
     "Atrial Fibrillation"
    ],
-   "atc": "",
+   "atc": "B01AC10",
+   "codes": [
+    "B01AC10"
+   ],
+   "cat": "B",
+   "sub": "B01",
+   "countries": [
+    "Czech Republic",
+    "Italy",
+    "Portugal",
+    "Slovakia"
+   ],
    "pubmed": 0,
    "trials": 14,
    "flags": [],
@@ -18658,7 +21980,18 @@ window.BIO = {
     "Depressive Disorder, Major",
     "Obesity"
    ],
-   "atc": "",
+   "atc": "N06AX01",
+   "codes": [
+    "N06AX01"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "France",
+    "Italy",
+    "Lithuania",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 30,
    "flags": [
@@ -18766,7 +22099,18 @@ window.BIO = {
    "chembl": [
     "Psychotic Disorders"
    ],
-   "atc": "",
+   "atc": "N05AC01",
+   "codes": [
+    "N05AC01"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "France",
+    "Italy",
+    "Spain",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -18872,7 +22216,18 @@ window.BIO = {
    "chembl": [
     "Hypospadias"
    ],
-   "atc": "",
+   "atc": "G03CA",
+   "codes": [
+    "G03CA"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "France",
+    "Italy",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 10,
    "flags": [],
@@ -18982,7 +22337,18 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AX07",
+   "codes": [
+    "N05AX07"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Austria",
+    "Belgium",
+    "Germany",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -19092,7 +22458,18 @@ window.BIO = {
     "Pruritus",
     "Eczema"
    ],
-   "atc": "",
+   "atc": "D01AE18",
+   "codes": [
+    "D01AE18"
+   ],
+   "cat": "D",
+   "sub": "D01",
+   "countries": [
+    "Germany",
+    "Hungary",
+    "Ireland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 34,
    "flags": [
@@ -19205,7 +22582,18 @@ window.BIO = {
     "Lymphoma",
     "Neuroblastoma"
    ],
-   "atc": "",
+   "atc": "L01CA03",
+   "codes": [
+    "L01CA03"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "France",
+    "Germany",
+    "Italy",
+    "Spain"
+   ],
    "pubmed": 26,
    "trials": 85,
    "flags": [],
@@ -19309,7 +22697,17 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "R02AA01",
+   "codes": [
+    "R02AA01"
+   ],
+   "cat": "R",
+   "sub": "R02",
+   "countries": [
+    "Lithuania",
+    "Poland",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -19416,7 +22814,18 @@ window.BIO = {
     "Pruritus",
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AX01",
+   "codes": [
+    "D04AA15",
+    "R06AX01"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -19524,7 +22933,17 @@ window.BIO = {
     "Hyperuricemia",
     "Familial Primary Pulmonary Hypertension"
    ],
-   "atc": "",
+   "atc": "M04AB03",
+   "codes": [
+    "M04AB03"
+   ],
+   "cat": "M",
+   "sub": "M04",
+   "countries": [
+    "Germany",
+    "Netherlands",
+    "Spain"
+   ],
    "pubmed": 3,
    "trials": 13,
    "flags": [],
@@ -19630,7 +23049,17 @@ window.BIO = {
    "chembl": [
     "Parkinson Disease"
    ],
-   "atc": "",
+   "atc": "N04AA",
+   "codes": [
+    "N04AA"
+   ],
+   "cat": "N",
+   "sub": "N04",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -19736,7 +23165,17 @@ window.BIO = {
    "chembl": [
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03FA06",
+   "codes": [
+    "A03FA06"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Italy",
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -19840,7 +23279,17 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N05AH06",
+   "codes": [
+    "N05AH06"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Belgium",
+    "Italy",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 2,
    "flags": [],
@@ -19945,6 +23394,14 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "France",
+    "Italy",
+    "Spain"
+   ],
    "pubmed": 4,
    "trials": 31,
    "flags": [
@@ -20050,7 +23507,17 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G02AB03",
+   "codes": [
+    "G02AB03"
+   ],
+   "cat": "G",
+   "sub": "G02",
+   "countries": [
+    "Greece",
+    "Romania",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 3,
    "trials": 27,
    "flags": [
@@ -20157,6 +23624,14 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Bulgaria",
+    "Germany",
+    "Poland"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [
@@ -20264,7 +23739,17 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BX03",
+   "codes": [
+    "N05BX03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Bulgaria",
+    "France",
+    "Malta"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [
@@ -20370,7 +23855,18 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D07AB07",
+   "codes": [
+    "D07AB07",
+    "D07XB03"
+   ],
+   "cat": "D",
+   "sub": "D07",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -20476,7 +23972,17 @@ window.BIO = {
    "chembl": [
     "Acne Vulgaris"
    ],
-   "atc": "",
+   "atc": "D10AF05",
+   "codes": [
+    "D10AF05"
+   ],
+   "cat": "D",
+   "sub": "D10",
+   "countries": [
+    "Germany",
+    "Italy",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 3,
    "flags": [],
@@ -20582,7 +24088,17 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C05CX02",
+   "codes": [
+    "C05CX02"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Belgium",
+    "France",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -20692,7 +24208,17 @@ window.BIO = {
     "Schizophrenia",
     "Substance-Related Disorders"
    ],
-   "atc": "",
+   "atc": "N06AA05",
+   "codes": [
+    "N06AA05"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Austria",
+    "Germany",
+    "Poland"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [
@@ -20803,7 +24329,19 @@ window.BIO = {
     "Rectal Neoplasms",
     "Colonic Neoplasms"
    ],
-   "atc": "",
+   "atc": "J01XD03",
+   "codes": [
+    "G01AF06",
+    "J01XD03",
+    "P01AB03"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Belgium",
+    "France",
+    "Luxembourg"
+   ],
    "pubmed": 6,
    "trials": 9,
    "flags": [
@@ -20911,7 +24449,18 @@ window.BIO = {
    "chembl": [
     "Rheumatic Diseases"
    ],
-   "atc": "",
+   "atc": "M01AX24",
+   "codes": [
+    "D11AX09",
+    "M01AX24"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Croatia",
+    "Germany",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -21022,7 +24571,17 @@ window.BIO = {
     "Urinary Bladder Neoplasms",
     "Kidney Neoplasms"
    ],
-   "atc": "",
+   "atc": "L01XD07",
+   "codes": [
+    "L01XD07"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "Iceland",
+    "Liechtenstein",
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 12,
    "flags": [],
@@ -21128,7 +24687,17 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01MA03",
+   "codes": [
+    "J01MA03"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Czech Republic",
+    "Greece",
+    "Romania"
+   ],
    "pubmed": 12,
    "trials": 2,
    "flags": [],
@@ -21235,6 +24804,14 @@ window.BIO = {
     "Neuroendocrine Tumors"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Luxembourg",
+    "Netherlands",
+    "Portugal"
+   ],
    "pubmed": 7,
    "trials": 15,
    "flags": [
@@ -21342,7 +24919,17 @@ window.BIO = {
    "chembl": [
     "Attention Deficit Disorder with Hyperactivity"
    ],
-   "atc": "",
+   "atc": "N06BX16",
+   "codes": [
+    "N06BX16"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Latvia",
+    "Lithuania",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -21452,7 +25039,17 @@ window.BIO = {
     "Bacterial Infections",
     "Prostatitis"
    ],
-   "atc": "",
+   "atc": "J01MA17",
+   "codes": [
+    "J01MA17"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Greece",
+    "Italy",
+    "Portugal"
+   ],
    "pubmed": 1,
    "trials": 8,
    "flags": [],
@@ -21559,7 +25156,17 @@ window.BIO = {
     "Tuberculosis, Multidrug-Resistant",
     "Tuberculosis"
    ],
-   "atc": "",
+   "atc": "J04AK",
+   "codes": [
+    "J04AK"
+   ],
+   "cat": "J",
+   "sub": "J04",
+   "countries": [
+    "Germany",
+    "Latvia",
+    "Lithuania"
+   ],
    "pubmed": 3,
    "trials": 4,
    "flags": [],
@@ -21663,7 +25270,17 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M01AE11",
+   "codes": [
+    "M01AE11"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "France",
+    "Italy",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -21769,7 +25386,16 @@ window.BIO = {
    "chembl": [
     "Eye Infections"
    ],
-   "atc": "",
+   "atc": "S01AA25",
+   "codes": [
+    "S01AA25"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "Cyprus",
+    "Greece"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -21875,7 +25501,16 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C04AX11",
+   "codes": [
+    "C04AX11"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "Hungary",
+    "Poland"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -21985,7 +25620,16 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N05AD07",
+   "codes": [
+    "N05AD07"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Germany",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 4,
    "flags": [],
@@ -22089,7 +25733,16 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G03DB",
+   "codes": [
+    "G03DB"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "France",
+    "Germany"
+   ],
    "pubmed": 7,
    "trials": 4,
    "flags": [],
@@ -22196,7 +25849,17 @@ window.BIO = {
     "Pruritus",
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AA06",
+   "codes": [
+    "D04AA34",
+    "R06AA06"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Malta",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -22302,7 +25965,19 @@ window.BIO = {
    "chembl": [
     "Amebiasis"
    ],
-   "atc": "",
+   "atc": "R02AA11",
+   "codes": [
+    "D08AH02",
+    "G01AC03",
+    "P01AA04",
+    "R02AA11"
+   ],
+   "cat": "R",
+   "sub": "R02",
+   "countries": [
+    "Poland",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -22409,7 +26084,16 @@ window.BIO = {
     "Diabetes Mellitus, Type 2",
     "Cognitive Dysfunction"
    ],
-   "atc": "",
+   "atc": "N07AX02",
+   "codes": [
+    "N07AX02"
+   ],
+   "cat": "N",
+   "sub": "N07",
+   "countries": [
+    "Italy",
+    "Poland"
+   ],
    "pubmed": 2,
    "trials": 28,
    "flags": [
@@ -22517,7 +26201,16 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C03BA03",
+   "codes": [
+    "C03BA03"
+   ],
+   "cat": "C",
+   "sub": "C03",
+   "countries": [
+    "Hungary",
+    "Poland"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -22622,6 +26315,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Belgium",
+    "Luxembourg"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -22728,7 +26428,16 @@ window.BIO = {
     "Anemia",
     "Dermatitis, Atopic"
    ],
-   "atc": "",
+   "atc": "B03BA04",
+   "codes": [
+    "B03BA04"
+   ],
+   "cat": "B",
+   "sub": "B03",
+   "countries": [
+    "Italy",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [
@@ -22836,7 +26545,16 @@ window.BIO = {
    "chembl": [
     "Psychotic Disorders"
    ],
-   "atc": "",
+   "atc": "N05AA06",
+   "codes": [
+    "N05AA06"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "France",
+    "Portugal"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -22941,6 +26659,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Poland",
+    "Romania"
+   ],
    "pubmed": 5,
    "trials": 0,
    "flags": [],
@@ -23047,7 +26772,16 @@ window.BIO = {
     "Hypertension",
     "Aortic Valve Stenosis"
    ],
-   "atc": "",
+   "atc": "C02DB01",
+   "codes": [
+    "C02DB01"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [
+    "France",
+    "Germany"
+   ],
    "pubmed": 4,
    "trials": 2,
    "flags": [],
@@ -23152,6 +26886,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Czech Republic",
+    "Slovakia"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -23262,7 +27003,16 @@ window.BIO = {
     "Neoplasms",
     "Acute Kidney Injury"
    ],
-   "atc": "",
+   "atc": "M02AA08",
+   "codes": [
+    "M02AA08"
+   ],
+   "cat": "M",
+   "sub": "M02",
+   "countries": [
+    "Ireland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 1,
    "trials": 6,
    "flags": [],
@@ -23367,6 +27117,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Czech Republic",
+    "Slovakia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -23472,7 +27229,16 @@ window.BIO = {
    "chembl": [
     "Helminthiasis"
    ],
-   "atc": "",
+   "atc": "P02CA05",
+   "codes": [
+    "P02CA05"
+   ],
+   "cat": "P",
+   "sub": "P02",
+   "countries": [
+    "France",
+    "Portugal"
+   ],
    "pubmed": 2,
    "trials": 1,
    "flags": [
@@ -23580,7 +27346,16 @@ window.BIO = {
    "chembl": [
     "Thrombosis"
    ],
-   "atc": "",
+   "atc": "B01AA12",
+   "codes": [
+    "B01AA12"
+   ],
+   "cat": "B",
+   "sub": "B01",
+   "countries": [
+    "France",
+    "Luxembourg"
+   ],
    "pubmed": 3,
    "trials": 14,
    "flags": [],
@@ -23685,6 +27460,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -23790,7 +27572,16 @@ window.BIO = {
    "chembl": [
     "Hypertension"
    ],
-   "atc": "",
+   "atc": "C02CA02",
+   "codes": [
+    "C02CA02"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [
+    "Ireland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -23896,7 +27687,16 @@ window.BIO = {
    "chembl": [
     "Migraine Disorders"
    ],
-   "atc": "",
+   "atc": "N02CX",
+   "codes": [
+    "N02CX"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "Hungary",
+    "Poland"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24002,7 +27802,16 @@ window.BIO = {
    "chembl": [
     "Depressive Disorder"
    ],
-   "atc": "",
+   "atc": "N06AA07",
+   "codes": [
+    "N06AA07"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Ireland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24107,6 +27916,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Austria",
+    "Estonia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24210,7 +28026,16 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G02CB05",
+   "codes": [
+    "G02CB05"
+   ],
+   "cat": "G",
+   "sub": "G02",
+   "countries": [
+    "Germany",
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24317,6 +28142,13 @@ window.BIO = {
     "Anxiety"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Malta",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24422,7 +28254,16 @@ window.BIO = {
    "chembl": [
     "Rheumatic Diseases"
    ],
-   "atc": "",
+   "atc": "M01AX22",
+   "codes": [
+    "M01AX22"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "France",
+    "Italy"
+   ],
    "pubmed": 4,
    "trials": 0,
    "flags": [],
@@ -24528,7 +28369,16 @@ window.BIO = {
    "chembl": [
     "Psychotic Disorders"
    ],
-   "atc": "",
+   "atc": "N05AG03",
+   "codes": [
+    "N05AG03"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "France",
+    "Netherlands"
+   ],
    "pubmed": 4,
    "trials": 1,
    "flags": [],
@@ -24632,7 +28482,16 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "J01CE05",
+   "codes": [
+    "J01CE05"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Belgium",
+    "Netherlands"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -24738,7 +28597,16 @@ window.BIO = {
    "chembl": [
     "Cough"
    ],
-   "atc": "",
+   "atc": "R05DA08",
+   "codes": [
+    "R05DA08"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Ireland",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 2,
    "flags": [],
@@ -24845,7 +28713,16 @@ window.BIO = {
     "Arthralgia",
     "Myalgia"
    ],
-   "atc": "",
+   "atc": "M02AA28",
+   "codes": [
+    "M02AA28"
+   ],
+   "cat": "M",
+   "sub": "M02",
+   "countries": [
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -24950,6 +28827,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Poland",
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -25053,7 +28937,16 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "R05DB18",
+   "codes": [
+    "R05DB18"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Bulgaria",
+    "Hungary"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -25160,7 +29053,16 @@ window.BIO = {
     "Tuberculosis",
     "Tuberculosis, Pulmonary"
    ],
-   "atc": "",
+   "atc": "J04AD01",
+   "codes": [
+    "J04AD01"
+   ],
+   "cat": "J",
+   "sub": "J04",
+   "countries": [
+    "Germany",
+    "Lithuania"
+   ],
    "pubmed": 2,
    "trials": 15,
    "flags": [],
@@ -25275,7 +29177,16 @@ window.BIO = {
     "Depressive Disorder",
     "Schizophrenia"
    ],
-   "atc": "",
+   "atc": "N06BX02",
+   "codes": [
+    "N06BX02"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Portugal",
+    "Romania"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -25381,7 +29292,16 @@ window.BIO = {
    "chembl": [
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AX31",
+   "codes": [
+    "R06AX31"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Latvia",
+    "Lithuania"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -25486,6 +29406,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Lithuania",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -25589,7 +29516,17 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "R01AC05",
+   "codes": [
+    "R01AC05",
+    "S01GX03"
+   ],
+   "cat": "R",
+   "sub": "R01",
+   "countries": [
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -25696,7 +29633,17 @@ window.BIO = {
     "Cardiovascular Diseases",
     "Hemorrhoids"
    ],
-   "atc": "",
+   "atc": "C05AX05",
+   "codes": [
+    "C05AX05",
+    "C05CX01"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Czech Republic",
+    "Slovakia"
+   ],
    "pubmed": 2,
    "trials": 2,
    "flags": [],
@@ -25801,6 +29748,13 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Czech Republic",
+    "Slovakia"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -25906,7 +29860,16 @@ window.BIO = {
    "chembl": [
     "Epilepsy"
    ],
-   "atc": "",
+   "atc": "N03AG02",
+   "codes": [
+    "N03AG02"
+   ],
+   "cat": "N",
+   "sub": "N03",
+   "countries": [
+    "France",
+    "Italy"
+   ],
    "pubmed": 9,
    "trials": 1,
    "flags": [],
@@ -26012,7 +29975,16 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C04AX17",
+   "codes": [
+    "C04AX17"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "Portugal",
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -26118,7 +30090,16 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C03BA10",
+   "codes": [
+    "C03BA10"
+   ],
+   "cat": "C",
+   "sub": "C03",
+   "countries": [
+    "Germany",
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -26224,7 +30205,16 @@ window.BIO = {
    "chembl": [
     "Psychotic Disorders"
    ],
-   "atc": "",
+   "atc": "N05AX11",
+   "codes": [
+    "N05AX11"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Portugal",
+    "Slovakia"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [],
@@ -26329,6 +30319,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [
@@ -26434,7 +30430,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A02AB02",
+   "codes": [
+    "A02AB02"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [
@@ -26540,7 +30544,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A02AD03",
+   "codes": [
+    "A02AD03"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Spain"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -26644,7 +30656,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A02AD05",
+   "codes": [
+    "A02AD05"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -26749,6 +30769,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -26852,7 +30878,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "A14AA01",
+   "codes": [
+    "A14AA01"
+   ],
+   "cat": "A",
+   "sub": "A14",
+   "countries": [
+    "France"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -26958,7 +30992,15 @@ window.BIO = {
    "chembl": [
     "Attention Deficit Disorder with Hyperactivity"
    ],
-   "atc": "",
+   "atc": "N06BX11",
+   "codes": [
+    "N06BX11"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Greece"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -27062,7 +31104,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D05AC01",
+   "codes": [
+    "D05AC01"
+   ],
+   "cat": "D",
+   "sub": "D05",
+   "countries": [
+    "United Kingdom (NI)"
+   ],
    "pubmed": 4,
    "trials": 6,
    "flags": [
@@ -27169,6 +31219,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 42,
    "trials": 241,
    "flags": [],
@@ -27274,7 +31330,15 @@ window.BIO = {
    "chembl": [
     "Cough"
    ],
-   "atc": "",
+   "atc": "R05DB02",
+   "codes": [
+    "R05DB02"
+   ],
+   "cat": "R",
+   "sub": "R05",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -27381,7 +31445,15 @@ window.BIO = {
     "Dyspepsia",
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03FA04",
+   "codes": [
+    "A03FA04"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -27486,6 +31558,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 2,
    "trials": 4,
    "flags": [],
@@ -27590,6 +31668,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -27695,7 +31779,15 @@ window.BIO = {
    "chembl": [
     "Hemorrhage"
    ],
-   "atc": "",
+   "atc": "B02BX02",
+   "codes": [
+    "B02BX02"
+   ],
+   "cat": "B",
+   "sub": "B02",
+   "countries": [
+    "Romania"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -27801,7 +31893,15 @@ window.BIO = {
    "chembl": [
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03AX11",
+   "codes": [
+    "A03AX11"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Austria"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [],
@@ -27907,7 +32007,15 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01DB07",
+   "codes": [
+    "J01DB07"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Greece"
+   ],
    "pubmed": 6,
    "trials": 2,
    "flags": [],
@@ -28013,7 +32121,15 @@ window.BIO = {
    "chembl": [
     "Nausea"
    ],
-   "atc": "",
+   "atc": "A04AD04",
+   "codes": [
+    "A04AD04"
+   ],
+   "cat": "A",
+   "sub": "A04",
+   "countries": [
+    "United Kingdom (NI)"
+   ],
    "pubmed": 2,
    "trials": 7,
    "flags": [
@@ -28120,6 +32236,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -28226,7 +32348,15 @@ window.BIO = {
     "Hypertension, Pulmonary",
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C03BX03",
+   "codes": [
+    "C03BX03"
+   ],
+   "cat": "C",
+   "sub": "C03",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [
@@ -28332,7 +32462,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "C01BG07",
+   "codes": [
+    "C01BG07"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 3,
    "trials": 3,
    "flags": [],
@@ -28438,7 +32576,15 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01XX03",
+   "codes": [
+    "J01XX03"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -28543,6 +32689,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -28646,7 +32798,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "H02AB14",
+   "codes": [
+    "H02AB14"
+   ],
+   "cat": "H",
+   "sub": "H02",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -28752,7 +32912,15 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA22",
+   "codes": [
+    "N05BA22"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -28858,7 +33026,15 @@ window.BIO = {
    "chembl": [
     "Pain"
    ],
-   "atc": "",
+   "atc": "H02AB17",
+   "codes": [
+    "H02AB17"
+   ],
+   "cat": "H",
+   "sub": "H02",
+   "countries": [
+    "France"
+   ],
    "pubmed": 2,
    "trials": 4,
    "flags": [],
@@ -28963,6 +33139,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 2,
    "trials": 1,
    "flags": [
@@ -29068,7 +33250,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "H01BB01",
+   "codes": [
+    "H01BB01"
+   ],
+   "cat": "H",
+   "sub": "H01",
+   "countries": [
+    "Latvia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -29173,6 +33363,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Poland"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -29276,7 +33472,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D04AB05",
+   "codes": [
+    "D04AB05"
+   ],
+   "cat": "D",
+   "sub": "D04",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -29383,7 +33587,15 @@ window.BIO = {
     "Lung Diseases, Obstructive",
     "Asthma"
    ],
-   "atc": "",
+   "atc": "R03DA11",
+   "codes": [
+    "R03DA11"
+   ],
+   "cat": "R",
+   "sub": "R03",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 4,
    "trials": 7,
    "flags": [
@@ -29489,7 +33701,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D01AC17",
+   "codes": [
+    "D01AC17"
+   ],
+   "cat": "D",
+   "sub": "D01",
+   "countries": [
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -29595,7 +33815,15 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA19",
+   "codes": [
+    "N05BA19"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -29699,7 +33927,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "M01AG03",
+   "codes": [
+    "M01AG03"
+   ],
+   "cat": "M",
+   "sub": "M01",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 3,
    "trials": 2,
    "flags": [],
@@ -29803,7 +34039,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "C01EB",
+   "codes": [
+    "C01EB"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 35,
    "trials": 39,
    "flags": [],
@@ -29911,7 +34155,17 @@ window.BIO = {
     "Eye Infections",
     "Osteomyelitis"
    ],
-   "atc": "",
+   "atc": "R01AX08",
+   "codes": [
+    "D09AA01",
+    "R01AX08",
+    "S01AA07"
+   ],
+   "cat": "R",
+   "sub": "R01",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -30017,7 +34271,15 @@ window.BIO = {
    "chembl": [
     "Amebiasis"
    ],
-   "atc": "",
+   "atc": "P01AX10",
+   "codes": [
+    "P01AX10"
+   ],
+   "cat": "P",
+   "sub": "P01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 4,
    "trials": 0,
    "flags": [],
@@ -30127,6 +34389,12 @@ window.BIO = {
     "Liver Diseases"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 2,
    "trials": 9,
    "flags": [],
@@ -30231,6 +34499,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 41,
    "flags": [],
@@ -30336,7 +34610,15 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C01DX08",
+   "codes": [
+    "C01DX08"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -30442,7 +34724,16 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C01CA16",
+   "codes": [
+    "C01CA16",
+    "S01FB03"
+   ],
+   "cat": "C",
+   "sub": "C01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -30548,7 +34839,15 @@ window.BIO = {
    "chembl": [
     "Depressive Disorder"
    ],
-   "atc": "",
+   "atc": "N06AF05",
+   "codes": [
+    "N06AF05"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -30655,7 +34954,16 @@ window.BIO = {
     "Pruritus",
     "Hypersensitivity"
    ],
-   "atc": "",
+   "atc": "R06AD09",
+   "codes": [
+    "D04AA22",
+    "R06AD09"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -30762,7 +35070,15 @@ window.BIO = {
     "Premature Birth",
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01FA07",
+   "codes": [
+    "J01FA07"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 26,
    "trials": 1,
    "flags": [],
@@ -30867,6 +35183,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Hungary"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -30970,7 +35292,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "G03DB03",
+   "codes": [
+    "G03DB03"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -31077,7 +35407,15 @@ window.BIO = {
     "Trypanosomiasis",
     "Leishmaniasis"
    ],
-   "atc": "",
+   "atc": "P01CD01",
+   "codes": [
+    "P01CD01"
+   ],
+   "cat": "P",
+   "sub": "P01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 3,
    "trials": 1,
    "flags": [],
@@ -31186,7 +35524,15 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BX01",
+   "codes": [
+    "N05BX01"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Czech Republic"
+   ],
    "pubmed": 0,
    "trials": 18,
    "flags": [],
@@ -31290,7 +35636,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "D08AK04",
+   "codes": [
+    "D08AK04"
+   ],
+   "cat": "D",
+   "sub": "D08",
+   "countries": [
+    "Spain"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -31397,7 +35751,15 @@ window.BIO = {
     "Autistic Disorder",
     "Multiple Sclerosis"
    ],
-   "atc": "",
+   "atc": "B03BA05",
+   "codes": [
+    "B03BA05"
+   ],
+   "cat": "B",
+   "sub": "B03",
+   "countries": [
+    "Cyprus"
+   ],
    "pubmed": 17,
    "trials": 627,
    "flags": [
@@ -31505,7 +35867,15 @@ window.BIO = {
    "chembl": [
     "Nausea"
    ],
-   "atc": "",
+   "atc": "A04AD05",
+   "codes": [
+    "A04AD05"
+   ],
+   "cat": "A",
+   "sub": "A04",
+   "countries": [
+    "France"
+   ],
    "pubmed": 4,
    "trials": 2,
    "flags": [
@@ -31614,7 +35984,16 @@ window.BIO = {
     "Cardiovascular Diseases",
     "Erectile Dysfunction"
    ],
-   "atc": "",
+   "atc": "C04AX10",
+   "codes": [
+    "C04AX10",
+    "G04BE06"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -31719,6 +36098,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 13,
    "trials": 7,
    "flags": [
@@ -31826,7 +36211,15 @@ window.BIO = {
    "chembl": [
     "Respiratory Tract Diseases"
    ],
-   "atc": "",
+   "atc": "R07AB02",
+   "codes": [
+    "R07AB02"
+   ],
+   "cat": "R",
+   "sub": "R07",
+   "countries": [
+    "Latvia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -31933,7 +36326,15 @@ window.BIO = {
     "Amebiasis",
     "Carcinoma, Squamous Cell"
    ],
-   "atc": "",
+   "atc": "P01AB06",
+   "codes": [
+    "P01AB06"
+   ],
+   "cat": "P",
+   "sub": "P01",
+   "countries": [
+    "Norway"
+   ],
    "pubmed": 0,
    "trials": 10,
    "flags": [],
@@ -32043,6 +36444,12 @@ window.BIO = {
     "Low Back Pain"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [
@@ -32150,7 +36557,15 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA16",
+   "codes": [
+    "N05BA16"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -32256,7 +36671,15 @@ window.BIO = {
    "chembl": [
     "Leukemia, Myeloid, Acute"
    ],
-   "atc": "",
+   "atc": "A14AA09",
+   "codes": [
+    "A14AA09"
+   ],
+   "cat": "A",
+   "sub": "A14",
+   "countries": [
+    "France"
+   ],
    "pubmed": 2,
    "trials": 1,
    "flags": [],
@@ -32363,7 +36786,15 @@ window.BIO = {
     "Hypersensitivity",
     "Muscular Dystrophy, Duchenne"
    ],
-   "atc": "",
+   "atc": "R06AE06",
+   "codes": [
+    "R06AE06"
+   ],
+   "cat": "R",
+   "sub": "R06",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 10,
    "trials": 1,
    "flags": [],
@@ -32469,7 +36900,15 @@ window.BIO = {
    "chembl": [
     "Migraine Disorders"
    ],
-   "atc": "",
+   "atc": "N02CX06",
+   "codes": [
+    "N02CX06"
+   ],
+   "cat": "N",
+   "sub": "N02",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -32573,7 +37012,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N06BX22",
+   "codes": [
+    "N06BX22"
+   ],
+   "cat": "N",
+   "sub": "N06",
+   "countries": [
+    "Latvia"
+   ],
    "pubmed": 0,
    "trials": 2,
    "flags": [],
@@ -32679,7 +37126,15 @@ window.BIO = {
    "chembl": [
     "Constipation"
    ],
-   "atc": "",
+   "atc": "A06AB04",
+   "codes": [
+    "A06AB04"
+   ],
+   "cat": "A",
+   "sub": "A06",
+   "countries": [
+    "Hungary"
+   ],
    "pubmed": 4,
    "trials": 3,
    "flags": [
@@ -32787,7 +37242,15 @@ window.BIO = {
    "chembl": [
     "Ectoparasitic Infestations"
    ],
-   "atc": "",
+   "atc": "P03AC03",
+   "codes": [
+    "P03AC03"
+   ],
+   "cat": "P",
+   "sub": "P03",
+   "countries": [
+    "Greece"
+   ],
    "pubmed": 2,
    "trials": 0,
    "flags": [],
@@ -32893,7 +37356,15 @@ window.BIO = {
    "chembl": [
     "Eye Infections"
    ],
-   "atc": "",
+   "atc": "S01AX16",
+   "codes": [
+    "S01AX16"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -32999,7 +37470,15 @@ window.BIO = {
    "chembl": [
     "Neoplasms"
    ],
-   "atc": "",
+   "atc": "L03AX05",
+   "codes": [
+    "L03AX05"
+   ],
+   "cat": "L",
+   "sub": "L03",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 18,
    "trials": 1,
    "flags": [
@@ -33107,7 +37586,15 @@ window.BIO = {
    "chembl": [
     "Anxiety"
    ],
-   "atc": "",
+   "atc": "N05BA14",
+   "codes": [
+    "N05BA14"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 1,
    "flags": [],
@@ -33211,7 +37698,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "J01MB04",
+   "codes": [
+    "J01MB04"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 3,
    "trials": 0,
    "flags": [],
@@ -33315,7 +37810,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "N05AC04",
+   "codes": [
+    "N05AC04"
+   ],
+   "cat": "N",
+   "sub": "N05",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [],
@@ -33425,7 +37928,15 @@ window.BIO = {
     "Diabetic Neuropathies",
     "Stomach Ulcer"
    ],
-   "atc": "",
+   "atc": "A02BX03",
+   "codes": [
+    "A02BX03"
+   ],
+   "cat": "A",
+   "sub": "A02",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 7,
    "trials": 4,
    "flags": [
@@ -33533,7 +38044,15 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C03CA03",
+   "codes": [
+    "C03CA03"
+   ],
+   "cat": "C",
+   "sub": "C03",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -33638,6 +38157,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -33742,6 +38267,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Greece"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -33847,7 +38378,15 @@ window.BIO = {
    "chembl": [
     "Eye Diseases"
    ],
-   "atc": "",
+   "atc": "S01BC09",
+   "codes": [
+    "S01BC09"
+   ],
+   "cat": "S",
+   "sub": "S01",
+   "countries": [
+    "Poland"
+   ],
    "pubmed": 1,
    "trials": 8,
    "flags": [],
@@ -33958,6 +38497,12 @@ window.BIO = {
     "Mouth Neoplasms"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "United Kingdom (NI)"
+   ],
    "pubmed": 0,
    "trials": 22,
    "flags": [],
@@ -34064,7 +38609,16 @@ window.BIO = {
     "Lung Diseases, Obstructive",
     "Asthma"
    ],
-   "atc": "",
+   "atc": "R03AC15",
+   "codes": [
+    "R03AC15",
+    "R03CC14"
+   ],
+   "cat": "R",
+   "sub": "R03",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 1,
    "trials": 1,
    "flags": [],
@@ -34170,7 +38724,15 @@ window.BIO = {
    "chembl": [
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03AA06",
+   "codes": [
+    "A03AA06"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -34276,7 +38838,15 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01MA10",
+   "codes": [
+    "J01MA10"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -34380,7 +38950,15 @@ window.BIO = {
    "ind": "",
    "disease": "",
    "chembl": [],
-   "atc": "",
+   "atc": "C05CA01",
+   "codes": [
+    "C05CA01"
+   ],
+   "cat": "C",
+   "sub": "C05",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 3,
    "trials": 55,
    "flags": [
@@ -34489,6 +39067,12 @@ window.BIO = {
     "Rheumatic Diseases"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 3,
    "flags": [],
@@ -34593,6 +39177,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [
@@ -34699,6 +39289,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Latvia"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -34804,7 +39400,15 @@ window.BIO = {
    "chembl": [
     "Ectoparasitic Infestations"
    ],
-   "atc": "",
+   "atc": "P03AA05",
+   "codes": [
+    "P03AA05"
+   ],
+   "cat": "P",
+   "sub": "P03",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -34910,7 +39514,15 @@ window.BIO = {
    "chembl": [
     "Digestive System Diseases"
    ],
-   "atc": "",
+   "atc": "A03AX09",
+   "codes": [
+    "A03AX09"
+   ],
+   "cat": "A",
+   "sub": "A03",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -35015,6 +39627,12 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [
+    "Latvia"
+   ],
    "pubmed": 1,
    "trials": 3,
    "flags": [],
@@ -35123,7 +39741,15 @@ window.BIO = {
     "Medulloblastoma",
     "Melanoma"
    ],
-   "atc": "",
+   "atc": "L01AA07",
+   "codes": [
+    "L01AA07"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [
+    "Germany"
+   ],
    "pubmed": 11,
    "trials": 4,
    "flags": [],
@@ -35229,7 +39855,16 @@ window.BIO = {
    "chembl": [
     "Virus Diseases"
    ],
-   "atc": "",
+   "atc": "J05AC03",
+   "codes": [
+    "D06BB02",
+    "J05AC03"
+   ],
+   "cat": "J",
+   "sub": "J05",
+   "countries": [
+    "Portugal"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -35335,7 +39970,15 @@ window.BIO = {
    "chembl": [
     "Parkinson Disease"
    ],
-   "atc": "",
+   "atc": "N04AA",
+   "codes": [
+    "N04AA"
+   ],
+   "cat": "N",
+   "sub": "N04",
+   "countries": [
+    "France"
+   ],
    "pubmed": 0,
    "trials": 0,
    "flags": [],
@@ -35441,7 +40084,15 @@ window.BIO = {
    "chembl": [
     "Cardiovascular Diseases"
    ],
-   "atc": "",
+   "atc": "C04AX07",
+   "codes": [
+    "C04AX07"
+   ],
+   "cat": "C",
+   "sub": "C04",
+   "countries": [
+    "Romania"
+   ],
    "pubmed": 2,
    "trials": 0,
    "flags": [],
@@ -35547,7 +40198,15 @@ window.BIO = {
    "chembl": [
     "Bacterial Infections"
    ],
-   "atc": "",
+   "atc": "J01XX",
+   "codes": [
+    "J01XX"
+   ],
+   "cat": "J",
+   "sub": "J01",
+   "countries": [
+    "Italy"
+   ],
    "pubmed": 1,
    "trials": 0,
    "flags": [],
@@ -35659,6 +40318,12 @@ window.BIO = {
     "Aniridia"
    ],
    "atc": "M09AX03",
+   "codes": [
+    "M09AX03"
+   ],
+   "cat": "M",
+   "sub": "M09",
+   "countries": [],
    "pubmed": 34,
    "trials": 34,
    "flags": [
@@ -35780,6 +40445,12 @@ window.BIO = {
     "Liver Diseases"
    ],
    "atc": "L01EB11",
+   "codes": [
+    "L01EB11"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [],
    "pubmed": 0,
    "trials": 80,
    "flags": [],
@@ -35888,6 +40559,13 @@ window.BIO = {
     "Hemangiosarcoma"
    ],
    "atc": "G03",
+   "codes": [
+    "G03",
+    "G03XC03"
+   ],
+   "cat": "G",
+   "sub": "G03",
+   "countries": [],
    "pubmed": 0,
    "trials": 9,
    "flags": [],
@@ -35992,6 +40670,10 @@ window.BIO = {
    "disease": "",
    "chembl": [],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [],
    "pubmed": 0,
    "trials": 0,
    "flags": [
@@ -36098,6 +40780,13 @@ window.BIO = {
    "disease": "Echocardiography",
    "chembl": [],
    "atc": "V08DA",
+   "codes": [
+    "V08DA",
+    "V08DA03"
+   ],
+   "cat": "V",
+   "sub": "V08",
+   "countries": [],
    "pubmed": 0,
    "trials": 6,
    "flags": [],
@@ -36209,6 +40898,12 @@ window.BIO = {
     "Leukemia, Lymphocytic, Chronic, B-Cell"
    ],
    "atc": "L01DB11",
+   "codes": [
+    "L01DB11"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [],
    "pubmed": 3,
    "trials": 18,
    "flags": [],
@@ -36323,6 +41018,10 @@ window.BIO = {
     "Prurigo"
    ],
    "atc": "",
+   "codes": [],
+   "cat": "",
+   "sub": "",
+   "countries": [],
    "pubmed": 1,
    "trials": 25,
    "flags": [],
@@ -36434,6 +41133,12 @@ window.BIO = {
     "Prediabetic State"
    ],
    "atc": "A08AX01",
+   "codes": [
+    "A08AX01"
+   ],
+   "cat": "A",
+   "sub": "A08",
+   "countries": [],
    "pubmed": 10,
    "trials": 48,
    "flags": [],
@@ -36543,6 +41248,12 @@ window.BIO = {
     "Prostatic Neoplasms, Castration-Resistant"
    ],
    "atc": "L01XK07",
+   "codes": [
+    "L01XK07"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [],
    "pubmed": 0,
    "trials": 17,
    "flags": [],
@@ -36653,6 +41364,12 @@ window.BIO = {
     "Asthma"
    ],
    "atc": "C02KX03",
+   "codes": [
+    "C02KX03"
+   ],
+   "cat": "C",
+   "sub": "C02",
+   "countries": [],
    "pubmed": 10,
    "trials": 24,
    "flags": [],
@@ -36764,6 +41481,12 @@ window.BIO = {
     "Carcinoma, Non-Small-Cell Lung"
    ],
    "atc": "L01XD05",
+   "codes": [
+    "L01XD05"
+   ],
+   "cat": "L",
+   "sub": "L01",
+   "countries": [],
    "pubmed": 0,
    "trials": 8,
    "flags": [],
@@ -36855,6 +41578,95 @@ window.BIO = {
    "unii": "FU21S769PF"
   }
  ],
+ "groups": {
+  "A": "Digestive & metabolic",
+  "B": "Blood",
+  "C": "Cardiovascular",
+  "D": "Skin",
+  "G": "Genitourinary & sex hormones",
+  "H": "Hormones",
+  "J": "Anti-infectives",
+  "L": "Cancer & immune",
+  "M": "Musculoskeletal",
+  "N": "Nervous system",
+  "P": "Antiparasitic",
+  "R": "Respiratory",
+  "S": "Eyes & ears",
+  "V": "Various",
+  "A01": "Stomatological preparations",
+  "A02": "Drugs for acid related disorders",
+  "A03": "Drugs for functional gastrointestinal disorders",
+  "A04": "Antiemetics and antinauseants",
+  "A05": "Bile and liver therapy",
+  "A06": "Drugs for constipation",
+  "A07": "Antidiarrheals, intestinal antiinflammatory/antiinfective agents",
+  "A08": "Antiobesity preparations",
+  "A10": "Drugs used in diabetes",
+  "A11": "Vitamins",
+  "A14": "Anabolic agents for systemic use",
+  "A16": "Other alimentary tract and metabolism products",
+  "B01": "Antithrombotic agents",
+  "B02": "Antihemorrhagics",
+  "B03": "Antianemic preparations",
+  "C01": "Cardiac therapy",
+  "C02": "Antihypertensives",
+  "C03": "Diuretics",
+  "C04": "Peripheral vasodilators",
+  "C05": "Vasoprotectives",
+  "C07": "Beta blocking agents",
+  "C08": "Calcium channel blockers",
+  "C09": "Agents acting on the renin-angiotensin system",
+  "C10": "Lipid modifying agents",
+  "D01": "Antifungals for dermatological use",
+  "D04": "Antipruritics",
+  "D05": "Antipsoriatics",
+  "D06": "Antibiotics and chemotherapeutics for dermatological use",
+  "D07": "Corticosteroids, dermatological preparations",
+  "D08": "Antiseptics and disinfectants",
+  "D09": "Medicated dressings",
+  "D10": "Anti-acne preparations",
+  "D11": "Other dermatological preparations",
+  "G01": "Gynecological antiinfectives and antiseptics",
+  "G02": "Other gynecologicals",
+  "G03": "Sex hormones and modulators of the genital system",
+  "G04": "Urologicals",
+  "H01": "Pituitary and hypothalamic hormones and analogues",
+  "H02": "Corticosteroids for systemic use",
+  "H03": "Thyroid therapy",
+  "J01": "Antibacterials for systemic use",
+  "J04": "Antimycobacterials",
+  "J05": "Antivirals for systemic use",
+  "L01": "Antineoplastic agents",
+  "L02": "Endocrine therapy",
+  "L03": "Immunostimulants",
+  "L04": "Immunosuppressants",
+  "M01": "Antiinflammatory and antirheumatic products",
+  "M02": "Topical products for joint and muscular pain",
+  "M03": "Muscle relaxants",
+  "M04": "Antigout preparations",
+  "M05": "Drugs for treatment of bone diseases",
+  "M09": "Other drugs for disorders of the musculo-skeletal system",
+  "N01": "Anesthetics",
+  "N02": "Analgesics",
+  "N03": "Antiepileptics",
+  "N04": "Anti-parkinson drugs",
+  "N05": "Psycholeptics",
+  "N06": "Psychoanaleptics",
+  "N07": "Other nervous system drugs",
+  "P01": "Antiprotozoals",
+  "P02": "Anthelmintics",
+  "P03": "Ectoparasiticides",
+  "R01": "Nasal preparations",
+  "R02": "Throat preparations",
+  "R03": "Drugs for obstructive airway diseases",
+  "R05": "Cough and cold preparations",
+  "R06": "Antihistamines for systemic use",
+  "R07": "Other respiratory system products",
+  "S01": "Ophthalmologicals",
+  "S02": "Otologicals",
+  "S03": "Ophthalmological and otological preparations",
+  "V08": "Contrast media"
+ },
  "headline": {
   "candidates": 342,
   "orphan": 2,
@@ -36863,7 +41675,7 @@ window.BIO = {
   "review": 9,
   "foreign_rows": 18135,
   "in_us": 2031,
-  "months_to_sunset": 34,
+  "months_to_sunset": 33,
   "prv_low": 190.0,
   "prv_high": 210.0,
   "prv_high_status": "closed",
@@ -36871,28 +41683,6 @@ window.BIO = {
   "deals": 40,
   "peak": 350.0
  },
- "funnel": [
-  {
-   "label": "Foreign approval records",
-   "n": 18135
-  },
-  {
-   "label": "Resolved to a UNII",
-   "n": 6522
-  },
-  {
-   "label": "Not in the US record",
-   "n": 4491
-  },
-  {
-   "label": "Small molecule, named",
-   "n": 371
-  },
-  {
-   "label": "Approved abroad, never US",
-   "n": 342
-  }
- ],
  "countries": [
   {
    "name": "Germany",
@@ -37079,36 +41869,6 @@ window.BIO = {
    "n": 18,
    "lon": 9.5,
    "lat": 47.2
-  }
- ],
- "breadthHist": [
-  {
-   "label": "1",
-   "n": 88
-  },
-  {
-   "label": "2\u20134",
-   "n": 106
-  },
-  {
-   "label": "5\u20139",
-   "n": 47
-  },
-  {
-   "label": "10\u201314",
-   "n": 33
-  },
-  {
-   "label": "15\u201319",
-   "n": 17
-  },
-  {
-   "label": "20\u201324",
-   "n": 16
-  },
-  {
-   "label": "25\u201330",
-   "n": 23
   }
  ],
  "prvDeals": [
@@ -37432,84 +42192,5 @@ window.BIO = {
    "disease": "spinal muscular atrophy",
    "status": "agreement"
   }
- ],
- "prvByYear": [
-  {
-   "year": 2014,
-   "RPD": 67.5,
-   "TD": 125.0,
-   "MCM": 0
-  },
-  {
-   "year": 2015,
-   "RPD": 595.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2017,
-   "RPD": 380.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2018,
-   "RPD": 110.0,
-   "TD": 0,
-   "MCM": 80.0
-  },
-  {
-   "year": 2019,
-   "RPD": 105.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2020,
-   "RPD": 200.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2021,
-   "RPD": 210.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2022,
-   "RPD": 322.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2023,
-   "RPD": 300.0,
-   "TD": 0,
-   "MCM": 0
-  },
-  {
-   "year": 2024,
-   "RPD": 671.0,
-   "TD": 103.0,
-   "MCM": 0
-  },
-  {
-   "year": 2025,
-   "RPD": 305.0,
-   "TD": 160.0,
-   "MCM": 0
-  },
-  {
-   "year": 2026,
-   "RPD": 2170.5,
-   "TD": 0,
-   "MCM": 0
-  }
- ],
- "prvTypes": [
-  "RPD",
-  "TD",
-  "MCM"
  ]
 };

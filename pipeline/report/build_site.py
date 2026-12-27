@@ -3,7 +3,7 @@
 Assemble the deployable static site into pipeline/report/_site/.
 
 Layout served at the domain root:
-  /              -> the "State of Bio" almanac (report index.html + assets)
+  /              -> the explorer (report index.html + assets)
   /list/         -> the self-contained card-list dashboard (pipeline/ui)
   /funnel.html   -> the pipeline funnel report (rendered from markdown)
   /audit.html    -> the accuracy audit (rendered from markdown)
@@ -17,11 +17,11 @@ Layout served at the domain root:
   /404.html        -> real 404 so Cloudflare Pages stops serving index.html with
                       200 for unknown paths (soft-404s confuse crawlers)
 
-The almanac's shortlist is also pre-rendered into index.html (#slList) so the
+The explorer's list is also pre-rendered into index.html (#listRows) so the
 candidates are present in the raw HTML; app.js re-renders it on load.
 
-The almanac's "Explore" cards are rewritten to these in-site paths (their repo
-relative links do not resolve once deployed).
+The menu links are rewritten to these in-site paths (their repo-relative links
+do not resolve once deployed).
 
 Run:  python3 pipeline/report/build_site.py
 Deps: stdlib only.
@@ -87,30 +87,29 @@ def md_to_html(md: str) -> str:
 
 DOC_SHELL = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} — State of Bio</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<title>{title} | RareDiseaseArb</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{{--cream:#f1eee4;--paper:#faf9f4;--ink:#101820;--navy:#16213e;--sky:#93dce6;--hairline:#d8d4c6;--slate:#6b7280}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Archivo,sans-serif}}
-.bar{{background:var(--ink);color:#eaf2f3;padding:16px 0}}
-.bar .wrap{{display:flex;gap:16px;align-items:baseline}}
-.wrap{{max-width:900px;margin:0 auto;padding:0 28px}}
-a{{color:#0b6e75}} .bar a{{color:var(--sky);font-family:IBM Plex Mono,monospace;font-size:13px;text-decoration:none}}
-.brand{{font-family:IBM Plex Mono,monospace;font-weight:600;font-size:18px}}
-main{{padding:40px 0 80px}}
-h1{{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,6vw,60px);line-height:1.02;text-transform:uppercase;color:var(--navy);margin:0 0 8px}}
-h2{{font-family:Anton,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;color:var(--navy);margin:36px 0 10px;letter-spacing:.01em}}
-h3{{font-size:19px;margin:26px 0 6px;color:var(--ink)}} h4{{font-size:16px;margin:20px 0 4px}}
-code{{font-family:IBM Plex Mono,monospace;font-size:.86em;background:#e9e5d8;padding:1px 5px;border-radius:4px}}
-hr{{border:0;border-top:1px solid var(--hairline);margin:34px 0}}
-table{{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px}}
-th,td{{border:1px solid var(--hairline);padding:7px 10px;text-align:left;vertical-align:top}}
-th{{background:var(--paper);font-family:IBM Plex Mono,monospace;font-size:12px}}
-blockquote{{border-left:3px solid var(--sky);margin:14px 0;padding:6px 16px;color:var(--slate);background:var(--paper)}}
-ul{{padding-left:22px}} li{{margin:4px 0}} p{{margin:12px 0}}
+:root{{--on:#66e040;--rule:#d9d9d9;--serif:Newsreader,Georgia,serif}}
+*{{box-sizing:border-box}}body{{margin:0;background:#fff;color:#000;font:14px/1.6 IBM Plex Mono,ui-monospace,monospace}}
+.wrap{{max-width:1120px;margin:0 auto;padding:0 28px}}
+.bar{{border-bottom:1px solid}}.bar .wrap{{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding-top:16px;padding-bottom:14px}}
+.brand{{font:400 24px var(--serif);margin-right:auto;text-decoration:none}}
+a{{color:inherit;text-underline-offset:3px}}a:hover{{background:var(--on)}}
+main{{padding-top:34px!important;padding-bottom:80px!important;overflow-wrap:anywhere}}
+h1{{font:400 40px/1.1 var(--serif);letter-spacing:-.012em;margin:0 0 14px}}
+h2{{font:400 27px/1.2 var(--serif);margin:38px 0 10px}}
+h3{{font:400 21px/1.25 var(--serif);margin:28px 0 6px}}h4{{font-size:14px;font-weight:600;margin:20px 0 4px}}
+code{{font:inherit;background:#f1f1ef;padding:1px 4px}}
+hr{{border:0;border-top:1px solid;margin:34px 0}}
+table{{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.5px;display:block;overflow-x:auto;overflow-wrap:normal}}
+th,td{{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}}
+th{{border-color:#000;font-weight:500}}
+blockquote{{border:1px solid;margin:14px 0;padding:10px 16px}}
+ul{{padding-left:22px}}li{{margin:4px 0}}p{{margin:12px 0;max-width:84ch}}
 </style></head><body>
-<div class="bar"><div class="wrap"><span class="brand">RareDiseaseArb</span>
-<a href="./">← Almanac</a><a href="candidates.html">Candidates</a><a href="list/">Card list</a><a href="funnel.html">Funnel</a><a href="audit.html">Audit</a></div></div>
+<div class="bar"><div class="wrap"><a class="brand" href="/">RareDiseaseArb</a>
+<a href="/">Explorer</a><a href="/candidates">Full table</a><a href="/list/">Card list</a><a href="/funnel">Funnel</a><a href="/audit">Audit</a></div></div>
 <main class="wrap">{body}</main></body></html>"""
 
 
@@ -156,24 +155,19 @@ def cand_sources(c):
             for x in (c.get("sources") or [])]
 
 
-def static_shortlist_html(bio):
-    """Server-side twin of app.js slCard() for the raw HTML of index.html."""
+def static_list_html(bio):
+    """Server-side twin of app.js drawList() for the raw HTML of index.html."""
     e = lambda v: html.escape(str(v), quote=True)
+    n = lambda v: "—" if v is None else f"{v:,}"
+    groups = bio.get("groups", {})
     out = []
     for c in sorted_cands(bio):
         dz = cand_disease(c)
-        badges = "".join(f'<span class="badge">{e(b)}</span>' for b in cand_badges(c))
-        src = "".join(f'<span class="badge badge-src">{e(x)}</span>' for x in cand_sources(c))
-        pm = c.get("pubmed"); tr = c.get("trials")
-        atc = f'<span>ATC <b>{e(c["atc"])}</b></span>' if c.get("atc") else ""
+        area = groups.get(c.get("sub")) or groups.get(c.get("cat")) or "Unclassified"
         out.append(
-            f'<div class="sl-card" data-name="{e(c["name"])}" tabindex="0" role="button">'
-            f'<div class="sl-card-top"><span class="sl-name">{e(c["name"])}</span>'
-            f'<span class="sl-reach"><b>{c.get("nc") or 0}</b> EEA</span></div>'
-            f'<div class="sl-dz">{e(dz if len(dz) <= 96 else dz[:96] + "…")}</div>'
-            f'<div class="sl-badges">{badges}</div><div class="sl-badges">{src}</div>'
-            f'<div class="sl-foot"><span>papers <b>{pm if pm is not None else "—"}</b></span>'
-            f'<span>trials <b>{tr if tr is not None else "—"}</b></span>{atc}</div></div>')
+            f'<tr><td>{e(c["name"])}</td><td>{e(area)}</td><td>{e(dz if len(dz) <= 90 else dz[:90] + "…")}</td>'
+            f'<td class="n">{c.get("nc") or 0}</td><td class="n">{n(c.get("trials"))}</td>'
+            f'<td class="n">{n(c.get("pubmed"))}</td><td>{e(", ".join(cand_badges(c)) or "—")}</td></tr>')
     return "\n".join(out)
 
 
@@ -207,16 +201,16 @@ def candidates_page(bio):
             f"<p>Data snapshot: {e(bio.get('snapshot',''))}. Generated {e(bio.get('generated',''))}. "
             f"Also available as <a href=\"llms-full.txt\">plain text</a> and "
             f"<a href=\"data/summary.json\">raw JSON</a>; the interactive version with the per-candidate "
-            f"\u00a7529 checklist is on the <a href=\"./#shortlist\">almanac</a> and the <a href=\"list/\">card list</a>.</p>"
+            f"\u00a7529 checklist is in the <a href=\"/?view=list\">explorer</a> and the <a href=\"list/\">card list</a>.</p>"
             "<table><thead><tr><th>Drug / moiety</th><th>Disease</th><th>Indication</th><th>Approved by</th>"
-            "<th>EEA countries</th><th>Status</th><th>Flags</th><th>ATC</th><th>Papers</th><th>Trials</th>"
+            "<th>EEA countries</th><th>Status</th><th>Flags</th><th>ATC</th><th>Rare/ped. papers</th><th>Trials</th>"
             "<th>\u00a7529 verdict</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table>")
     return DOC_SHELL.format(title=f"{n} candidates", body=body)
 
 
 def llms_txt(bio):
     h = bio.get("headline", {})
-    return f"""# RareDiseaseArb \u2014 State of Bio 2026
+    return f"""# RareDiseaseArb \u2014 rare disease optionality
 
 > A screen of drugs approved by a foreign regulator (EMA, EEA national registers via
 > the EMA Article 57 database, Health Canada, Swissmedic, PMDA) whose active moiety has
@@ -238,7 +232,7 @@ Generated: {bio.get("generated", "")}
 - Months until the rare-pediatric PRV programme sunset: {h.get("months_to_sunset")}
 
 ## Pages
-- [Almanac (home)]({BASE_URL}/): searchable shortlist, PRV market charts, pipeline breadth, approval map
+- [Explorer (home)]({BASE_URL}/): treemap, bars, map and list of every candidate by therapeutic area, plus PRV deals; the URL holds the view
 - [Candidate table, static HTML]({BASE_URL}/candidates): all candidates in one plain table, no JavaScript needed
 - [Full candidate list, plain text]({BASE_URL}/llms-full.txt): one section per candidate incl. the \u00a7529 checklist
 - [Card-list dashboard]({BASE_URL}/list/): interactive cards with notes export/import
@@ -247,7 +241,7 @@ Generated: {bio.get("generated", "")}
 - [Raw pipeline output, JSON]({BASE_URL}/data/summary.json): everything above, machine-readable
 
 ## Notes
-- Charts labelled "RareDiseaseArb pipeline" and "Filings & seller disclosures" use real data; charts labelled "Illustrative" (disease areas, modalities) are design placeholders.
+- Therapeutic areas are WHO ATC classes looked up by substance ID (Wikidata, RxNav); drugs with no code found are shown as Unclassified.
 - Nothing on this site is investment, legal, business or tax advice.
 """
 
@@ -263,7 +257,7 @@ def llms_full_txt(bio):
         b = cand_badges(c)
         if b: parts.append(f"- Flags: {', '.join(b)}")
         if c.get("atc"): parts.append(f"- ATC: {c['atc']}")
-        parts.append(f"- Research activity: {c.get('pubmed') if c.get('pubmed') is not None else '—'} PubMed papers, {c.get('trials') if c.get('trials') is not None else '—'} registered trials")
+        parts.append(f"- Research activity: {c.get('pubmed') if c.get('pubmed') is not None else '—'} PubMed papers in a rare or pediatric context, {c.get('trials') if c.get('trials') is not None else '—'} registered trials")
         if c.get("chembl"): parts.append(f"- ChEMBL indications: {', '.join(c['chembl'])}")
         eo = c.get("eu_orphan")
         if eo: parts.append(f"- EU orphan designation: {eo.get('use') or ''} ({eo.get('status') or ''})")
@@ -343,21 +337,19 @@ def main():
     os.makedirs(os.path.join(SITE, "list"))
     os.makedirs(os.path.join(SITE, "data"))
 
-    # 1) almanac report + assets, with Explore links rewritten for the deploy
+    # 1) explorer + assets, with menu links rewritten for the deploy
     with open(os.path.join(HERE, "index.html"), encoding="utf-8") as fh:
         idx = fh.read()
     idx = (idx.replace('href="../ui/index.html"', 'href="list/"')
               .replace('href="../data/out/funnel_report.md"', 'href="funnel.html"')
               .replace('href="../../AUDIT-2026-08-29.md"', 'href="audit.html"'))
     idx = idx.replace('</head>', f'<link rel="canonical" href="{BASE_URL}/" />\n</head>', 1)
-    # pre-render the shortlist so the candidates exist in the raw HTML (AI
+    # pre-render the list so the candidates exist in the raw HTML (AI
     # fetchers, search crawlers and reader modes rarely execute app.js)
     bio = load_bio()
-    n = len(bio.get("candidates", []))
-    idx = idx.replace('<span id="slCount">—</span>', f'<span id="slCount">{n}</span>', 1)
-    idx = idx.replace('<div class="sl-list" id="slList"></div>',
-                      '<div class="sl-list" id="slList">\n' + static_shortlist_html(bio) + '\n</div>', 1)
-    assert 'id="slList">\n<div class="sl-card"' in idx, "shortlist pre-render anchor not found"
+    anchor = '<tbody id="listRows"></tbody>'
+    assert anchor in idx, "list pre-render anchor not found"
+    idx = idx.replace(anchor, '<tbody id="listRows">\n' + static_list_html(bio) + '\n</tbody>', 1)
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(idx)
     for f in ("style.css", "app.js", "data.js"):
@@ -386,7 +378,7 @@ def main():
     # were returning index.html with HTTP 200)
     write("404.html", DOC_SHELL.format(title="Not found",
           body="<h1>Not found</h1><p>That page does not exist. Try the "
-               "<a href=\"/\">almanac</a>, the <a href=\"/candidates\">candidate table</a> "
+               "<a href=\"/\">explorer</a>, the <a href=\"/candidates\">candidate table</a> "
                "or <a href=\"/llms.txt\">llms.txt</a> for a map of the site.</p>"))
 
     files = sum(len(fs) for _, _, fs in os.walk(SITE))

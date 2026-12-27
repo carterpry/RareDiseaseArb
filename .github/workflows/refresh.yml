@@ -45,6 +45,7 @@ jobs:
         run: |
           python pipeline/rdh_diff.py
           python pipeline/enrich.py
+          python pipeline/atc.py
           python pipeline/build_ui.py
           python pipeline/report/build_report_data.py
       - name: integrity check

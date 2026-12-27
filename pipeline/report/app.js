@@ -1,693 +1,617 @@
-/* ============================================================
-   STATE OF BIO 2026 — app.js
-   Design adapted from a data-almanac template. Charts labelled
-   "RareDiseaseArb pipeline" / "Filings & seller disclosures" use real data in data.js
-   (window.BIO); "Illustrative" charts use seeded synthetic data
-   for the design only.
-   ============================================================ */
-
+/* RareDiseaseArb explorer.
+   One state object drives everything: change it with set(), which redraws and
+   keeps the URL in step, so any view can be shared or reached with Back.
+   Data: window.BIO, written by build_report_data.py. */
 "use strict";
 
-const BIO = window.BIO || {};
+const BIO = window.BIO;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+const num = n => Math.round(n).toLocaleString("en-US");
+const usd = m => m >= 1000 ? `$${(m / 1000).toFixed(2)}B` : `$${+m.toFixed(1)}M`;
+const pct = x => x >= .1 || x === 0 ? `${Math.round(x * 100)}%` : x >= .001 ? `${(x * 100).toFixed(1)}%` : "<0.1%";
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---------------- seeded PRNG ---------------- */
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-/* ---------------- shared helpers ---------------- */
-const tooltip = document.getElementById("tooltip");
-function showTip(html, x, y) {
-  tooltip.innerHTML = html;
-  tooltip.classList.add("show");
-  const pad = 16;
-  const w = tooltip.offsetWidth, h = tooltip.offsetHeight;
-  let left = x + pad, top = y - h - pad;
-  if (left + w > innerWidth - 8) left = x - w - pad;
-  if (top < 8) top = y + pad;
-  tooltip.style.left = left + "px";
-  tooltip.style.top = top + "px";
-}
-function hideTip() { tooltip.classList.remove("show"); }
-
-const toast = document.getElementById("toast");
-let toastTimer = null;
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-}
-
-document.querySelectorAll(".share-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const label = btn.dataset.share || "chart";
-    const url = location.origin + location.pathname + "#" + (btn.closest("section")?.id || "");
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
-    showToast(`Link to "${label}" copied`);
-  });
-});
-
-document.getElementById("tickerInfo").addEventListener("click", () =>
-  showToast("Pipeline figures are RareDiseaseArb output; voucher prices come from filings and seller disclosures.")
-);
-
-const fmtM = v => v >= 1000 ? "$" + (v / 1000).toFixed(2) + "B" : "$" + Math.round(v) + "M";
-const fmtCount = v =>
-  v >= 1e6 ? (v / 1e6).toFixed(1) + "M" :
-  v >= 1e3 ? (v / 1e3).toFixed(1) + "K" : String(Math.round(v));
-
-/* ============================================================
-   TICKER — real headline metrics from the pipeline + SEC data
-   ============================================================ */
-{
-  const h = BIO.headline || {};
-  const items = [
-    ["Candidates (never-US)", h.candidates, ""],
-    ["Multi-regulator", h.multi_regulator, ""],
-    ["EU orphan-flagged", h.orphan, ""],
-    ["Dossier-only leads", h.dossier_only, ""],
-    [h.prv_high_status === "agreement" ? "Top recent voucher (signed, not closed)" : "Top recent voucher",
-     h.prv_high != null ? "$" + h.prv_high + "M" : "", ""],
-    ["Record sale", h.peak != null ? "$" + h.peak + "M" : "", ""],
-    ["Tracked voucher deals", h.deals, ""],
-    ["Months to sunset", h.months_to_sunset, ""],
-    ["Foreign approvals scanned", h.foreign_rows != null ? fmtCount(h.foreign_rows) : "", ""],
-  ].filter(it => it[1] !== undefined && it[1] !== "");
-  const track = document.getElementById("tickerTrack");
-  // No sparklines / trend arrows: these are point-in-time metrics and a
-  // seeded random polyline next to a real number implies a trend no data supports.
-  const html = items.map(([label, val]) =>
-    `<span class="tick">${label}
-      <span class="delta">${val}</span></span>`).join("");
-  track.innerHTML = `<span class="ticker-run">${html}</span><span class="ticker-run" aria-hidden="true">${html}</span>`;
-}
-
-/* ============================================================
-   SHORTLIST — searchable candidate list (RareDiseaseArb pipeline)
-   ============================================================ */
-const SL = {
-  q: "", sort: "reach",
-  filters: { orphan: false, multi: false, rare: false, ped: false, pulled: false },
+/* ---------- the two data sets ---------- */
+const NONE = "X";                                   // drugs with no ATC code found
+const COLORS = {
+  N: "#e8edfd", C: "#fbe5d8", A: "#e6f9e3", D: "#fff9e2", R: "#e0f4f7", M: "#f0e6fb",
+  G: "#fce6f4", J: "#e9f0d3", L: "#ebdfd3", B: "#f9d9d9", H: "#dcf5ea", P: "#f4ecc9",
+  S: "#dfe3f0", V: "#ececec", [NONE]: "#f6f5f3",
+  RPD: "#b5dcc6", TD: "#aebdf0", MCM: "#f6cfae",
 };
-const SL_CHIPS = [
-  ["euorphan", "EU orphan designation", c => c.eu_orphan],
-  ["multi", "Multi-regulator", c => (c.sources || []).length > 1],
-  ["rare", "Rare (Orphanet)", c => c.orpha && c.orpha.rarity === "rare"],
-  ["ped", "Pediatric onset", c => c.orpha && c.orpha.onset === "pediatric"],
-  ["nocrl", "No US CRL record", c => !c.crl],
-  ["pulled", "Licence pulled", c => c.fs === "previously_authorised"],
-];
-function slPredicate(key) { return SL_CHIPS.find(x => x[0] === key)[2]; }
+const GROUPS = { ...BIO.groups, [NONE]: "Unclassified",
+  RPD: "Rare pediatric disease", TD: "Tropical disease", MCM: "Medical countermeasure" };
 
-function slFiltered() {
-  const cands = BIO.candidates || [];
-  const q = SL.q.trim().toLowerCase();
-  let out = cands.filter(c => {
-    for (const k in SL.filters) if (SL.filters[k] && !slPredicate(k)(c)) return false;
-    if (!q) return true;
-    return [c.name, c.moiety, c.area, c.ind, c.atc, c.disease, c.orpha && c.orpha.disease,
-            (c.chembl || []).join(" "), (c.sources || []).join(" ")].some(s => (s || "").toLowerCase().includes(q));
-  });
-  const research = c => (c.pubmed || 0) + (c.trials || 0);
-  out.sort(SL.sort === "name" ? (a, b) => a.name.localeCompare(b.name)
-    : SL.sort === "research" ? (a, b) => research(b) - research(a)
-    : (a, b) => (b.nc - a.nc) || a.name.localeCompare(b.name));
+const SETS = {
+  drugs: {
+    tab: "Drugs", title: "Rare Disease Optionality by", root: "All candidates", noun: ["drug", "drugs"],
+    items: BIO.candidates.map(c => ({
+      id: slug(c.name), name: c.name, path: c.cat ? [c.cat, c.sub] : [NONE], bin: c.nc || 0, d: c,
+      text: [c.name, c.moiety, c.area, c.ind, c.disease, c.orpha?.disease, ...c.codes, ...c.chembl, ...c.countries,
+        ...c.sources, GROUPS[c.cat], GROUPS[c.sub]].join(" ").toLowerCase(),
+    })),
+    metrics: {
+      reach: { tab: "Countries", title: "EEA Reach", of: i => i.d.nc || 0, fmt: num, unit: "country approvals", one: ["EEA country", "EEA countries"], none: "no EEA country" },
+      count: { tab: "Drugs", title: "Drug Count", of: () => 1, fmt: num, unit: "drugs", one: ["drug", "drugs"] },
+      trials: { tab: "Trials", title: "Registered Trials", of: i => i.d.trials || 0, fmt: num, unit: "trials", one: ["trial", "trials"], none: "no trials found" },
+      papers: { tab: "Papers", title: "Rare & Pediatric Papers", of: i => i.d.pubmed || 0, fmt: num, unit: "papers", one: ["rare/pediatric paper", "rare/pediatric papers"], none: "no rare or pediatric papers" },
+    },
+    filters: {
+      all: { tab: "All", test: () => true },
+      multi: { tab: "Multi-regulator", test: i => i.d.sources.length > 1 },
+      orphan: { tab: "EU orphan", test: i => i.d.eu_orphan },
+      refused: { tab: "US refused", test: i => i.d.crl },
+      pulled: { tab: "Licence pulled", test: i => i.d.fs === "previously_authorised" },
+      rare: { tab: "Rare", test: i => i.d.orpha?.rarity === "rare" },
+    },
+    views: ["tree", "bar", "map", "list"],
+    range: { name: "EEA countries", min: 0, max: 30, stack: [["all", "var(--bars)"]], group: () => "all", of: () => 1,
+      say: (a, b) => a === b ? `${a} ${a === 1 ? "country" : "countries"}` : `${a}–${b} countries`,
+      tip: n => `${num(n)} ${n === 1 ? "drug" : "drugs"}`,
+      presets: [["Any", 0, 30], ["1", 1, 1], ["2+", 2, 30], ["5+", 5, 30], ["10+", 10, 30], ["20+", 20, 30]] },
+  },
+  vouchers: {
+    tab: "Vouchers", title: "Priority Review Voucher Deals by", root: "All tracked deals", noun: ["deal", "deals"],
+    items: BIO.prvDeals.map((p, n) => ({
+      id: `${slug(p.drug || p.disease || "deal")}-${p.year}-${n + 1}`, name: p.drug || p.disease, path: [p.type], bin: p.year, d: p,
+      pending: p.status !== "closed", text: [p.drug, p.disease, p.year, GROUPS[p.type]].join(" ").toLowerCase(),
+    })),
+    metrics: {
+      value: { tab: "Value", title: "Disclosed Value", of: i => i.d.price, fmt: usd, unit: "" },
+      count: { tab: "Deals", title: "Deal Count", of: () => 1, fmt: num, unit: "deals", one: ["deal", "deals"] },
+    },
+    filters: {
+      all: { tab: "All", test: () => true },
+      closed: { tab: "Closed", test: i => !i.pending },
+      signed: { tab: "Signed, not closed", test: i => i.pending },
+    },
+    views: ["tree", "bar", "list"],
+    range: { name: "Year", min: d3.min(BIO.prvDeals, p => p.year), max: d3.max(BIO.prvDeals, p => p.year),
+      stack: [["RPD", COLORS.RPD], ["TD", COLORS.TD], ["MCM", COLORS.MCM]], group: i => i.d.type, of: i => i.d.price,
+      say: (a, b) => a === b ? `${a}` : `${a}–${b}`, tip: n => usd(n),
+      presets: [["All", 0, 9999], ["Since 2020", 2020, 9999], ["Since 2024", 2024, 9999]] },
+  },
+};
+for (const s of Object.values(SETS)) {              // two names may share a slug
+  const seen = {};
+  for (const i of s.items) { const n = seen[i.id] = (seen[i.id] || 0) + 1; if (n > 1) i.id += `-${n}`; }
+}
+
+const VIEWS = {
+  tree: ["Tree", "M1.5 1.5h13v13h-13zM8 1.5v13M8 7h6.5M11 7v7.5"],
+  bar: ["Bar", "M2 1v14M2 3.5h11M2 8h8M2 12.5h5"],
+  map: ["Map", "M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM1.5 8h13M8 1.5c-4 4-4 9 0 13M8 1.5c4 4 4 9 0 13"],
+  list: ["Raw data", "M1 3h14M1 6.5h14M1 10h14M1 13.5h14"],
+};
+
+/* ---------- state and URL ---------- */
+const firstMetric = set => Object.keys(SETS[set].metrics)[0];
+const fresh = set => ({ set, metric: firstMetric(set), filter: "all", view: "tree", path: [], q: "", country: "",
+  lo: SETS[set].range.min, hi: SETS[set].range.max, open: "", sort: "" });
+
+function readURL() {
+  const p = new URLSearchParams(location.search);
+  const s = fresh(SETS[p.get("data")] ? p.get("data") : location.hash === "#ecosystem" ? "vouchers" : "drugs");
+  const S = SETS[s.set], r = S.range;
+  if (S.metrics[p.get("size")]) s.metric = p.get("size");
+  if (S.filters[p.get("only")]) s.filter = p.get("only");
+  if (S.views.includes(p.get("view"))) s.view = p.get("view");
+  if (location.hash === "#shortlist") s.view = "list";          // old links to the list
+  s.path = (p.get("path") || "").split(".").filter(k => GROUPS[k]);
+  if (!S.items.some(i => s.path.every((k, n) => i.path[n] === k))) s.path = [];
+  s.q = p.get("q") || "";
+  s.country = S.items.some(i => i.d.countries?.includes(p.get("in"))) ? p.get("in") : "";
+  const m = /^(\d+)-(\d+)$/.exec(p.get("range") || "");
+  if (m) { s.lo = clamp(+m[1], r.min, r.max); s.hi = clamp(+m[2], s.lo, r.max); }
+  if (S.items.some(i => i.id === p.get("open"))) s.open = p.get("open");
+  return s;
+}
+function toURL(s) {
+  const d = fresh(s.set), p = new URLSearchParams();
+  const put = (k, v, def) => v !== def && p.set(k, v);
+  put("data", s.set, "drugs"); put("size", s.metric, d.metric); put("only", s.filter, "all"); put("view", s.view, "tree");
+  put("path", s.path.join("."), ""); put("q", s.q.trim(), ""); put("in", s.country, "");
+  put("range", `${s.lo}-${s.hi}`, `${d.lo}-${d.hi}`); put("open", s.open, "");
+  return location.pathname + (p.size ? `?${p}` : "");
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+let st = readURL();
+/* how: "push" adds a Back step, "replace" doesn't, "none" leaves the URL for later */
+function set(change, how = "push") {
+  st = { ...st, ...change };
+  if (how !== "none") {
+    const url = toURL(st);
+    if (url !== location.pathname + location.search) history[how === "push" ? "pushState" : "replaceState"](null, "", url);
+  }
+  draw(true);
+}
+addEventListener("popstate", () => { st = readURL(); $("search").value = st.q; draw(true); });
+
+/* ---------- selection ---------- */
+const S = () => SETS[st.set];
+const M = () => S().metrics[st.metric];
+const inRange = i => i.bin >= st.lo && i.bin <= st.hi;
+const inPath = i => st.path.every((k, n) => i.path[n] === k);
+function matching() {                                // everything but the range and the zoom
+  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean), test = S().filters[st.filter].test;
+  return S().items.filter(i => test(i) && (!st.country || i.d.countries.includes(st.country)) && words.every(w => i.text.includes(w)));
+}
+const plural = (n, [one, many]) => `${num(n)} ${n === 1 ? one : many}`;
+const amount = (v, metric = M()) => metric.unit ? `${metric.fmt(v)} ${metric.unit}` : metric.fmt(v);
+
+/* nested groups: {key, path, label, color, value, n, kids:[group|{item,value}]} */
+function build(items) {
+  const m = M(), root = { path: [], label: S().root, value: 0, n: 0, kids: [], map: {} };
+  for (const item of items) {
+    const value = m.of(item);
+    let at = root; at.value += value; at.n++;
+    item.path.forEach((key, depth) => {
+      if (!at.map[key]) at.kids.push(at.map[key] = { key, path: item.path.slice(0, depth + 1), label: GROUPS[key],
+        color: COLORS[item.path[0]], value: 0, n: 0, kids: [], map: {} });
+      at = at.map[key]; at.value += value; at.n++;
+    });
+    at.kids.push({ item, value });
+  }
+  return root;
+}
+const at = (root, path) => path.reduce((g, k) => g?.map[k], root);
+
+/* ---------- treemap ---------- */
+const HEAD = 25, PAD = 5;
+let cells = new Map();                               // id -> cell on screen, for hover, click and arrow keys
+
+/* Boxes too small to use are gathered into one grey "+N others" box. */
+function gather(g, perUnit, depth) {
+  const min = g.kids[0]?.item ? 560 : 2100;
+  const kids = g.kids.filter(k => k.value > 0).sort((a, b) => b.value - a.value);
+  const small = depth ? kids.filter(k => k.value * perUnit < min) : [];
+  const keep = small.length > 1 ? kids.filter(k => !small.includes(k)) : kids;
+  const out = keep.map(k => k.item ? k : { ...k, kids: gather(k, perUnit, 1) });
+  if (small.length > 1) out.push({ others: small.reduce((n, k) => n + (k.item ? 1 : k.n), 0), all: !keep.length,
+    path: g.path, value: d3.sum(small, k => k.value) });
   return out;
 }
 
-function slCard(c) {
-  const badges = [];
-  if (c.orphan) badges.push('<span class="badge badge-orphan">orphan</span>');
-  if (c.orpha && c.orpha.rarity === "rare") badges.push('<span class="badge badge-rare">rare disease</span>');
-  if (c.orpha && c.orpha.onset === "pediatric") badges.push('<span class="badge badge-ped">pediatric onset</span>');
-  if (c.eu_orphan) badges.push('<span class="badge badge-orphan">EU orphan designation</span>');
-  if (c.crl) badges.push('<span class="badge badge-crl">US filed &amp; refused</span>');
-  if ((c.sources || []).length > 1) badges.push('<span class="badge badge-multi">multi-regulator</span>');
-  if (c.fs === "previously_authorised") badges.push('<span class="badge badge-pulled">licence pulled</span>');
-  const dz = (c.orpha && c.orpha.disease) || c.area || c.disease || (c.ind || "").replace(/\.$/, "") || "—";
-  const src = (c.sources || []).map(s => s.replace("EU national (Art57)", "EEA national").replace(" (Art57)", ""))
-    .map(s => `<span class="badge badge-src">${s}</span>`).join("");
-  return `<div class="sl-card" data-name="${c.name.replace(/"/g, "&quot;")}" tabindex="0" role="button">
-    <div class="sl-card-top"><span class="sl-name">${c.name}</span>
-      <span class="sl-reach"><b>${c.nc || 0}</b> EEA</span></div>
-    <div class="sl-dz">${dz.length > 96 ? dz.slice(0, 96) + "…" : dz}</div>
-    <div class="sl-badges">${badges.join("")}</div>
-    <div class="sl-badges">${src}</div>
-    <div class="sl-foot"><span>papers <b>${c.pubmed != null ? c.pubmed : "—"}</b></span>
-      <span>trials <b>${c.trials != null ? c.trials : "—"}</b></span>
-      ${c.atc ? `<span>ATC <b>${c.atc}</b></span>` : ""}</div>
-  </div>`;
-}
-
-function slRender() {
-  const rows = slFiltered();
-  const listEl = document.getElementById("slList");
-  const total = (BIO.candidates || []).length;
-  document.getElementById("slCount").textContent = total;
-  document.getElementById("slStatus").textContent =
-    `Showing ${rows.length} of ${total} candidates` + (SL.q ? ` matching “${SL.q}”` : "");
-  listEl.innerHTML = rows.length
-    ? rows.map(slCard).join("")
-    : `<p class="sl-empty">No candidates match. Try a drug name, a disease, or clear the filters.</p>`;
-}
-
-/* ---------- candidate detail panel (was the #1 UX gap: cards did nothing) ---------- */
-const ST = { PASS: ["✓", "st-pass"], FAIL: ["✕", "st-fail"], HUMAN: ["?", "st-human"], UNKNOWN: ["–", "st-unknown"] };
-function slPanel(c) {
-  const wrap = document.getElementById("slPanel");
-  const badge = (t, cls) => `<span class="badge ${cls}">${t}</span>`;
-  const badges = [];
-  if (c.orphan) badges.push(badge("orphan", "badge-orphan"));
-  if (c.eu_orphan) badges.push(badge("EU orphan designation", "badge-orphan"));
-  if (c.orpha && c.orpha.rarity === "rare") badges.push(badge("rare disease", "badge-rare"));
-  if (c.orpha && c.orpha.onset === "pediatric") badges.push(badge("pediatric onset", "badge-ped"));
-  if (c.crl) badges.push(badge("US filed &amp; refused", "badge-crl"));
-  if (c.fs === "previously_authorised") badges.push(badge("licence pulled", "badge-pulled"));
-  const elig = c.elig ? c.elig.criteria.map(cr => {
-    const [g, cls] = ST[cr.status] || ST.UNKNOWN;
-    return `<div class="pc-crit"><span class="pc-st ${cls}">${g}</span>
-      <div><div class="pc-k">${cr.key.replace(/_/g, " ")}</div>
-      <div class="pc-note">${cr.note} <span class="pc-cite">${cr.citation}</span></div></div></div>`;
-  }).join("") : "<p>No assessment.</p>";
-  const rows = [
-    ["Disease", (c.orpha && c.orpha.disease) || c.area || c.disease || "—"],
-    ["Approved in", (c.sources || []).join(", ").replace("EU national (Art57)", "EEA (Article 57)")],
-    ["EEA countries", (c.nc || 0) + (c.countries && c.countries.length ? " — " + c.countries.slice(0, 12).join(", ") : "")],
-    ["Regulatory standing", (c.fs || "—").replace(/_/g, " ")],
-    ["Orphanet prevalence", c.orpha ? (c.orpha.rarity + (c.orpha.prev ? " · ~" + c.orpha.prev.toLocaleString() + " in US" : "")) : "no Orphanet match"],
-    ["EU orphan designation", c.eu_orphan ? (c.eu_orphan.status + " — " + c.eu_orphan.use) : "—"],
-    ["US CRL / prior filing", c.crl ? ((c.crl.kind && c.crl.kind !== "COMPLETE RESPONSE" ? c.crl.kind + ": " : "") + (c.crl.application || "") + " · " + (c.crl.date || "")) : "no CRL record found (openFDA set covers 2024+ letters; older refusals are hand-curated)"],
-    ["ChEMBL indications", (c.chembl || []).join("; ") || "—"],
-    ["ATC", c.atc || "—"],
-    ["Research", "PubMed " + (c.pubmed != null ? c.pubmed : "—") + " · trials " + (c.trials != null ? c.trials : "—")],
-  ];
-  const q = encodeURIComponent(c.name);
-  wrap.innerHTML = `
-    <div class="pc-inner" role="dialog" aria-label="${c.name} detail">
-      <button class="pc-close" id="pcClose" aria-label="Close">✕</button>
-      <div class="pc-name">${c.name}</div>
-      <div class="pc-verdict">${c.elig ? c.elig.verdict.replace(/_/g, " ").toLowerCase() : ""}</div>
-      <div class="pc-badges">${badges.join("")}</div>
-      <div class="pc-sec">s.529 eligibility — what's settled and what a human must decide</div>
-      <div class="pc-crits">${elig}</div>
-      <div class="pc-sec">Facts &amp; signals</div>
-      ${rows.map(([k, v]) => `<div class="pc-row"><span>${k}</span><div>${v}</div></div>`).join("")}
-      <div class="pc-sec">Look it up</div>
-      <div class="pc-links">
-        <a target="_blank" rel="noopener" href="https://www.ebi.ac.uk/chembl/g/#search_results/all/query=${q}">ChEMBL</a>
-        <a target="_blank" rel="noopener" href="https://www.orpha.net/en/disease/search?query=${q}">Orphanet</a>
-        <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/?term=${q}">PubMed</a>
-        <a target="_blank" rel="noopener" href="https://clinicaltrials.gov/search?intr=${q}">ClinicalTrials</a>
-      </div>
-      <p class="pc-disc">A screening record, not a clearance. "Likely eligible pending review" means no criterion has ruled it out — the HUMAN/UNKNOWN rows above still require diligence and, ultimately, FDA.</p>
-    </div>`;
-  wrap.classList.add("open");
-  document.getElementById("pcClose").onclick = slClosePanel;
-}
-function slClosePanel() { document.getElementById("slPanel").classList.remove("open"); }
-
-function slInit() {
-  const chipHost = document.getElementById("slChips");
-  chipHost.innerHTML = SL_CHIPS.map(([key, label, pred]) => {
-    const n = (BIO.candidates || []).filter(pred).length;
-    return `<button class="sl-chip" data-k="${key}">${label}<span class="n">${n}</span></button>`;
-  }).join("");
-  chipHost.querySelectorAll(".sl-chip").forEach(btn => btn.addEventListener("click", () => {
-    const k = btn.dataset.k;
-    SL.filters[k] = !SL.filters[k];
-    btn.classList.toggle("on", SL.filters[k]);
-    slRender();
-  }));
-  const inp = document.getElementById("slSearch");
-  let t = null;
-  inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { SL.q = inp.value; slRender(); }, 120); });
-  document.getElementById("slSort").addEventListener("change", e => { SL.sort = e.target.value; slRender(); });
-  // data-freshness line (the site never surfaced the snapshot before)
-  const fresh = document.getElementById("slFresh");
-  if (fresh) fresh.textContent = "Pipeline data generated " + (BIO.generated || "—") +
-    (BIO.snapshot ? " · snapshot: " + BIO.snapshot : "");
-  const built = document.querySelector(".footer-built");
-  if (built && BIO.generated) built.textContent = "Data as of " + BIO.generated + " · built with D3";
-  // open the detail panel on card click / Enter (event delegation)
-  const byName = {}; (BIO.candidates || []).forEach(c => (byName[c.name] = c));
-  const listEl = document.getElementById("slList");
-  const openCard = el => { const card = el.closest(".sl-card"); if (card && byName[card.dataset.name]) slPanel(byName[card.dataset.name]); };
-  listEl.addEventListener("click", e => openCard(e.target));
-  listEl.addEventListener("keydown", e => { if (e.key === "Enter") openCard(e.target); });
-  const panel = document.getElementById("slPanel");
-  panel.addEventListener("click", e => { if (e.target === panel) slClosePanel(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") slClosePanel(); });
-  slRender();
-}
-slInit();
-
-/* ============================================================
-   VOUCHER MARKET — tracked PRV deals (filings and seller disclosures)
-   Primary: annual $ disclosed, stacked by voucher type.
-   Secondary: cumulative disclosed value.
-   Tabs filter which voucher types are included.
-   ============================================================ */
-const VTYPE = {
-  RPD: { label: "Rare pediatric", color: "#16213e" },
-  TD:  { label: "Tropical",       color: "#23c0d8" },
-  MCM: { label: "Countermeasure", color: "#e8961e" },
-};
-const ECO_VIEWS = [
-  { key: "all", tab: "All vouchers", types: ["RPD", "TD", "MCM"] },
-  { key: "rpd", tab: "Rare pediatric", types: ["RPD"] },
-  { key: "trop", tab: "Tropical", types: ["TD"] },
-  { key: "mcm", tab: "Countermeasure", types: ["MCM"] },
-];
-const eco = { current: "all", legendEl: document.getElementById("ecoLegend"),
-              host: document.getElementById("ecoChart") };
-
-function ecoTypes() { return (ECO_VIEWS.find(v => v.key === eco.current) || ECO_VIEWS[0]).types; }
-
-function syncEcoText() {
-  const v = ECO_VIEWS.find(x => x.key === eco.current) || ECO_VIEWS[0];
-  document.getElementById("ecoTitle").textContent =
-    v.key === "all" ? "PRV DEALS BY YEAR" : v.tab.toUpperCase() + " VOUCHER DEALS";
-  document.getElementById("ecoBarMethod").innerHTML =
-    "<strong>Methodology:</strong> Each bar totals tracked, publicly disclosed voucher deal values by announcement year and type, from SEC filings and seller disclosures. The 2026 total includes signed agreements not yet confirmed closed (FAYUVI, EMCITATE, ISEMBYLD). This manually maintained sample is incomplete and does not represent closed sales alone. Market data reviewed through " + BIO.market_as_of + ".";
-  document.getElementById("ecoMethod").innerHTML =
-    "<strong>Methodology:</strong> Cumulative disclosed PRV deal value across the tracked sample; the same series as the bars above, summed forward.";
-}
-
-function buildTabs() {
-  const holder = document.getElementById("metricTabs");
-  ECO_VIEWS.forEach((v, i) => {
-    const b = document.createElement("button");
-    b.className = "mtab" + (v.key === eco.current ? " active" : "");
-    b.setAttribute("role", "tab");
-    b.textContent = v.tab;
-    b.addEventListener("click", () => {
-      eco.current = v.key;
-      holder.querySelectorAll(".mtab").forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      syncEcoText(); drawEcoBars(true); drawEco(true);
-    });
-    holder.appendChild(b);
-    if (i < ECO_VIEWS.length - 1) {
-      const s = document.createElement("span");
-      s.className = "tab-sep"; s.textContent = "/";
-      holder.appendChild(s);
+function layout(node, W, H) {
+  const perUnit = W * H * .72 / node.value;
+  const last = !node.kids.some(k => !k.item);        // zoomed all the way in: show every box
+  const data = { ...node, kids: gather(node, perUnit, last ? 0 : 1) };
+  const root = d3.hierarchy(data, d => d.kids).sum(d => d.kids ? 0 : d.value)
+    .sort((a, b) => !!a.data.others - !!b.data.others || b.value - a.value);
+  const roomy = d => !d.depth || (d.x1 - d.x0 > 44 && d.y1 - d.y0 > 44);
+  d3.treemap().size([W, H]).round(true).paddingInner(0)
+    .paddingTop(d => roomy(d) ? HEAD : 3).paddingRight(d => roomy(d) ? PAD : 3)
+    .paddingBottom(d => roomy(d) ? PAD : 3).paddingLeft(d => roomy(d) ? PAD : 3)(root);
+  return root.descendants().map(n => {
+    const d = n.data, w = n.x1 - n.x0 + 1, h = n.y1 - n.y0 + 1;    // +1: neighbours share a border
+    const group = !!d.kids, id = d.item ? d.item.id : `${group ? "g" : "o"}:${d.path.join(".")}`;
+    const color = d.item ? COLORS[d.item.path[0]] : d.color;
+    const c = { id, x: n.x0, y: n.y0, w, h, d, group, base: !n.depth, color, parent: n.parent?.data };
+    if (group) {
+      const total = d.path.length < 2 ? `${d.label} ${M().fmt(d.value)}` : d.label;
+      c.font = w > 150 ? 13 : w > 90 ? 11 : 9;
+      c.label = !roomy(n) ? "" : total.length * c.font * .6 > w - 10 ? d.label : total;
+    } else {
+      const text = d.others ? (d.all ? `${d.others} ${S().noun[+(d.others > 1)]}` : `+${d.others} others`) : d.item.name;
+      Object.assign(c, fit(text, w - 11.5, h - 8, d.others ? 11 : 14));
     }
+    return c;
   });
-  syncEcoText();
 }
 
-function drawEcoBars(animate) {
-  const rows = BIO.prvByYear || [];
-  const types = ecoTypes();
-  const host = document.getElementById("ecoBarChart");
-  const W = host.clientWidth, H = Math.max(470, host.clientHeight);
-  const M = { top: 18, right: 16, bottom: 46, left: 62 };
-  host.innerHTML = "";
-  const svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
-
-  const stacked = d3.stack().keys(types)(rows);
-  const x = d3.scaleBand().domain(rows.map(r => r.year)).range([M.left, W - M.right]).padding(0.28);
-  const yMax = d3.max(rows, r => d3.sum(types, t => r[t] || 0)) || 1;
-  const y = d3.scaleLinear().domain([0, yMax * 1.08]).range([H - M.bottom, M.top]);
-
-  svg.append("g").selectAll("line").data(y.ticks(6)).join("line")
-    .attr("class", "gridline").attr("x1", M.left).attr("x2", W - M.right)
-    .attr("y1", d => y(d)).attr("y2", d => y(d));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(${M.left},0)`)
-    .call(d3.axisLeft(y).ticks(6).tickFormat(fmtM).tickSize(0).tickPadding(10))
-    .call(g => g.select(".domain").remove());
-  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - M.bottom})`)
-    .call(d3.axisBottom(x).tickFormat(d3.format("d")).tickSizeOuter(0));
-
-  const clip = svg.append("clipPath").attr("id", "ecoBarClip").append("rect")
-    .attr("x", M.left).attr("width", W - M.left - M.right)
-    .attr("y", animate ? H - M.bottom : M.top)
-    .attr("height", animate ? 0 : H - M.top - M.bottom);
-  const root = svg.append("g").attr("clip-path", "url(#ecoBarClip)");
-  root.selectAll("g.layer").data(stacked).join("g")
-    .attr("fill", d => VTYPE[d.key].color)
-    .selectAll("rect").data(d => d.map(v => ({ v, key: d.key }))).join("rect")
-    .attr("x", d => x(d.v.data.year)).attr("width", x.bandwidth())
-    .attr("y", d => y(d.v[1])).attr("height", d => Math.max(0, y(d.v[0]) - y(d.v[1])))
-    .attr("rx", 2)
-    .on("mousemove", (ev, d) => {
-      const r = d.v.data;
-      const total = types.reduce((s, t) => s + (r[t] || 0), 0);
-      const lines = types.filter(t => r[t]).map(t =>
-        `<div><span style="color:${VTYPE[t].color}">■</span> ${VTYPE[t].label}&nbsp; $${r[t]}M</div>`).join("");
-      showTip(`<div class="tt-title">${r.year} · $${Math.round(total)}M disclosed</div>${lines}`, ev.clientX, ev.clientY);
-    })
-    .on("mouseleave", hideTip);
-  if (animate) clip.transition().duration(720).ease(d3.easeCubicOut)
-    .attr("y", M.top).attr("height", H - M.top - M.bottom);
-
-  const legendEl = document.getElementById("ecoBarLegend");
-  legendEl.innerHTML = types.map(t => {
-    const sum = rows.reduce((s, r) => s + (r[t] || 0), 0);
-    return `<div class="legend-item"><span class="swatch" style="background:${VTYPE[t].color}"></span>${VTYPE[t].label}<span class="pct">$${Math.round(sum)}M</span></div>`;
-  }).join("");
-}
-
-function drawEco(animate) {
-  const rows = BIO.prvByYear || [];
-  const types = ecoTypes();
-  let cum = 0;
-  const data = rows.map(r => { cum += types.reduce((s, t) => s + (r[t] || 0), 0); return { year: r.year, v: cum }; });
-
-  const W = eco.host.clientWidth, H = Math.max(360, eco.host.clientHeight);
-  const M = { top: 16, right: 18, bottom: 42, left: 62 };
-  eco.host.innerHTML = "";
-  const svg = d3.select(eco.host).append("svg").attr("width", W).attr("height", H);
-  const x = d3.scalePoint().domain(data.map(d => d.year)).range([M.left, W - M.right]);
-  const y = d3.scaleLinear().domain([0, (d3.max(data, d => d.v) || 1) * 1.06]).range([H - M.bottom, M.top]);
-
-  svg.append("g").selectAll("line").data(y.ticks(6)).join("line")
-    .attr("class", "gridline").attr("x1", M.left).attr("x2", W - M.right)
-    .attr("y1", d => y(d)).attr("y2", d => y(d));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - M.bottom})`)
-    .call(d3.axisBottom(x).tickFormat(d3.format("d")).tickSizeOuter(0));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(${M.left},0)`)
-    .call(d3.axisLeft(y).ticks(6).tickFormat(fmtM).tickSize(0).tickPadding(10))
-    .call(g => g.select(".domain").remove());
-
-  const area = d3.area().x(d => x(d.year)).y0(H - M.bottom).y1(d => y(d.v)).curve(d3.curveMonotoneX);
-  const areaFlat = d3.area().x(d => x(d.year)).y0(H - M.bottom).y1(H - M.bottom).curve(d3.curveMonotoneX);
-  const line = d3.line().x(d => x(d.year)).y(d => y(d.v)).curve(d3.curveMonotoneX);
-  const p = svg.append("path").datum(data).attr("fill", "#93dce6").attr("opacity", 0.55)
-    .attr("d", animate ? areaFlat : area);
-  if (animate) p.transition().duration(750).ease(d3.easeCubicOut).attr("d", area);
-  svg.append("path").datum(data).attr("fill", "none").attr("stroke", "#16213e")
-    .attr("stroke-width", 2).attr("d", line).attr("opacity", animate ? 0 : 1)
-    .transition().delay(animate ? 400 : 0).duration(400).attr("opacity", 1);
-
-  const last = data[data.length - 1];
-  eco.legendEl.innerHTML = `<div class="legend-item"><span class="swatch" style="background:#93dce6"></span>Cumulative<span class="pct">${fmtM(last ? last.v : 0)}</span></div>`;
-}
-
-/* ============================================================
-   PIPELINE BREADTH — real histogram (RareDiseaseArb pipeline)
-   ============================================================ */
-function drawWallets() {
-  const host = document.getElementById("walletChart");
-  const rows = BIO.breadthHist || [];
-  const W = host.clientWidth, H = Math.max(420, host.clientHeight);
-  const M = { top: 16, right: 14, bottom: 52, left: 56 };
-  host.innerHTML = "";
-  const svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
-  const x = d3.scaleBand().domain(rows.map(r => r.label)).range([M.left, W - M.right]).padding(0.24);
-  const y = d3.scaleLinear().domain([0, (d3.max(rows, r => r.n) || 1) * 1.1]).range([H - M.bottom, M.top]);
-
-  svg.append("g").selectAll("line").data(y.ticks(5)).join("line")
-    .attr("class", "gridline").attr("x1", M.left).attr("x2", W - M.right)
-    .attr("y1", d => y(d)).attr("y2", d => y(d));
-  svg.append("g").attr("class", "axis").attr("transform", `translate(${M.left},0)`)
-    .call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(10))
-    .call(g => g.select(".domain").remove());
-  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - M.bottom})`)
-    .call(d3.axisBottom(x).tickSizeOuter(0));
-  svg.append("text").attr("x", M.left).attr("y", H - 8)
-    .style("font-family", "var(--font-mono)").style("font-size", "11px").style("fill", "#7d786c")
-    .text("EEA countries where the candidate is authorised");
-
-  svg.append("g").selectAll("rect").data(rows).join("rect")
-    .attr("x", d => x(d.label)).attr("width", x.bandwidth())
-    .attr("y", H - M.bottom).attr("height", 0)
-    .attr("fill", "#16213e").attr("rx", 3)
-    .on("mousemove", (ev, d) => {
-      showTip(`<div class="tt-title">${d.label} countries</div>${d.n} candidate drugs`, ev.clientX, ev.clientY);
-      d3.select(ev.currentTarget).attr("fill", "#5b6ee1");
-    })
-    .on("mouseleave", ev => { hideTip(); d3.select(ev.currentTarget).attr("fill", "#16213e"); })
-    .transition().duration(600).delay((d, i) => i * 70).ease(d3.easeCubicOut)
-    .attr("y", d => y(d.n)).attr("height", d => H - M.bottom - y(d.n));
-}
-
-/* ============================================================
-   DISEASE AREAS — illustrative sunburst
-   ============================================================ */
-const CAT_TREE = {
-  name: "root",
-  children: [
-    { name: "Metabolic", color: "#3f4e5a", children: [
-      { name: "Lysosomal storage", v: 8 }, { name: "Urea cycle", v: 4 }, { name: "Amino-acid", v: 3 }, { name: "Mitochondrial", v: 3 }, { name: "Glycogen storage", v: 2 }] },
-    { name: "Neurology", color: "#a24df0", children: [
-      { name: "Epilepsy", v: 6 }, { name: "Leukodystrophy", v: 4 }, { name: "Neuromuscular", v: 4 }, { name: "Movement", v: 2 }] },
-    { name: "Oncology", color: "#0a7d3a", children: [
-      { name: "Solid tumours", v: 6 }, { name: "Neuroblastoma", v: 3 }, { name: "Glioma", v: 3 }, { name: "Sarcoma", v: 2 }] },
-    { name: "Haematology", color: "#4d8df6", children: [
-      { name: "Haemoglobinopathy", v: 4 }, { name: "Coagulation", v: 3 }, { name: "Marrow failure", v: 2 }] },
-    { name: "Ophthalmology", color: "#21c8dd", children: [
-      { name: "Retinal dystrophy", v: 3 }, { name: "Optic atrophy", v: 2 }] },
-    { name: "Dermatology", color: "#f0932a", children: [
-      { name: "Epidermolysis bullosa", v: 3 }, { name: "Ichthyosis", v: 1 }] },
-    { name: "Endocrine", color: "#9aa2ad", children: [
-      { name: "Growth", v: 2 }, { name: "Adrenal", v: 2 }, { name: "Thyroid", v: 1 }] },
-    { name: "Renal", color: "#ee3d8f", children: [
-      { name: "Cystinosis", v: 2 }, { name: "Nephropathy", v: 1 }] },
-    { name: "Immunology", color: "#d92d2d", children: [
-      { name: "Primary immunodef.", v: 2 }, { name: "Autoinflammatory", v: 1 }] },
-    { name: "Cardiology", color: "#f4632e", children: [
-      { name: "Cardiomyopathy", v: 2 }, { name: "Amyloidosis", v: 1 }] },
-    { name: "Pulmonology", color: "#23c063", children: [
-      { name: "Cystic fibrosis", v: 1 }, { name: "PAH", v: 1 }] },
-    { name: "Other rare", color: "#17223f", children: [
-      { name: "Progeria", v: 1 }, { name: "Menkes", v: 1 }] },
-  ],
-};
-
-function drawSunburst(year) {
-  year = year || +document.getElementById("catYear").value;
-  const host = document.getElementById("donutChart");
-  const W = host.clientWidth, H = Math.max(560, host.clientHeight);
-  const R = Math.min(W, H) / 2 - 12;
-  host.innerHTML = "";
-  const svg = d3.select(host).append("svg").attr("width", W).attr("height", H)
-    .append("g").attr("transform", `translate(${W / 2},${H / 2})`);
-
-  const jit = mulberry32(7100 + year);
-  const tree = { name: "root", children: CAT_TREE.children.map(c => ({
-    ...c, children: c.children.map(s => ({ ...s, v: s.v * (0.75 + jit() * 0.5) })) })) };
-  const root = d3.hierarchy(tree).sum(d => d.v);
-  d3.partition().size([2 * Math.PI, 1])(root);
-  const grand = root.value;
-
-  const r0 = R * 0.19, r1 = R * 0.63, r2 = R;
-  const arc = d3.arc().startAngle(d => d.x0).endAngle(d => d.x1).padAngle(0.004).padRadius(R)
-    .innerRadius(d => (d.depth === 1 ? r0 : r1)).outerRadius(d => (d.depth === 1 ? r1 : r2));
-  const arcPop = d3.arc().startAngle(d => d.x0).endAngle(d => d.x1).padAngle(0.004).padRadius(R)
-    .innerRadius(d => (d.depth === 1 ? r0 : r1)).outerRadius(d => (d.depth === 1 ? r1 + 5 : r2 + 7));
-  const fill = d => {
-    if (d.depth === 1) return d.data.color;
-    const idx = d.parent.children.indexOf(d);
-    return d3.color(d.parent.data.color).brighter(0.3 + idx * 0.28).formatHex();
+/* Largest type that fits; whole words first, then broken words, then cut short. */
+function fit(text, w, h, max) {
+  const cw = .605, lh = 1.16;
+  const lines = (f, wrap, words = text.split(/\s+/)) => {
+    const per = Math.floor(w / (f * cw));
+    if (per < 1) return Infinity;
+    let n = 1, used = 0;
+    for (const word of words) {
+      if (word.length > per && !wrap) return Infinity;
+      if (used && used + 1 + word.length <= per) { used += 1 + word.length; continue; }
+      if (used) n++;
+      n += Math.ceil(word.length / per) - 1;
+      used = word.length % per || per;
+    }
+    return n;
   };
-  const nodes = root.descendants().filter(d => d.depth > 0);
-  svg.selectAll("path").data(nodes).join("path")
-    .attr("fill", fill).attr("stroke", "#fff").attr("stroke-width", d => (d.depth === 1 ? 1.6 : 1))
-    .attr("d", arc).attr("opacity", 0).style("cursor", "pointer")
-    .on("mousemove", function (ev, d) {
-      d3.select(this).attr("d", arcPop(d));
-      const overall = (d.value / grand) * 100;
-      if (d.depth === 1) showTip(`<div class="tt-title">${d.data.name}</div>${overall.toFixed(1)}% of the illustrative set`, ev.clientX, ev.clientY);
-      else showTip(`<div class="tt-title">${d.data.name}</div>${overall.toFixed(1)}% overall · ${((d.value / d.parent.value) * 100).toFixed(0)}% of ${d.parent.data.name}`, ev.clientX, ev.clientY);
-    })
-    .on("mouseleave", function (ev, d) { d3.select(this).attr("d", arc(d)); hideTip(); })
-    .transition().duration(520).delay((d, i) => (d.depth === 1 ? d.parent.children.indexOf(d) * 40 : 260 + i * 6))
-    .attr("opacity", d => (d.depth === 1 ? 0.97 : 0.92));
-
-  const DARK_TEXT = new Set(["#21c8dd", "#f0932a", "#9aa2ad", "#23c063"]);
-  svg.selectAll("text.arc-label").data(nodes.filter(d => d.depth === 1 && d.x1 - d.x0 > 0.14)).join("text")
-    .attr("class", "arc-label")
-    .attr("transform", d => {
-      const mid = (d.x0 + d.x1) / 2, a = mid * 180 / Math.PI - 90, rr = (r0 + r1) / 2;
-      const flip = (a > 90 || a < -90) ? 180 : 0;
-      return `rotate(${a}) translate(${rr},0) rotate(${flip})`;
-    })
-    .attr("text-anchor", "middle").attr("dy", "0.34em")
-    .style("font-family", "var(--font-body)").style("font-weight", "600")
-    .style("font-size", d => (d.x1 - d.x0 > 0.55 ? 13.5 : 11) + "px")
-    .style("fill", d => (DARK_TEXT.has(d.data.color) ? "#16213e" : "#fff")).style("pointer-events", "none")
-    .each(function (d) {
-      const t = d3.select(this), words = d.data.name.split(" ");
-      if (words.length > 1) {
-        const half = Math.ceil(words.length / 2);
-        t.text(null);
-        t.append("tspan").attr("x", 0).attr("dy", "-0.22em").text(words.slice(0, half).join(" "));
-        t.append("tspan").attr("x", 0).attr("dy", "1.08em").text(words.slice(half).join(" "));
-      } else t.text(d.data.name);
-    });
-
-  document.getElementById("donutLegend").innerHTML = root.children.map(d => `
-    <div class="legend-item"><span class="swatch" style="background:${d.data.color}"></span>${d.data.name}</div>`).join("");
-}
-document.getElementById("catYear").addEventListener("change", ev => drawSunburst(+ev.target.value));
-
-/* ============================================================
-   MODALITIES — illustrative marimekko
-   ============================================================ */
-const MOSAIC_CATS = {
-  "Metabolic": "#3f4e5a", "Neurology": "#a24df0", "Oncology": "#0a7d3a",
-  "Haematology": "#4d8df6", "Ophthalmology": "#21c8dd", "Dermatology": "#f0932a",
-  "Immunology": "#d92d2d", "Other rare": "#17223f",
-};
-const TECH_MIX = [
-  ["Small molecule", 46, { "Metabolic": 22, "Neurology": 24, "Oncology": 20, "Ophthalmology": 8, "Dermatology": 8, "Immunology": 10, "Other rare": 8 }],
-  ["Enzyme replacement", 16, { "Metabolic": 70, "Haematology": 10, "Other rare": 20 }],
-  ["Gene therapy", 14, { "Ophthalmology": 26, "Haematology": 24, "Neurology": 26, "Metabolic": 14, "Other rare": 10 }],
-  ["Antisense / RNA", 9, { "Neurology": 40, "Metabolic": 30, "Haematology": 30 }],
-  ["Monoclonal antibody", 8, { "Oncology": 55, "Immunology": 30, "Haematology": 15 }],
-  ["Cell therapy", 4, { "Haematology": 50, "Dermatology": 30, "Oncology": 20 }],
-  ["Peptide", 3, { "Metabolic": 40, "Neurology": 30, "Other rare": 30 }],
-];
-const MOSAIC_ORDER = Object.keys(MOSAIC_CATS);
-
-function drawMosaic(year) {
-  year = year || +document.getElementById("techYear").value;
-  const host = document.getElementById("mosaicChart");
-  const W = host.clientWidth, H = Math.max(620, host.clientHeight);
-  host.innerHTML = "";
-  const svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
-  const jit = mulberry32(6200 + year);
-  let cols = TECH_MIX.map(([name, share, mix]) => ({
-    name, share: share * (0.85 + jit() * 0.3),
-    mix: MOSAIC_ORDER.filter(c => mix[c]).map(c => ({ cat: c, v: mix[c] * (0.85 + jit() * 0.3) })),
-  })).sort((a, b) => b.share - a.share);
-  const shareSum = d3.sum(cols, c => c.share);
-  cols.forEach(c => {
-    c.share = (c.share / shareSum) * 100;
-    const s = d3.sum(c.mix, m => m.v);
-    c.mix.forEach(m => (m.v = (m.v / s) * 100));
-  });
-
-  const GAP = 18, HEAD = 78, SEG_GAP = 5;
-  const usableW = W - GAP * (cols.length - 1), usableH = H - HEAD;
-  let cx = 0;
-  const colG = svg.selectAll("g.col").data(cols).join("g").attr("class", "col")
-    .attr("transform", d => { const t = `translate(${cx},0)`; d.w = (d.share / 100) * usableW; cx += d.w + GAP; return t; });
-  colG.append("text").attr("x", 0).attr("y", 26)
-    .style("font-family", "var(--font-kicker)").style("font-weight", "600").style("font-size", "21px").style("fill", "#16213e")
-    .text(d => d.name);
-  colG.append("text").attr("x", 0).attr("y", 50)
-    .style("font-family", "var(--font-body)").style("font-size", "15px").style("fill", "#4b5563")
-    .text(d => Math.round(d.share) + "%");
-  colG.each(function (col) {
-    const g = d3.select(this);
-    const segH = usableH - SEG_GAP * (col.mix.length - 1);
-    let sy = HEAD;
-    col.mix.forEach((m, i) => {
-      const h = (m.v / 100) * segH;
-      const seg = g.append("g").attr("transform", `translate(0,${sy})`);
-      seg.append("rect").attr("width", col.w).attr("height", Math.max(2, h)).attr("rx", 2)
-        .attr("fill", MOSAIC_CATS[m.cat]).attr("opacity", 0).style("cursor", "pointer")
-        .on("mousemove", ev => showTip(`<div class="tt-title">${col.name} · ${m.cat}</div>${Math.round(m.v)}% of ${col.name}`, ev.clientX, ev.clientY))
-        .on("mouseleave", hideTip)
-        .transition().duration(450).delay(i * 55).attr("opacity", 1);
-      if (h > 40 && col.w > 92) {
-        seg.append("text").attr("x", 10).attr("y", 21)
-          .style("font-family", "var(--font-body)").style("font-weight", "600").style("font-size", "13.5px").style("fill", "#fff").style("pointer-events", "none")
-          .text(m.cat.length * 7.6 > col.w - 20 ? m.cat.slice(0, Math.floor((col.w - 30) / 7.6)) + "…" : m.cat);
-        seg.append("text").attr("x", 10).attr("y", 39)
-          .style("font-family", "var(--font-body)").style("font-size", "12px").style("fill", "rgba(255,255,255,.85)").style("pointer-events", "none")
-          .text(Math.round(m.v) + "%");
-      }
-      sy += h + SEG_GAP;
-    });
-  });
-}
-document.getElementById("techYear").addEventListener("change", ev => drawMosaic(+ev.target.value));
-
-/* ============================================================
-   APPROVAL MAP — real country counts (RareDiseaseArb pipeline)
-   ============================================================ */
-let mapWorld = null;
-async function drawMap() {
-  const host = document.getElementById("mapChart");
-  const W = host.clientWidth, H = Math.max(560, host.clientHeight);
-  host.innerHTML = "";
-  const spots = (BIO.countries || []).filter(c => c.lon != null);
-  try {
-    if (!mapWorld) mapWorld = await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
-    const countries = topojson.feature(mapWorld, mapWorld.objects.countries).features.filter(f => f.id !== "010");
-    const svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
-
-    /* focus the projection on Europe (where almost all bubbles sit) */
-    const proj = d3.geoNaturalEarth1().center([12, 52]).scale(W * 1.05).translate([W / 2, H / 2 + 40]);
-    const path = d3.geoPath(proj);
-    svg.append("path").attr("d", path(d3.geoGraticule10())).attr("fill", "none").attr("stroke", "#e6e1d3").attr("stroke-width", 0.7);
-    svg.append("g").selectAll("path").data(countries).join("path")
-      .attr("d", path).attr("fill", "#c9ab87").attr("stroke", "#faf9f4").attr("stroke-width", 0.5);
-
-    const maxN = d3.max(spots, s => s.n) || 1;
-    const kR = (Math.min(W, 1200) / 1200) * 30;
-    spots.forEach(s => { const p = proj([s.lon, s.lat]); s.x = p ? p[0] : -99; s.y = p ? p[1] : -99; s.r = Math.max(5, kR * Math.sqrt(s.n / maxN)); });
-
-    const spot = svg.append("g").selectAll("g.spot").data(spots.filter(s => s.x > -50)).join("g")
-      .attr("class", "spot").attr("transform", d => `translate(${d.x},${d.y})`);
-    spot.append("circle").attr("fill", "#16213e").attr("fill-opacity", 0.82)
-      .attr("stroke", "#93dce6").attr("stroke-width", 1.2).attr("r", 0).style("cursor", "pointer")
-      .on("mousemove", (ev, d) => showTip(`<div class="tt-title">${d.name}</div>${d.n} candidate drugs authorised`, ev.clientX, ev.clientY))
-      .on("mouseleave", hideTip)
-      .transition().duration(620).delay((d, i) => i * 30).ease(d3.easeBackOut.overshoot(1.15))
-      .attr("r", d => d.r);
-
-    const lbl = spot.filter(d => d.r > 15).append("g").attr("pointer-events", "none").attr("opacity", 0);
-    lbl.append("text").attr("text-anchor", "middle").attr("dy", "0.34em")
-      .style("font-family", "var(--font-mono)").style("font-weight", "600").style("font-size", "11px").style("fill", "#fff")
-      .text(d => d.n);
-    lbl.transition().duration(400).delay((d, i) => 300 + i * 30).attr("opacity", 1);
-  } catch (e) {
-    const top = spots.slice(0, 6).map(s => `${s.name} ${s.n}`).join(", ");
-    host.innerHTML = `<p style="font-family:var(--font-mono);font-size:13px;color:#6b7280;padding:40px 0">Map unavailable offline — top: ${top}.</p>`;
+  for (const wrap of [false, true])
+    for (let f = max; f >= (wrap ? 8 : 9); f--) if (lines(f, wrap) * f * lh <= h) return { label: text, font: f };
+  for (let n = text.length - 1; n > 3; n--) {
+    const label = text.slice(0, n).trimEnd() + "…";
+    if (lines(8, true, label.split(/\s+/)) * 8 * lh <= h) return { label, font: 8 };
   }
+  return { label: "", font: 8 };
 }
 
-/* ============================================================
-   SCROLL REVEAL + LAZY DRAW
-   ============================================================ */
-const drawn = new Set();
-function drawFor(id) {
-  if (drawn.has(id)) return;
-  drawn.add(id);
-  if (id === "ecosystem") { drawEcoBars(true); drawEco(true); }
-  if (id === "wallets") drawWallets();
-  if (id === "categories") drawSunburst();
-  if (id === "technologies") drawMosaic();
-  if (id === "locations") drawMap();
+let lastPlace = "";
+function drawTree(node, animate) {
+  const stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight;
+  const list = layout(node, W - 1, H - 1);
+  const refocus = stage.contains(document.activeElement);
+  const place = st.set + st.path + st.metric + st.filter;
+  stage.classList.toggle("move", animate && !calm.matches && place !== lastPlace);
+  lastPlace = place;
+  cells = new Map(list.map(c => [c.id, c]));
+  d3.select(stage).selectAll(".bars,.map,.empty").remove();
+  d3.select(stage).selectAll("button.cell").data(list, c => c.id)
+    .join(enter => enter.append("button").attr("class", "cell new").call(b => b.append("span")),
+      keep => keep.classed("new", false))
+    .order()
+    .attr("data-id", c => c.id).attr("tabindex", -1)
+    .classed("group", c => c.group).classed("base", c => c.base).classed("others", c => !!c.d.others)
+    .classed("pending", c => !!c.d.item?.pending)
+    .attr("aria-disabled", c => c.base ? "true" : null)
+    .attr("aria-label", c => c.d.item ? `${c.d.item.name}, ${say(c.d.item)}` : c.d.others ? `${c.d.others} more in ${c.parent.label}, zoom in`
+      : `${c.d.label}, ${plural(c.d.n, S().noun)}, ${amount(c.d.value)}${c.base ? "" : ", zoom in"}`)
+    .style("--c", c => c.color || null)
+    .style("left", c => `${c.x}px`).style("top", c => `${c.y}px`)
+    .style("width", c => `${c.w}px`).style("height", c => `${c.h}px`)
+    .style("font-size", c => `${c.font}px`)
+    .each(function (c) { this.firstChild.textContent = c.label; this.firstChild.style.lineHeight = c.group ? `${HEAD - 1}px` : ""; });
+  const first = stage.querySelector(".cell:not(.base)");
+  if (first) { first.tabIndex = 0; if (refocus && !stage.contains(document.activeElement)) first.focus({ preventScroll: true }); }
 }
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); drawFor(e.target.id); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+/* "12 EEA countries", "no trials found", "$150M" */
+function say(item, metric = M()) {
+  const v = metric.of(item);
+  return !v && metric.none ? metric.none : metric.one ? plural(v, metric.one) : metric.fmt(v);
+}
 
-let sT = null;
-addEventListener("scroll", () => {
-  if (sT) return;
-  sT = setTimeout(() => {
-    sT = null;
-    document.querySelectorAll(".reveal:not(.in)").forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight * 0.9 && r.bottom > 0) { el.classList.add("in"); drawFor(el.id); io.unobserve(el); }
-    });
-  }, 150);
-}, { passive: true });
+/* ---------- bars ---------- */
+function drawBars(node) {
+  const stage = $("stage"), kids = node.kids.filter(k => k.value > 0).sort((a, b) => b.value - a.value);
+  const max = kids[0].value;
+  cells = new Map();
+  const seg = (k, whole, color) => {
+    const id = k.item ? k.item.id : `g:${k.path.join(".")}`;
+    if (!cells.has(id)) cells.set(id, { id, d: k, group: !k.item, parent: whole });
+    return `<button data-id="${esc(id)}" tabindex="-1" aria-label="${esc(k.item ? k.item.name : k.label)}" style="--c:${color};flex:${k.value} 1 0"></button>`;
+  };
+  stage.innerHTML = `<div class="bars">${kids.map(k => {
+    const id = k.item ? k.item.id : `g:${k.path.join(".")}`, color = k.color || COLORS[k.item.path[0]];
+    cells.set(id, { id, d: k, group: !k.item, parent: node });
+    const parts = k.item ? [k] : k.kids.filter(x => x.value > 0).sort((a, b) => b.value - a.value);
+    return `<div class="bar"><button data-id="${esc(id)}">${esc(k.item ? k.item.name : k.label)}</button>
+      <div class="track"><div class="fill" style="width:calc((100% - 80px) * ${k.value / max})">${parts.map(x => seg(x, k.item ? node : k, color)).join("")}</div><b>${M().fmt(k.value)}</b></div></div>`;
+  }).join("")}</div>`;
+}
 
-buildTabs();
+/* ---------- map ---------- */
+let world = null;
+async function drawMap(items) {
+  const stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight, token = stage.token = {};
+  try { world ||= await d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"); } catch { /* bubbles still work */ }
+  if (stage.token !== token || st.view !== "map") return;
+  const tally = d3.rollup(items.flatMap(i => i.d.countries), v => v.length, c => c);
+  const spots = BIO.countries.filter(c => tally.get(c.name)).map(c => ({ ...c, n: tally.get(c.name) })).sort((a, b) => b.n - a.n);
+  const europe = { type: "MultiPoint", coordinates: [[-20, 65], [33, 35], [26, 68], [-9, 37], [14, 35]] };
+  const proj = d3.geoConicConformal().rotate([-12, 0]).center([0, 52]).parallels([40, 64]).fitExtent([[24, 24], [W - 24, H - 24]], europe);
+  const r = d3.scaleSqrt([0, d3.max(BIO.countries, c => c.n)], [0, Math.min(W, H) / 19]);
+  cells = new Map();
+  stage.innerHTML = `<div class="map"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Approvals by country"></svg></div>`;
+  const svg = d3.select(stage).select("svg"), path = d3.geoPath(proj.clipExtent([[-5, -5], [W + 5, H + 5]]));
+  if (world) svg.append("g").selectAll("path").data(topojson.feature(world, world.objects.countries).features).join("path").attr("class", "land").attr("d", path);
+  // countries off this part of the world sit along the bottom edge
+  let off = 0;
+  for (const s of spots) {
+    [s.x, s.y] = proj([s.lon, s.lat]) || [NaN, NaN];
+    if (!(s.x > 0 && s.x < W && s.y > 0 && s.y < H)) { s.x = 50 + off++ * 90; s.y = H - 46; s.away = true; }
+  }
+  // nudge crowded bubbles apart, each as near its country as it can sit
+  for (const s of spots) { s.r = Math.max(4, r(s.n)); s.x0 = s.x; s.y0 = s.y; if (s.away) { s.fx = s.x; s.fy = s.y; } }
+  d3.forceSimulation(spots).force("x", d3.forceX(s => s.x0).strength(.3)).force("y", d3.forceY(s => s.y0).strength(.3))
+    .force("apart", d3.forceCollide(s => s.r + 1).iterations(4)).stop().tick(160);
+  const g = svg.append("g").selectAll("g").data(spots).join("g").attr("transform", s => `translate(${s.x},${s.y})`)
+    .attr("tabindex", 0).attr("role", "button").attr("data-id", s => `c:${s.name}`)
+    .attr("aria-label", s => `${s.name}, ${plural(s.n, S().noun)}`);
+  g.append("circle").attr("r", s => s.r);
+  g.filter(s => r(s.n) > 9 || s.away).append("text").attr("dy", ".35em").text(s => s.away && r(s.n) < 10 ? "" : s.n);
+  g.filter(s => s.away).append("text").attr("dy", s => s.r + 15).text(s => s.name);
+  spots.forEach(s => cells.set(`c:${s.name}`, { id: `c:${s.name}`, country: s, total: items.length }));
+}
 
-let rT = null;
-addEventListener("resize", () => {
-  clearTimeout(rT);
-  rT = setTimeout(() => {
-    if (drawn.has("ecosystem")) { drawEcoBars(false); drawEco(false); }
-    if (drawn.has("wallets")) drawWallets();
-    if (drawn.has("categories")) drawSunburst();
-    if (drawn.has("technologies")) drawMosaic();
-    if (drawn.has("locations")) drawMap();
-  }, 250);
+/* ---------- list ---------- */
+const flags = c => [c.orphan && "orphan", c.orpha?.rarity === "rare" && "rare disease", c.orpha?.onset === "pediatric" && "pediatric onset",
+  c.eu_orphan && "EU orphan designation", c.crl && "US filed & refused", c.sources?.length > 1 && "multi-regulator",
+  c.fs === "previously_authorised" && "licence pulled"].filter(Boolean);
+const disease = c => c.orpha?.disease || c.area || c.disease || (c.ind || "").replace(/\.$/, "") || "";
+const cut = (s, n) => s.length > n ? s.slice(0, n).trimEnd() + "…" : s;
+const COLS = {
+  drugs: [["Drug", i => i.name], ["Therapeutic area", i => GROUPS[i.path.at(-1)]], ["Disease", i => disease(i.d)],
+    ["EEA countries", i => i.d.nc || 0, 1], ["Trials", i => i.d.trials ?? null, 1], ["Rare/ped. papers", i => i.d.pubmed ?? null, 1], ["Flags", i => flags(i.d).join(", ")]],
+  vouchers: [["Drug", i => i.name], ["Type", i => GROUPS[i.path[0]]], ["Disease", i => i.d.disease], ["Year", i => i.d.year, 1],
+    ["Value ($M)", i => i.d.price, 1], ["Status", i => i.pending ? "signed, not closed" : "closed"]],
+};
+function sorted(items) {
+  const cols = COLS[st.set], [n, dir] = st.sort ? st.sort.split(":").map(Number) : [st.set === "drugs" ? 3 : 3, -1];
+  const [, of] = cols[n], miss = v => v == null || v === "";
+  return [...items].sort((a, b) => {
+    const x = of(a), y = of(b);
+    if (miss(x) || miss(y)) return miss(x) - miss(y) || a.name.localeCompare(b.name);
+    return dir * (typeof x === "number" ? x - y : x.localeCompare(y)) || a.name.localeCompare(b.name);
+  });
+}
+function drawList(items) {
+  const cols = COLS[st.set], [n, dir] = st.sort ? st.sort.split(":").map(Number) : [3, -1];
+  $("listHead").innerHTML = `<tr>${cols.map(([label, , right], k) => `<th class="${right ? "n" : ""}" aria-sort="${k !== n ? "none" : dir > 0 ? "ascending" : "descending"}"><button data-sort="${k}">${label}</button>${k === n ? (dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>`;
+  $("listRows").innerHTML = sorted(items).map(i => `<tr data-id="${esc(i.id)}" tabindex="0">${cols.map(([, of, right]) =>
+    `<td class="${right ? "n" : ""}">${esc(right ? (of(i) == null ? "—" : of(i).toLocaleString("en-US", { useGrouping: st.set === "drugs" })) : cut(of(i) || "—", 90))}</td>`).join("")}</tr>`).join("");
+}
+$("listHead").addEventListener("click", e => {
+  const k = e.target.dataset.sort; if (k == null) return;
+  const [n, dir] = (st.sort || "3:-1").split(":").map(Number);
+  set({ sort: `${k}:${+k === n ? -dir : COLS[st.set][k][2] ? -1 : 1}` }, "none");
+  $("listHead").querySelector(`[data-sort="${k}"]`).focus();
 });
+
+/* ---------- toolbar, breadcrumb, note ---------- */
+function drawTools() {
+  const seg = (host, rows, now) => {
+    const html = rows.map(([k, label, icon]) => `<button data-k="${k}" aria-pressed="${k === now}">${icon ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon}"/></svg>` : ""}${esc(label)}</button>`).join("");
+    const keep = host.contains(document.activeElement);
+    host.innerHTML = html;
+    if (keep) host.querySelector('[aria-pressed="true"]')?.focus();
+  };
+  seg($("sets"), Object.entries(SETS).map(([k, s]) => [k, s.tab]), st.set);
+  seg($("metrics"), Object.entries(S().metrics).map(([k, m]) => [k, m.tab]), st.metric);
+  seg($("filters"), Object.entries(S().filters).map(([k, f]) => [k, f.tab]), st.filter);
+  seg($("views"), S().views.map(k => [k, ...VIEWS[k]]), st.view);
+  $("title").innerHTML = `${S().title} <u>${esc(M().title)}</u>`;
+}
+const choose = (id, change) => $(id).addEventListener("click", e => { const k = e.target.closest("button")?.dataset.k; if (k) change(k); });
+choose("sets", k => { $("search").value = ""; set({ ...fresh(k), view: SETS[k].views.includes(st.view) ? st.view : "tree" }); });
+choose("metrics", metric => set({ metric }));
+choose("filters", filter => set({ filter }));
+choose("views", view => set({ view }));
+
+function drawLine(items, node) {
+  const crumbs = [[S().root, []], ...st.path.map((k, n) => [GROUPS[k], st.path.slice(0, n + 1)])];
+  const chip = st.country ? `<button class="chip" id="uncountry" aria-label="Clear country">Approved in ${esc(st.country)} ✕</button>` : "";
+  const shown = `${plural(items.length, S().noun)}${st.set === "drugs" ? " approved abroad, never in the US" : ", from filings and seller disclosures"}`;
+  $("crumbs").innerHTML = (st.path.length
+    ? crumbs.map(([label, p], n) => n < crumbs.length - 1 ? `<button data-path="${p.join(".")}">${esc(label)}</button><span class="sep">›</span>` : `<span aria-current="true">${esc(label)}</span>`).join("")
+    : esc(shown)) + chip;
+  const notes = [];
+  if (st.view === "tree" || st.view === "bar") {
+    const zero = items.filter(i => !M().of(i)).length;
+    if (zero) notes.push(`${plural(zero, S().noun)} not drawn: ${M().none}`);
+    const top = d3.greatest(items, i => M().of(i));
+    if (top && node && items.length > 9 && M().of(top) > .3 * node.value) notes.push(`${top.name} alone is ${pct(M().of(top) / node.value)}`);
+  }
+  if (st.view === "map") notes.push("Pick a country to see its drugs");
+  $("note").textContent = notes.join(". ");
+}
+$("crumbs").addEventListener("click", e => {
+  if (e.target.id === "uncountry") return set({ country: "" });
+  const p = e.target.dataset.path; if (p != null) set({ path: p ? p.split(".") : [] });
+});
+
+/* ---------- range brush ---------- */
+function drawRange(items) {
+  const r = S().range, bins = d3.range(r.min, r.max + 1), w = 100 / bins.length;
+  const sums = new Map(bins.map(b => [b, Object.fromEntries(r.stack.map(([k]) => [k, 0]))]));
+  for (const i of items) if (sums.has(i.bin)) sums.get(i.bin)[r.group(i)] += r.of(i);
+  const total = b => d3.sum(Object.values(sums.get(b))), max = d3.max(bins, total) || 1;
+  $("rangeName").textContent = r.name;
+  $("presets").innerHTML = r.presets.map(([label, a, b], n) => {
+    const lo = clamp(a, r.min, r.max), hi = clamp(b, r.min, r.max);
+    return `<button data-n="${n}" aria-pressed="${lo === st.lo && hi === st.hi}">${label}</button>`;
+  }).join("");
+  $("legend").innerHTML = r.stack.length > 1 ? r.stack.map(([k, c]) => `<span><i style="--c:${c}"></i>${GROUPS[k]}</span>`).join("") : "Bar height: number of drugs";
+  $("brush").innerHTML = bins.map((b, n) => `<div class="bin ${b < st.lo || b > st.hi ? "off" : ""} ${bins.length > 15 && b % 5 ? "thin" : ""}" style="left:${n * w}%;width:${w}%" title="${r.say(b, b)}: ${r.tip(total(b))}">
+      <div class="stack" style="height:${total(b) / max * 100}%">${r.stack.map(([k, c]) => `<i style="--c:${c};flex:${sums.get(b)[k]} 0 0"></i>`).join("")}</div><small>${b}</small></div>`).join("")
+    + `<div class="sel ${(st.lo + st.hi) / 2 < (r.min + r.max) / 2 && st.hi < r.min + bins.length / 4 ? "low" : ""}" style="left:${(st.lo - r.min) * w}%;width:${(st.hi - st.lo + 1) * w}%"><output>${r.say(st.lo, st.hi)}</output></div>`
+    + [["lo", st.lo - r.min], ["hi", st.hi - r.min + 1]].map(([k, n]) => `<div class="handle" data-h="${k}" role="slider" tabindex="0" aria-label="${k === "lo" ? "Lowest" : "Highest"} ${r.name}" aria-valuemin="${r.min}" aria-valuemax="${r.max}" aria-valuenow="${st[k]}" style="left:${n * w}%"></div>`).join("");
+}
+$("presets").addEventListener("click", e => {
+  const n = e.target.dataset.n; if (n == null) return;
+  const r = S().range, [, a, b] = r.presets[n];
+  set({ lo: clamp(a, r.min, r.max), hi: clamp(b, r.min, r.max) });
+  $("presets").children[n].focus();
+});
+{
+  const brush = $("brush");
+  let drag = null, frame = 0;
+  const bin = e => { const b = brush.getBoundingClientRect(), r = S().range; return clamp(r.min + Math.floor((e.clientX - b.left) / b.width * (r.max - r.min + 1)), r.min, r.max); };
+  brush.addEventListener("pointerdown", e => {
+    if (e.button) return;
+    const h = e.target.dataset.h;
+    drag = { from: h === "lo" ? st.hi : h === "hi" ? st.lo : bin(e), moved: !h };
+    brush.setPointerCapture(e.pointerId);
+    if (!h) move(e);
+  });
+  const move = e => {
+    if (!drag) return;
+    const b = bin(e), lo = Math.min(drag.from, b), hi = Math.max(drag.from, b);
+    if (lo === st.lo && hi === st.hi) return;
+    st = { ...st, lo, hi };
+    cancelAnimationFrame(frame); frame = requestAnimationFrame(() => draw(false));
+  };
+  brush.addEventListener("pointermove", move);
+  const end = () => { if (drag) { drag = null; cancelAnimationFrame(frame); set({}, "push"); } };
+  brush.addEventListener("pointerup", end);
+  brush.addEventListener("pointercancel", end);
+  brush.addEventListener("keydown", e => {
+    const h = e.target.dataset.h, step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key], r = S().range;
+    if (!h || !step) return;
+    e.preventDefault();
+    set(h === "lo" ? { lo: clamp(st.lo + step, r.min, st.hi) } : { hi: clamp(st.hi + step, st.lo, r.max) }, "replace");
+    brush.querySelector(`[data-h="${h}"]`).focus();
+  });
+}
+
+/* ---------- hover card ---------- */
+const tip = $("tip");
+function tipHTML(c) {
+  if (c.country) return `<strong>${esc(c.country.name)}</strong><em>${num(c.country.n)}<small>${S().noun[+(c.country.n !== 1)]}</small></em><div><span>${pct(c.country.n / c.total)}</span><span>of this selection</span></div>`;
+  const d = c.d, m = M(), item = d.item;
+  const big = m.fmt(d.value), unit = item && m.one ? m.one[+(d.value !== 1)] : m.unit;
+  const name = item ? item.name : d.others ? (d.all ? c.parent.label : `${d.others} others`) : d.label;
+  const rows = [[pct(d.value / shown.value), "of Total"]];
+  // every enclosing group, from the outside in
+  const up = item ? item.path : d.others ? d.path : d.path.slice(0, -1);
+  up.forEach((_, n) => { const g = at(whole, up.slice(0, n + 1)); if (g?.value && g.value !== shown.value) rows.push([pct(d.value / g.value), `of ${g.label}`]); });
+  if (d.kids) rows.push([num(d.n), S().noun[+(d.n !== 1)]]);
+  const more = !item ? "" : st.set === "drugs" ? [cut(disease(item.d), 110), flags(item.d).join(", ")].filter(Boolean).map(esc).join("<br>")
+    : [item.d.disease, `${item.d.year}, ${item.pending ? "signed, not closed" : "closed"}`].filter(Boolean).map(esc).join("<br>");
+  return `<strong>${esc(name)}</strong><em>${big}${unit ? `<small>${unit}</small>` : ""}</em>${rows.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}${more ? `<p>${more}</p>` : ""}`;
+}
+let tipFor = null;
+function showTip(c, x, y) {
+  if (tipFor !== c) { tip.innerHTML = tipHTML(c); tipFor = c; }
+  tip.classList.add("show");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  const left = x + 18 + w > innerWidth - 8 ? x - w - 18 : x + 18, top = y + 18 + h > innerHeight - 8 ? y - h - 14 : y + 18;
+  tip.style.transform = `translate(${Math.max(8, left)}px, ${Math.max(8, top)}px)`;
+}
+function hideTip() { tip.classList.remove("show"); tipFor = null; }
+const cellOf = el => cells.get(el.closest?.("[data-id]")?.dataset.id);
+$("stage").addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  const c = cellOf(e.target);
+  c && !c.base ? showTip(c, e.clientX, e.clientY) : hideTip();
+});
+$("stage").addEventListener("pointerleave", hideTip);
+$("stage").addEventListener("focusin", e => {
+  const c = cellOf(e.target); if (!c || !e.target.matches(":focus-visible")) return;
+  const b = e.target.getBoundingClientRect(); showTip(c, b.left + b.width / 2, b.top + b.height / 2);
+});
+$("stage").addEventListener("focusout", hideTip);
+
+/* ---------- picking ---------- */
+function pick(c) {
+  if (!c || c.base) return;
+  hideTip();
+  if (c.country) set({ country: c.country.name, view: "tree" });
+  else if (c.d.item) set({ open: c.d.item.id });
+  else set({ path: c.d.path });
+}
+$("stage").addEventListener("click", e => { if (e.target.id === "clear") return reset(); pick(cellOf(e.target)); });
+$("stage").addEventListener("keydown", e => {
+  if (e.target.closest("[role=button]") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return pick(cellOf(e.target)); }
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = cellOf(e.target);
+  if (!dir || !from || !e.target.classList.contains("cell")) return;
+  e.preventDefault();
+  // nearest box that way, by the middle of each one's top edge
+  const mid = c => [c.x + c.w / 2, c.y + 8], [x, y] = mid(from);
+  const next = d3.least([...cells.values()].filter(c => c !== from && !c.base), c => {
+    const [a, b] = mid(c), along = (a - x) * dir[0] + (b - y) * dir[1], across = Math.abs(dir[0] ? b - y : a - x);
+    return along > 2 ? along + across * 3 : Infinity;
+  });
+  const el = next && $("stage").querySelector(`[data-id="${CSS.escape(next.id)}"]`);
+  if (el) { e.target.tabIndex = -1; el.tabIndex = 0; el.focus(); }
+});
+const rowPick = e => { const id = e.target.closest("tr")?.dataset.id; if (id) set({ open: id }); };
+$("listRows").addEventListener("click", rowPick);
+$("listRows").addEventListener("keydown", e => { if (e.key === "Enter") rowPick(e); });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.querySelector(".menu[open]")) return document.querySelector(".menu").removeAttribute("open");
+  if (st.open) return set({ open: "" });
+  if (st.path.length && !e.target.closest?.("input")) set({ path: st.path.slice(0, -1) });
+});
+document.addEventListener("click", e => { const m = document.querySelector(".menu[open]"); if (m && !e.target.closest(".menu > summary")) m.removeAttribute("open"); });
+
+function reset() { $("search").value = ""; set({ ...fresh(st.set), view: st.view }); }
+
+/* ---------- detail panel ---------- */
+const STATUS = { PASS: "Pass", FAIL: "Fail", HUMAN: "Review", UNKNOWN: "Unknown" };
+let opener = null;
+function drawPanel() {
+  const panel = $("panel"), item = S().items.find(i => i.id === st.open), was = panel.dataset.id || "";
+  if ((item?.id || "") === was) return;
+  panel.dataset.id = item?.id || "";
+  panel.classList.toggle("open", !!item);
+  panel.inert = !item;
+  if (!item) { if (opener?.isConnected) opener.focus({ preventScroll: true }); opener = null; return; }
+  if (!was) opener = document.activeElement;
+  panel.innerHTML = `<button class="close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>${st.set === "drugs" ? drugHTML(item) : dealHTML(item)}`;
+  panel.scrollTop = 0;
+  panel.querySelector(".close").focus({ preventScroll: true });
+}
+$("panel").addEventListener("click", e => { if (e.target.closest(".close")) set({ open: "" }); });
+
+const facts = rows => rows.filter(([, v]) => v).map(([k, v]) => `<div class="fact"><span>${k}</span><div>${esc(v)}</div></div>`).join("");
+function drugHTML(item) {
+  const c = item.d, q = encodeURIComponent(c.name), tags = flags(c), crl = c.crl;
+  const say = s => s.charAt(0).toUpperCase() + s.slice(1);
+  return `<h2 id="panelName">${esc(c.name)}</h2><p class="where">${esc(item.path.map(k => GROUPS[k]).join(" › "))}</p>
+    ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    <h3>§529 screen${c.elig ? `: ${esc(c.elig.verdict.replace(/_/g, " ").toLowerCase())}` : ""}</h3>
+    ${(c.elig?.criteria || []).map(r => `<div class="crit"><span class="${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><div>${esc(say(r.key.replace(/_/g, " ").replace(/\bus\b/, "US")))}<p>${esc(r.note)} <cite>${esc(r.citation)}</cite></p></div></div>`).join("") || "<p>No assessment.</p>"}
+    <h3>Facts and signals</h3>
+    ${facts([
+      ["Disease", disease(c)],
+      ["Indication", c.ind],
+      ["Approved by", c.sources.map(s => s.replace("EU national (Art57)", "EEA national").replace(" (Art57)", "")).join(", ")],
+      ["EEA countries", c.nc ? `${c.nc}: ${c.countries.join(", ")}` : "none listed"],
+      ["Standing", (c.fs || "").replace(/_/g, " ")],
+      ["Orphanet", c.orpha ? c.orpha.rarity + (c.orpha.prev ? `, about ${num(c.orpha.prev)} people in the US` : "") : "no match"],
+      ["EU orphan", c.eu_orphan && `${c.eu_orphan.status}: ${c.eu_orphan.use}`],
+      ["US filing", crl ? [crl.kind, crl.application, crl.date].filter(Boolean).join(", ") : "no refusal found (letters since 2024; older ones added by hand)"],
+      ["Studied for", c.chembl.join("; ")],
+      ["ATC codes", c.codes.join(", ")],
+      ["Research", `${c.pubmed == null ? "unknown" : num(c.pubmed)} papers in a rare or pediatric context, ${c.trials == null ? "unknown" : num(c.trials)} trials`],
+      ["Notes", c.flags.join(" ")],
+    ])}
+    <h3>Look it up</h3><div class="links">${[["ChEMBL", `https://www.ebi.ac.uk/chembl/g/#search_results/all/query=${q}`], ["Orphanet", `https://www.orpha.net/en/disease/search?query=${q}`],
+      ["PubMed", `https://pubmed.ncbi.nlm.nih.gov/?term=${q}`], ["ClinicalTrials.gov", `https://clinicaltrials.gov/search?intr=${q}`]].map(([t, u]) => `<a target="_blank" rel="noopener" href="${u}">${t}</a>`).join("")}</div>
+    <p class="fine">A screening record, not a clearance. Anything marked Review or Unknown still needs a person and, in the end, the FDA.</p>`;
+}
+function dealHTML(item) {
+  const p = item.d;
+  return `<h2 id="panelName">${esc(item.name)}</h2><p class="where">${esc(GROUPS[p.type])} voucher</p>
+    <h3>Deal</h3>${facts([["Disclosed value", usd(p.price)], ["Year", p.year], ["Status", item.pending ? "signed, not closed" : "closed"], ["Voucher earned for", p.disease]])}
+    <p class="fine">From filings and seller disclosures, kept by hand and incomplete. Reviewed through ${esc(BIO.market_as_of)}.</p>`;
+}
+
+/* ---------- search, share, download ---------- */
+let typing;
+$("search").value = st.q;
+$("search").addEventListener("input", e => { clearTimeout(typing); typing = setTimeout(() => set({ q: e.target.value }, "replace"), 110); });
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 2200); }
+$("share").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
+  catch { toast("Couldn’t copy. The address bar has the link."); }
+});
+$("download").addEventListener("click", () => {
+  const items = sorted(current()), cell = v => { v = String(v ?? ""); if (/^[=+@-]/.test(v)) v = `'${v}`; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const csv = [COLS[st.set].map(c => c[0]), ...items.map(i => COLS[st.set].map(c => c[1](i)))].map(r => r.map(cell).join(",")).join("\n");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `raredisease-${st.set}.csv` });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`${plural(items.length, S().noun)} downloaded`);
+});
+
+/* ---------- draw ---------- */
+const current = () => matching().filter(i => inRange(i) && inPath(i));
+let whole, shown;                                    // the filtered tree, and the group zoomed into
+function draw(animate) {
+  hideTip();
+  const base = matching(), items = base.filter(inRange);
+  whole = build(items);
+  const node = at(whole, st.path), here = items.filter(inPath);
+  shown = whole;
+  document.body.className = `v-${st.view}`;
+  drawTools(); drawLine(here, node); drawRange(base);
+  const stage = $("stage");
+  if (st.view === "list") drawList(here);
+  else if (!node?.value && st.view !== "map" || !here.length) {
+    cells = new Map();
+    stage.innerHTML = `<div class="empty"><b>Nothing to draw here</b><span>${here.length ? `${plural(here.length, S().noun)}, but ${M().none}` : "No match for this search and filters"}</span><button id="clear">Clear filters</button></div>`;
+  } else if (st.view === "map") drawMap(here);
+  else if (st.view === "bar") drawBars(node);
+  else drawTree(node, animate);
+  drawPanel();
+}
+$("fresh").textContent = `Drug data built ${BIO.generated}. Voucher deals reviewed through ${BIO.market_as_of}.`;
+draw(false);
+let size = "";
+new ResizeObserver(([e]) => {
+  const now = `${Math.round(e.contentRect.width)}x${Math.round(e.contentRect.height)}`;
+  if (size && now !== size && st.view !== "list") draw(false);
+  size = now;
+}).observe($("stage"));

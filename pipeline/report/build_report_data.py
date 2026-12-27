@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
 """
-Build the data payload for the "State of Bio 2026" almanac (pipeline/report/).
+Build the data payload for the RareDiseaseArb explorer (pipeline/report/).
 
 Reads the pipeline's own summary.json and a compact, manually maintained PRV
 transaction table (filings and seller disclosures; see sources/18-prv-transaction-market.md) and writes
-data.js — a single `window.BIO = {...}` object the report's charts consume.
+data.js — a single `window.BIO = {...}` object the page draws from.
 
-The almanac reuses the visual design of a crypto data-almanac ("State of
-Onchain"); the charts that CAN be driven by real pipeline output are (ticker,
-voucher-market bars, candidate reach, approval map), and are labelled with a
-real source. The remaining charts (stacked series, sunburst, marimekko) are
-illustrative and labelled as such.
+Everything on the page is real: drugs come from the pipeline, their therapeutic
+area from atc.json (pipeline/atc.py), and voucher prices from the table below.
 
 Run:  python3 pipeline/report/build_report_data.py
 """
-import json, os, datetime
+import json, os, re, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUMMARY = os.path.join(HERE, "..", "data", "out", "summary.json")
+ATC = os.path.join(HERE, "..", "data", "out", "atc.json")
 OUT = os.path.join(HERE, "data.js")
 
 # Approx lon/lat centroids for the regulators/countries Article 57 + the other
@@ -84,9 +82,37 @@ PRV_DEALS = [
 ]
 
 
+# Short names for the 14 WHO ATC main groups (the official ones are paragraphs).
+ATC_MAIN = {
+    "A": "Digestive & metabolic", "B": "Blood", "C": "Cardiovascular", "D": "Skin",
+    "G": "Genitourinary & sex hormones", "H": "Hormones", "J": "Anti-infectives",
+    "L": "Cancer & immune", "M": "Musculoskeletal", "N": "Nervous system",
+    "P": "Antiparasitic", "R": "Respiratory", "S": "Eyes & ears", "V": "Various",
+}
+# Tie-break for drugs with codes in several main groups: systemic use before topical.
+ATC_ORDER = "LJHNBCMRPGASDV"
+
+
+def home_code(codes):
+    """The one ATC code that decides which box a drug sits in: the main group
+    most of its codes share, then ATC_ORDER."""
+    if not codes:
+        return ""
+    mains = [c[0] for c in codes]
+    main = min(set(mains), key=lambda m: (-mains.count(m), ATC_ORDER.index(m)))
+    return next(c for c in codes if c[0] == main)
+
+
+def subgroup_label(name):
+    """'ANTIOBESITY PREPARATIONS, EXCL. DIET PRODUCTS' -> 'Antiobesity preparations'"""
+    name = re.split(r", (?:EXCL|INCL)\.", name)[0]
+    return name[:1] + name[1:].lower()
+
+
 def main():
     d = json.load(open(SUMMARY))
     cands = d["candidates"]
+    atc = json.load(open(ATC))
     f = d["funnel"]
 
     # --- per-country candidate counts (real, Article 57 + Canada/Swiss) --------
@@ -101,24 +127,6 @@ def main():
             continue
         countries.append({"name": name.replace(" (Northern Ireland)", " (NI)"),
                           "n": n, "lon": lon, "lat": lat})
-
-    # --- EEA breadth histogram (real) → bars ----------------------------------
-    buckets = [("1", 1, 1), ("2–4", 2, 4), ("5–9", 5, 9), ("10–14", 10, 14),
-               ("15–19", 15, 19), ("20–24", 20, 24), ("25–30", 25, 30)]
-    hist = []
-    for label, lo, hi in buckets:
-        n = sum(1 for c in cands if lo <= (c.get("n_countries", 0) or 0) <= hi)
-        hist.append({"label": label, "n": n})
-
-    # --- PRV market by year (real) → bars, stacked by voucher type ------------
-    years = sorted({y for y, *_ in PRV_DEALS})
-    types = ["RPD", "TD", "MCM"]
-    prv_by_year = []
-    for y in years:
-        row = {"year": y}
-        for t in types:
-            row[t] = round(sum(p for yy, p, tt, *_ in PRV_DEALS if yy == y and tt == t), 1)
-        prv_by_year.append(row)
 
     # The table is in announcement order; use the latest six RPD deals.
     recent = [d for d in reversed(PRV_DEALS) if d[2] == "RPD"][:6]
@@ -138,13 +146,17 @@ def main():
         # one clean disease line, best available source
         disease = ((o or {}).get("name") or c.get("area") or c.get("disease_terms")
                    or c.get("indication") or "")
+        codes = atc["drugs"].get(c.get("unii"), {}).get("codes", [])
+        code = home_code(codes)
         return {
             "name": c["name"].title(), "moiety": c.get("moiety", ""),
             "sources": c.get("sources", []), "nc": c.get("n_countries", 0),
             "orphan": c.get("orphan", False), "fs": c.get("foreign_status", ""),
             "area": c.get("area", ""), "ind": c.get("indication", ""),
             "disease": disease, "chembl": chembl,
-            "atc": c.get("atc", ""), "pubmed": c.get("pubmed"), "trials": c.get("trials"),
+            "atc": code, "codes": codes, "cat": code[:1], "sub": code[:3],
+            "countries": [k.replace(" (Northern Ireland)", " (NI)") for k in c.get("countries") or []],
+            "pubmed": c.get("pubmed"), "trials": c.get("trials"),
             "flags": c.get("flags", []),
             "orpha": ({"disease": o["name"], "rarity": o["rarity"],
                        "onset": o["onset"], "prev": o.get("us_prevalence_est")} if o else None),
@@ -160,6 +172,8 @@ def main():
         "snapshot": d.get("snapshot", ""),
         "market_as_of": "2026-11-19",
         "candidates": shortlist,
+        "groups": {**ATC_MAIN, **{k: subgroup_label(v) for k, v in atc["levels"].items()
+                                  if len(k) == 3}},
         "headline": {
             "candidates": d["counts"]["named"],
             "orphan": d["counts"]["orphan"],
@@ -174,20 +188,10 @@ def main():
             "deals": len(PRV_DEALS),
             "peak": max(p for _, p, *_ in PRV_DEALS),
         },
-        "funnel": [
-            {"label": "Foreign approval records", "n": f["foreign_rows"]},
-            {"label": "Resolved to a UNII", "n": f["resolved"]},
-            {"label": "Not in the US record", "n": f["resolved"] - f["in_us"]},
-            {"label": "Small molecule, named", "n": f["named_drug"] + f.get("no_authorisation_in_loaded_registers", 0)},
-            {"label": "Approved abroad, never US", "n": f["named_drug"]},
-        ],
         "countries": countries,
-        "breadthHist": hist,
         "prvDeals": [{"year": y, "price": p, "type": t, "drug": dr, "disease": dz,
                       "status": (st[0] if st else "closed")}
                      for y, p, t, dr, dz, *st in PRV_DEALS],
-        "prvByYear": prv_by_year,
-        "prvTypes": types,
     }
 
     with open(OUT, "w") as fh:

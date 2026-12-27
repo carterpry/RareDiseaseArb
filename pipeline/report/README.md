@@ -1,42 +1,36 @@
-# State of Bio 2026 — the almanac report
+# The explorer (site home page)
 
-A magazine-style, D3-driven presentation of the RareDiseaseArb "Funnel A"
-model. The visual design (scrolling metrics ticker, tabbed stacked bars,
-sunburst, marimekko, world map) is adapted from a data-almanac
-template; the content is this project's rare-disease Priority Review Voucher
-thesis.
+A zoomable treemap of every "Funnel A" candidate, after Paradigm's prediction
+market explorer: WHO ATC main group, then subgroup, then drug. Each box's area is
+the number named in the title.
 
-Open `index.html` in a browser (it uses D3 from a CDN, so needs a connection for
-the charts and the world map). Nothing to build for viewing — but the data is
-generated.
+- **Data set:** Drugs, or Vouchers (disclosed Priority Review Voucher deals)
+- **Size by:** EEA countries, drug count, trials or papers (PubMed, rare or pediatric context only); for vouchers, value or deals
+- **Filter:** multi-regulator, EU orphan, US refused, licence pulled, rare, plus
+  search, a country (picked on the map) and the range brush
+- **View:** tree, bar, map or raw data
+- **Pick** a group to zoom in, or a drug for its §529 checklist and sources
 
-## What's real vs. illustrative
+The URL holds the whole view, so any of it can be linked. `index.html`,
+`style.css` and `app.js` are written by hand; `data.js` is generated.
 
-Every chart carries a source pill that says which it is.
+## What the numbers are
 
-**Real (driven by `data.js`, generated from the pipeline):**
-- **Metrics strip** — headline counts from `data/out/summary.json` (candidates,
-  multi-regulator, orphan, months to sunset, …).
-- **The Voucher Market** — a manually maintained sample of disclosed PRV deal
-  values, including some unclosed agreements, from filings and seller disclosures.
-  Recent sources and corrections are in `sources/18-prv-transaction-market.md`.
-- **Candidates by Reach** (bars) — the never-US candidates
-  (count in `summary.json`), sized by how many EEA countries authorise each (EMA Article 57).
-- **Where They're Approved** — per-country candidate counts on a Europe-centred
-  map.
+Everything is real; nothing is illustrative.
 
-**Illustrative (seeded synthetic, for the design only):**
-- **Disease Areas** (sunburst) and **Modalities** (marimekko) — shaped to the
-  layout, not pipeline output, because per-candidate area/class data is sparse in
-  the source registers. Labelled "Illustrative" on the chart.
+- **Drugs** come from `data/out/summary.json`.
+- **Therapeutic areas** come from `data/out/atc.json`, written by `pipeline/atc.py`
+  (Wikidata by UNII, then RxNav by name). A drug with codes in several groups gets
+  one box: the group most of its codes share, ties going to systemic use. Drugs
+  with no code found are Unclassified.
+- **Voucher deals** are a manually maintained, incomplete sample in
+  `build_report_data.py`, including some unclosed agreements (hatched). Sources
+  and corrections are in `sources/18-prv-transaction-market.md`. The monthly
+  refresh does not fetch or verify them.
 
-## Regenerating the data
+## Rebuilding
 
 ```
-python3 pipeline/report/build_report_data.py     # rewrites data.js from summary.json + the PRV table
+python3 pipeline/atc.py     # only when the candidate list changes
+make report                 # data.js, then _site/
 ```
-
-Run this after `rdh_diff.py` produces a new `summary.json`. The chart code
-(`app.js`) and design (`style.css`) do not need regenerating. Voucher transactions
-are maintained separately in `build_report_data.py`; the monthly pipeline refresh
-does not fetch or verify that table.
