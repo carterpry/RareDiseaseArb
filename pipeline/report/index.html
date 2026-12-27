@@ -48,6 +48,14 @@
   <div class="line">
     <div class="crumbs" id="crumbs"></div>
     <div class="note" id="note"></div>
+    <div class="arrange">
+      <details class="more">
+        <summary>Filters<b id="moreCount"></b></summary>
+        <div class="sheet" id="facets"></div>
+      </details>
+      <label class="pick" id="byWrap">Group <select id="by"></select></label>
+      <div class="pick" id="sortWrap"><label>Sort <select id="sort"></select></label><button id="flip"></button></div>
+    </div>
   </div>
 
   <main class="stage" id="stage" aria-label="Explorer"></main>
@@ -77,7 +85,7 @@
   </div>
   <div>
     <h2>How to read it</h2>
-    <p>Area is proportional to the number named in the title. Boxes are grouped by WHO ATC class. A drug with several ATC codes sits in one box only, and drugs without a code found are under Unclassified.</p>
+    <p>Area is proportional to the number named in the title. Boxes start out grouped by WHO ATC class; Group changes that, and the tint always shows the therapeutic area. A drug with several ATC codes sits in one box only, and drugs without a code found are under Unclassified. Strongest signal files a drug under the first that applies: rare disease, US refusal, EU orphan, licence pulled, several regulators.</p>
     <p>EEA reach counts the countries listing the drug in the EMA Article 57 register. Papers counts only PubMed papers in a rare or pediatric context, so it is far below a drug’s full literature. Voucher prices are a hand-kept, incomplete sample from filings and seller disclosures; hatched boxes are signed but not closed.</p>
   </div>
   <div>

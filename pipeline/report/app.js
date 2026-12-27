@@ -25,11 +25,55 @@ const COLORS = {
 const GROUPS = { ...BIO.groups, [NONE]: "Unclassified",
   RPD: "Rare pediatric disease", TD: "Tropical disease", MCM: "Medical countermeasure" };
 
+const flags = c => [c.orphan && "orphan", c.orpha?.rarity === "rare" && "rare disease", c.orpha?.onset === "pediatric" && "pediatric onset",
+  c.eu_orphan && "EU orphan designation", c.crl && "US filed & refused", c.sources?.length > 1 && "multi-regulator",
+  c.fs === "previously_authorised" && "licence pulled"].filter(Boolean);
+const disease = c => c.orpha?.disease || c.area || c.disease || (c.ind || "").replace(/\.$/, "") || "";
+const cut = (s, n) => s.length > n ? s.slice(0, n).trimEnd() + "…" : s;
+const COLS = {
+  drugs: [["name", "Drug", i => i.name], ["area", "Therapeutic area", i => GROUPS[i.home.at(-1)]], ["disease", "Disease", i => disease(i.d)],
+    ["reach", "EEA countries", i => i.d.nc || 0, 1], ["trials", "Trials", i => i.d.trials ?? null, 1], ["papers", "Rare/ped. papers", i => i.d.pubmed ?? null, 1], ["flags", "Flags", i => flags(i.d).join(", ")]],
+  vouchers: [["name", "Drug", i => i.name], ["type", "Type", i => GROUPS[i.home[0]]], ["disease", "Disease", i => i.d.disease], ["year", "Year", i => i.d.year, 1],
+    ["price", "Value ($M)", i => i.d.price, 1], ["status", "Status", i => i.pending ? "signed, not closed" : "closed"]],
+};
+
+/* A band is [key, label, lowest value]; bands run high to low. */
+const bands = (of, rows) => rows.map(([key, label], n) => {
+  const lo = rows[n][2], hi = n ? rows[n - 1][2] : Infinity;
+  return { key, label, test: i => of(i) >= lo && of(i) < hi };
+});
+const options = (...rows) => rows.map(([key, label, test]) => ({ key, label, test }));
+/* Turns options into a way to group: the first option an item matches is its group. */
+const split = opts => {
+  for (const o of opts) GROUPS[o.key] = o.label;
+  return i => [opts.find(o => o.test(i)).key, i.home[0]];
+};
+const passed = i => (i.d.elig?.criteria || []).filter(r => r.status === "PASS").length;
+const REACH = bands(i => i.d.nc || 0, [["r20", "20+ countries", 20], ["r10", "10–19 countries", 10], ["r5", "5–9 countries", 5],
+  ["r2", "2–4 countries", 2], ["r1", "1 country", 1], ["r0", "No EEA country", 0]]);
+const TRIALS = bands(i => i.d.trials || 0, [["t100", "100+ trials", 100], ["t10", "10–99 trials", 10], ["t1", "1–9 trials", 1], ["t0", "No trials found", 0]]);
+const PAPERS = bands(i => i.d.pubmed || 0, [["p10", "10+ papers", 10], ["p1", "1–9 papers", 1], ["p0", "No papers", 0]]);
+const CHECKS = bands(passed, [["k3", "3+ of 11 checks passed", 3], ["k2", "2 of 11 checks passed", 2], ["k1", "1 of 11 checks passed", 1], ["k0", "No checks passed", 0]]);
+const REGULATOR = options(["ema", "EMA", i => i.d.sources.includes("EMA")], ["hc", "Health Canada", i => i.d.sources.includes("Health Canada")],
+  ["sm", "Swissmedic", i => i.d.sources.some(s => s.startsWith("Swissmedic"))], ["pmda", "PMDA", i => i.d.sources.some(s => s.startsWith("PMDA"))],
+  ["eea", "EEA national", i => i.d.sources.some(s => s.startsWith("EU national"))]);
+const SIGNAL = options(["s-rare", "Rare disease", i => i.d.orpha?.rarity === "rare"], ["s-refused", "US filed & refused", i => i.d.crl],
+  ["s-orphan", "EU orphan", i => i.d.eu_orphan], ["s-pulled", "Licence pulled", i => i.d.fs === "previously_authorised"],
+  ["s-multi", "Multi-regulator only", i => i.d.sources.length > 1], ["s-none", "No signal yet", () => true]);
+const PRICE = bands(i => i.d.price, [["v200", "$200M and up", 200], ["v150", "$150M to $200M", 150], ["v100", "$100M to $150M", 100], ["v0", "Under $100M", 0]]);
+const usListed = i => i.d.flags.some(f => f.startsWith("US_NON_APPLICATION_MARKETING"));
+const areas = codes => codes.map(k => ({ key: k, label: GROUPS[k], test: i => i.home[0] === k }));
+const byDisease = i => {
+  const name = disease(i.d).split(";")[0].trim(), key = name ? `dz-${slug(name)}` : "dz";
+  GROUPS[key] ||= name ? cut(name, 60) : "No disease on record";
+  return [key];
+};
+
 const SETS = {
   drugs: {
     tab: "Drugs", title: "Rare Disease Optionality by", root: "All candidates", noun: ["drug", "drugs"],
     items: BIO.candidates.map(c => ({
-      id: slug(c.name), name: c.name, path: c.cat ? [c.cat, c.sub] : [NONE], bin: c.nc || 0, d: c,
+      id: slug(c.name), name: c.name, home: c.cat ? [c.cat, c.sub] : [NONE], bin: c.nc || 0, d: c,
       text: [c.name, c.moiety, c.area, c.ind, c.disease, c.orpha?.disease, ...c.codes, ...c.chembl, ...c.countries,
         ...c.sources, GROUPS[c.cat], GROUPS[c.sub]].join(" ").toLowerCase(),
     })),
@@ -39,14 +83,30 @@ const SETS = {
       trials: { tab: "Trials", title: "Registered Trials", of: i => i.d.trials || 0, fmt: num, unit: "trials", one: ["trial", "trials"], none: "no trials found" },
       papers: { tab: "Papers", title: "Rare & Pediatric Papers", of: i => i.d.pubmed || 0, fmt: num, unit: "papers", one: ["rare/pediatric paper", "rare/pediatric papers"], none: "no rare or pediatric papers" },
     },
-    filters: {
-      all: { tab: "All", test: () => true },
-      multi: { tab: "Multi-regulator", test: i => i.d.sources.length > 1 },
-      orphan: { tab: "EU orphan", test: i => i.d.eu_orphan },
-      refused: { tab: "US refused", test: i => i.d.crl },
-      pulled: { tab: "Licence pulled", test: i => i.d.fs === "previously_authorised" },
-      rare: { tab: "Rare", test: i => i.d.orpha?.rarity === "rare" },
+    groups: {
+      area: { tab: "Therapeutic area", path: i => i.home },
+      disease: { tab: "Disease", path: byDisease },
+      signal: { tab: "Strongest signal", path: split(SIGNAL) },
+      checks: { tab: "Checks passed", path: split(CHECKS) },
+      reach: { tab: "Country reach", path: split(REACH) },
+      regulator: { tab: "Regulator", path: split(REGULATOR) },
+      trials: { tab: "Trials", path: split(TRIALS) },
+      none: { tab: "Nothing", path: () => [] },
     },
+    sorts: { size: ["Box size", -1], name: ["Name", 1], reach: ["EEA countries", -1, i => i.d.nc || 0],
+      trials: ["Trials", -1, i => i.d.trials || 0], papers: ["Papers", -1, i => i.d.pubmed || 0] },
+    /* The first facet is the toolbar strip and its choices add up (a drug must match all of them).
+       In the others a drug must match any one of the choices. */
+    facets: [
+      { every: true, options: options(["multi", "Multi-regulator", i => i.d.sources.length > 1], ["orphan", "EU orphan", i => i.d.eu_orphan],
+        ["refused", "US refused", i => i.d.crl], ["pulled", "Licence pulled", i => i.d.fs === "previously_authorised"],
+        ["rare", "Rare", i => i.d.orpha?.rarity === "rare"]) },
+      { label: "Therapeutic area", options: areas([...new Set(BIO.candidates.map(c => c.cat || NONE))].sort((a, b) => (a === NONE) - (b === NONE) || GROUPS[a].localeCompare(GROUPS[b]))) },
+      { label: "Approved by", options: REGULATOR.filter(o => BIO.candidates.some(c => o.test({ d: c }))) },
+      { label: "Trials", options: TRIALS }, { label: "Rare or pediatric papers", options: PAPERS },
+      { label: "§529 checks passed", options: CHECKS.slice(0, 3) },
+      { label: "On the US market", options: options(["us-no", "No unapproved US listing", i => !usListed(i)], ["us-yes", "Sold without an approval", usListed]) },
+    ],
     views: ["tree", "bar", "map", "list"],
     range: { name: "EEA countries", min: 0, max: 30, stack: [["all", "var(--bars)"]], group: () => "all", of: () => 1,
       say: (a, b) => a === b ? `${a} ${a === 1 ? "country" : "countries"}` : `${a}–${b} countries`,
@@ -56,18 +116,25 @@ const SETS = {
   vouchers: {
     tab: "Vouchers", title: "Priority Review Voucher Deals by", root: "All tracked deals", noun: ["deal", "deals"],
     items: BIO.prvDeals.map((p, n) => ({
-      id: `${slug(p.drug || p.disease || "deal")}-${p.year}-${n + 1}`, name: p.drug || p.disease, path: [p.type], bin: p.year, d: p,
+      id: `${slug(p.drug || p.disease || "deal")}-${p.year}-${n + 1}`, name: p.drug || p.disease, home: [p.type], bin: p.year, d: p,
       pending: p.status !== "closed", text: [p.drug, p.disease, p.year, GROUPS[p.type]].join(" ").toLowerCase(),
     })),
     metrics: {
       value: { tab: "Value", title: "Disclosed Value", of: i => i.d.price, fmt: usd, unit: "" },
       count: { tab: "Deals", title: "Deal Count", of: () => 1, fmt: num, unit: "deals", one: ["deal", "deals"] },
     },
-    filters: {
-      all: { tab: "All", test: () => true },
-      closed: { tab: "Closed", test: i => !i.pending },
-      signed: { tab: "Signed, not closed", test: i => i.pending },
+    groups: {
+      type: { tab: "Voucher type", path: i => i.home },
+      year: { tab: "Year", path: i => { const key = `y${i.d.year}`; GROUPS[key] = `${i.d.year}`; return [key, i.home[0]]; } },
+      price: { tab: "Price", path: split(PRICE) },
+      none: { tab: "Nothing", path: () => [] },
     },
+    sorts: { size: ["Box size", -1], name: ["Name", 1], year: ["Year", -1, i => i.d.year, d3.max], price: ["Value", -1, i => i.d.price] },
+    facets: [
+      { options: options(["closed", "Closed", i => !i.pending], ["signed", "Signed, not closed", i => i.pending]) },
+      { label: "Voucher type", options: areas(["RPD", "TD", "MCM"]) },
+      { label: "Price", options: PRICE },
+    ],
     views: ["tree", "bar", "list"],
     range: { name: "Year", min: d3.min(BIO.prvDeals, p => p.year), max: d3.max(BIO.prvDeals, p => p.year),
       stack: [["RPD", COLORS.RPD], ["TD", COLORS.TD], ["MCM", COLORS.MCM]], group: i => i.d.type, of: i => i.d.price,
@@ -89,17 +156,23 @@ const VIEWS = {
 
 /* ---------- state and URL ---------- */
 const firstMetric = set => Object.keys(SETS[set].metrics)[0];
-const fresh = set => ({ set, metric: firstMetric(set), filter: "all", view: "tree", path: [], q: "", country: "",
-  lo: SETS[set].range.min, hi: SETS[set].range.max, open: "", sort: "" });
+const firstGroup = set => Object.keys(SETS[set].groups)[0];
+const fresh = set => ({ set, metric: firstMetric(set), by: firstGroup(set), on: [], view: "tree", path: [], q: "", country: "",
+  lo: SETS[set].range.min, hi: SETS[set].range.max, open: "", sort: "size", flip: false });
 
 function readURL() {
   const p = new URLSearchParams(location.search);
   const s = fresh(SETS[p.get("data")] ? p.get("data") : location.hash === "#ecosystem" ? "vouchers" : "drugs");
   const S = SETS[s.set], r = S.range;
   if (S.metrics[p.get("size")]) s.metric = p.get("size");
-  if (S.filters[p.get("only")]) s.filter = p.get("only");
+  if (S.groups[p.get("by")]) s.by = p.get("by");
+  const known = S.facets.flatMap(f => f.options.map(o => o.key));
+  s.on = known.filter(k => (p.get("only") || "").split(".").includes(k));
+  const [, minus, sort] = /^(-?)(.*)$/.exec(p.get("sort") || "");
+  if (sort === "size" || COLS[s.set].some(c => c[0] === sort)) { s.sort = sort; s.flip = !!minus; }
   if (S.views.includes(p.get("view"))) s.view = p.get("view");
   if (location.hash === "#shortlist") s.view = "list";          // old links to the list
+  regroup(s);
   s.path = (p.get("path") || "").split(".").filter(k => GROUPS[k]);
   if (!S.items.some(i => s.path.every((k, n) => i.path[n] === k))) s.path = [];
   s.q = p.get("q") || "";
@@ -112,17 +185,21 @@ function readURL() {
 function toURL(s) {
   const d = fresh(s.set), p = new URLSearchParams();
   const put = (k, v, def) => v !== def && p.set(k, v);
-  put("data", s.set, "drugs"); put("size", s.metric, d.metric); put("only", s.filter, "all"); put("view", s.view, "tree");
+  put("data", s.set, "drugs"); put("size", s.metric, d.metric); put("by", s.by, d.by); put("only", s.on.join("."), ""); put("view", s.view, "tree");
+  put("sort", (s.flip ? "-" : "") + s.sort, "size");
   put("path", s.path.join("."), ""); put("q", s.q.trim(), ""); put("in", s.country, "");
   put("range", `${s.lo}-${s.hi}`, `${d.lo}-${d.hi}`); put("open", s.open, "");
   return location.pathname + (p.size ? `?${p}` : "");
 }
+/* item.path is where an item sits under the grouping in use */
+function regroup(s) { const { path } = SETS[s.set].groups[s.by]; for (const i of SETS[s.set].items) i.path = path(i); }
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 let st = readURL();
 /* how: "push" adds a Back step, "replace" doesn't, "none" leaves the URL for later */
 function set(change, how = "push") {
   st = { ...st, ...change };
+  if (change.by || change.set) regroup(st);
   if (how !== "none") {
     const url = toURL(st);
     if (url !== location.pathname + location.search) history[how === "push" ? "pushState" : "replaceState"](null, "", url);
@@ -136,23 +213,41 @@ const S = () => SETS[st.set];
 const M = () => S().metrics[st.metric];
 const inRange = i => i.bin >= st.lo && i.bin <= st.hi;
 const inPath = i => st.path.every((k, n) => i.path[n] === k);
-function matching() {                                // everything but the range and the zoom
-  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean), test = S().filters[st.filter].test;
-  return S().items.filter(i => test(i) && (!st.country || i.d.countries.includes(st.country)) && words.every(w => i.text.includes(w)));
+/* does an item pass a facet, given the choices switched on? */
+const passes = (i, f, on = st.on) => {
+  const picked = f.options.filter(o => on.includes(o.key));
+  return !picked.length || (f.every ? picked.every(o => o.test(i)) : picked.some(o => o.test(i)));
+};
+function matching(skip) {                            // everything but the range and the zoom
+  const words = st.q.toLowerCase().split(/\s+/).filter(Boolean), facets = S().facets.filter(f => f !== skip);
+  return S().items.filter(i => facets.every(f => passes(i, f)) && (!st.country || i.d.countries.includes(st.country)) && words.every(w => i.text.includes(w)));
 }
 const plural = (n, [one, many]) => `${num(n)} ${n === 1 ? one : many}`;
 const amount = (v, metric = M()) => metric.unit ? `${metric.fmt(v)} ${metric.unit}` : metric.fmt(v);
 
+/* ---------- order ---------- */
+/* Some list columns have no meaning for groups; the other views then fall back to box size. */
+const sortKey = () => st.view === "list" || S().sorts[st.sort] ? st.sort : "size";
+const column = key => COLS[st.set].find(c => c[0] === key);
+const sortDir = key => (S().sorts[key]?.[1] ?? 1) * (st.flip ? -1 : 1);
+const byName = (a, b) => a.localeCompare(b, "en", { numeric: true });
+function inOrder(kids) {                             // groups and drugs side by side
+  const key = sortKey(), dir = sortDir(key), [, , of, sum = d3.sum] = S().sorts[key];
+  const name = k => k.item ? k.item.name : k.label;
+  const val = key === "size" ? k => k.value : of && (k => k.item ? of(k.item) : sum(k.items, of));
+  return [...kids].sort((a, b) => (val ? dir * (val(a) - val(b)) || b.value - a.value : dir * byName(name(a), name(b))) || byName(name(a), name(b)));
+}
+
 /* nested groups: {key, path, label, color, value, n, kids:[group|{item,value}]} */
 function build(items) {
-  const m = M(), root = { path: [], label: S().root, value: 0, n: 0, kids: [], map: {} };
+  const m = M(), root = { path: [], label: S().root, value: 0, n: 0, kids: [], items: [], map: {} };
   for (const item of items) {
     const value = m.of(item);
-    let at = root; at.value += value; at.n++;
+    let at = root; at.value += value; at.n++; at.items.push(item);
     item.path.forEach((key, depth) => {
       if (!at.map[key]) at.kids.push(at.map[key] = { key, path: item.path.slice(0, depth + 1), label: GROUPS[key],
-        color: COLORS[item.path[0]], value: 0, n: 0, kids: [], map: {} });
-      at = at.map[key]; at.value += value; at.n++;
+        color: COLORS[key] || at.color || "var(--cream)", value: 0, n: 0, kids: [], items: [], map: {} });
+      at = at.map[key]; at.value += value; at.n++; at.items.push(item);
     });
     at.kids.push({ item, value });
   }
@@ -180,16 +275,22 @@ function layout(node, W, H) {
   const perUnit = W * H * .72 / node.value;
   const last = !node.kids.some(k => !k.item);        // zoomed all the way in: show every box
   const data = { ...node, kids: gather(node, perUnit, last ? 0 : 1) };
-  const root = d3.hierarchy(data, d => d.kids).sum(d => d.kids ? 0 : d.value)
-    .sort((a, b) => !!a.data.others - !!b.data.others || b.value - a.value);
+  const root = d3.hierarchy(data, d => d.kids).sum(d => d.kids ? 0 : d.value);
+  root.each(n => {                                   // the "+N others" box always goes last
+    if (!n.children) return;
+    const place = new Map(inOrder(n.children.map(k => k.data).filter(d => !d.others)).map((d, i) => [d, i]));
+    n.children.sort((a, b) => (place.get(a.data) ?? Infinity) - (place.get(b.data) ?? Infinity));
+  });
+  // squarified boxes look best but only read in order from large to small
+  const tile = sortKey() === "size" && !st.flip ? d3.treemapSquarify : d3.treemapBinary;
   const roomy = d => !d.depth || (d.x1 - d.x0 > 44 && d.y1 - d.y0 > 44);
-  d3.treemap().size([W, H]).round(true).paddingInner(0)
+  d3.treemap().tile(tile).size([W, H]).round(true).paddingInner(0)
     .paddingTop(d => roomy(d) ? HEAD : 3).paddingRight(d => roomy(d) ? PAD : 3)
     .paddingBottom(d => roomy(d) ? PAD : 3).paddingLeft(d => roomy(d) ? PAD : 3)(root);
   return root.descendants().map(n => {
     const d = n.data, w = n.x1 - n.x0 + 1, h = n.y1 - n.y0 + 1;    // +1: neighbours share a border
     const group = !!d.kids, id = d.item ? d.item.id : `${group ? "g" : "o"}:${d.path.join(".")}`;
-    const color = d.item ? COLORS[d.item.path[0]] : d.color;
+    const color = d.item ? COLORS[d.item.home[0]] : d.color;
     const c = { id, x: n.x0, y: n.y0, w, h, d, group, base: !n.depth, color, parent: n.parent?.data };
     if (group) {
       const total = d.path.length < 2 ? `${d.label} ${M().fmt(d.value)}` : d.label;
@@ -233,7 +334,7 @@ function drawTree(node, animate) {
   const stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight;
   const list = layout(node, W - 1, H - 1);
   const refocus = stage.contains(document.activeElement);
-  const place = st.set + st.path + st.metric + st.filter;
+  const place = [st.set, st.path, st.metric, st.by, st.on, st.sort, st.flip].join();
   stage.classList.toggle("move", animate && !calm.matches && place !== lastPlace);
   lastPlace = place;
   cells = new Map(list.map(c => [c.id, c]));
@@ -264,8 +365,8 @@ function say(item, metric = M()) {
 
 /* ---------- bars ---------- */
 function drawBars(node) {
-  const stage = $("stage"), kids = node.kids.filter(k => k.value > 0).sort((a, b) => b.value - a.value);
-  const max = kids[0].value;
+  const stage = $("stage"), kids = inOrder(node.kids.filter(k => k.value > 0));
+  const max = d3.max(kids, k => k.value);
   cells = new Map();
   const seg = (k, whole, color) => {
     const id = k.item ? k.item.id : `g:${k.path.join(".")}`;
@@ -273,11 +374,11 @@ function drawBars(node) {
     return `<button data-id="${esc(id)}" tabindex="-1" aria-label="${esc(k.item ? k.item.name : k.label)}" style="--c:${color};flex:${k.value} 1 0"></button>`;
   };
   stage.innerHTML = `<div class="bars">${kids.map(k => {
-    const id = k.item ? k.item.id : `g:${k.path.join(".")}`, color = k.color || COLORS[k.item.path[0]];
+    const id = k.item ? k.item.id : `g:${k.path.join(".")}`, color = k.color || COLORS[k.item.home[0]];
     cells.set(id, { id, d: k, group: !k.item, parent: node });
-    const parts = k.item ? [k] : k.kids.filter(x => x.value > 0).sort((a, b) => b.value - a.value);
+    const parts = k.item ? [k] : inOrder(k.kids.filter(x => x.value > 0));
     return `<div class="bar"><button data-id="${esc(id)}">${esc(k.item ? k.item.name : k.label)}</button>
-      <div class="track"><div class="fill" style="width:calc((100% - 80px) * ${k.value / max})">${parts.map(x => seg(x, k.item ? node : k, color)).join("")}</div><b>${M().fmt(k.value)}</b></div></div>`;
+      <div class="track"><div class="fill" style="width:calc((100% - 80px) * ${k.value / max})">${parts.map(x => seg(x, k.item ? node : k, x.color || (x.item ? COLORS[x.item.home[0]] : color))).join("")}</div><b>${M().fmt(k.value)}</b></div></div>`;
   }).join("")}</div>`;
 }
 
@@ -316,66 +417,98 @@ async function drawMap(items) {
 }
 
 /* ---------- list ---------- */
-const flags = c => [c.orphan && "orphan", c.orpha?.rarity === "rare" && "rare disease", c.orpha?.onset === "pediatric" && "pediatric onset",
-  c.eu_orphan && "EU orphan designation", c.crl && "US filed & refused", c.sources?.length > 1 && "multi-regulator",
-  c.fs === "previously_authorised" && "licence pulled"].filter(Boolean);
-const disease = c => c.orpha?.disease || c.area || c.disease || (c.ind || "").replace(/\.$/, "") || "";
-const cut = (s, n) => s.length > n ? s.slice(0, n).trimEnd() + "…" : s;
-const COLS = {
-  drugs: [["Drug", i => i.name], ["Therapeutic area", i => GROUPS[i.path.at(-1)]], ["Disease", i => disease(i.d)],
-    ["EEA countries", i => i.d.nc || 0, 1], ["Trials", i => i.d.trials ?? null, 1], ["Rare/ped. papers", i => i.d.pubmed ?? null, 1], ["Flags", i => flags(i.d).join(", ")]],
-  vouchers: [["Drug", i => i.name], ["Type", i => GROUPS[i.path[0]]], ["Disease", i => i.d.disease], ["Year", i => i.d.year, 1],
-    ["Value ($M)", i => i.d.price, 1], ["Status", i => i.pending ? "signed, not closed" : "closed"]],
-};
 function sorted(items) {
-  const cols = COLS[st.set], [n, dir] = st.sort ? st.sort.split(":").map(Number) : [st.set === "drugs" ? 3 : 3, -1];
-  const [, of] = cols[n], miss = v => v == null || v === "";
+  const key = sortKey(), dir = sortDir(key), of = key === "size" ? M().of : column(key)[2], miss = v => v == null || v === "";
   return [...items].sort((a, b) => {
     const x = of(a), y = of(b);
     if (miss(x) || miss(y)) return miss(x) - miss(y) || a.name.localeCompare(b.name);
-    return dir * (typeof x === "number" ? x - y : x.localeCompare(y)) || a.name.localeCompare(b.name);
+    return dir * (typeof x === "number" ? x - y : byName(x, y)) || a.name.localeCompare(b.name);
   });
 }
 function drawList(items) {
-  const cols = COLS[st.set], [n, dir] = st.sort ? st.sort.split(":").map(Number) : [3, -1];
-  $("listHead").innerHTML = `<tr>${cols.map(([label, , right], k) => `<th class="${right ? "n" : ""}" aria-sort="${k !== n ? "none" : dir > 0 ? "ascending" : "descending"}"><button data-sort="${k}">${label}</button>${k === n ? (dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>`;
-  $("listRows").innerHTML = sorted(items).map(i => `<tr data-id="${esc(i.id)}" tabindex="0">${cols.map(([, of, right]) =>
+  const cols = COLS[st.set], now = sortKey() === "size" ? { value: "price", count: "" }[st.metric] ?? st.metric : sortKey(), dir = sortDir(sortKey());
+  $("listHead").innerHTML = `<tr>${cols.map(([k, label, , right]) => `<th class="${right ? "n" : ""}" aria-sort="${k !== now ? "none" : dir > 0 ? "ascending" : "descending"}"><button data-sort="${k}">${label}</button>${k === now ? (dir > 0 ? " ↑" : " ↓") : ""}</th>`).join("")}</tr>`;
+  $("listRows").innerHTML = sorted(items).map(i => `<tr data-id="${esc(i.id)}" tabindex="0">${cols.map(([, , of, right]) =>
     `<td class="${right ? "n" : ""}">${esc(right ? (of(i) == null ? "—" : of(i).toLocaleString("en-US", { useGrouping: st.set === "drugs" })) : cut(of(i) || "—", 90))}</td>`).join("")}</tr>`).join("");
 }
 $("listHead").addEventListener("click", e => {
   const k = e.target.dataset.sort; if (k == null) return;
-  const [n, dir] = (st.sort || "3:-1").split(":").map(Number);
-  set({ sort: `${k}:${+k === n ? -dir : COLS[st.set][k][2] ? -1 : 1}` }, "none");
+  const now = e.target.closest("th").getAttribute("aria-sort") !== "none";
+  set({ sort: k, flip: now && !st.flip }, "replace");
   $("listHead").querySelector(`[data-sort="${k}"]`).focus();
 });
 
 /* ---------- toolbar, breadcrumb, note ---------- */
 function drawTools() {
   const seg = (host, rows, now) => {
-    const html = rows.map(([k, label, icon]) => `<button data-k="${k}" aria-pressed="${k === now}">${icon ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon}"/></svg>` : ""}${esc(label)}</button>`).join("");
-    const keep = host.contains(document.activeElement);
+    const html = rows.map(([k, label, icon]) => `<button data-k="${k}" aria-pressed="${[].concat(now).includes(k)}">${icon ? `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${icon}"/></svg>` : ""}${esc(label)}</button>`).join("");
+    const keep = host.contains(document.activeElement) && document.activeElement.dataset.k;
     host.innerHTML = html;
-    if (keep) host.querySelector('[aria-pressed="true"]')?.focus();
+    if (keep) host.querySelector(`[data-k="${keep}"]`)?.focus();
   };
   seg($("sets"), Object.entries(SETS).map(([k, s]) => [k, s.tab]), st.set);
   seg($("metrics"), Object.entries(S().metrics).map(([k, m]) => [k, m.tab]), st.metric);
-  seg($("filters"), Object.entries(S().filters).map(([k, f]) => [k, f.tab]), st.filter);
+  const quick = S().facets[0].options;
+  seg($("filters"), [["all", "All"], ...quick.map(o => [o.key, o.label])], quick.some(o => st.on.includes(o.key)) ? st.on : "all");
   seg($("views"), S().views.map(k => [k, ...VIEWS[k]]), st.view);
+  const pick = (host, rows, now) => { $(host).innerHTML = rows.map(([k, label]) => `<option value="${k}"${k === now ? " selected" : ""}>${esc(label)}</option>`).join(""); };
+  pick("by", Object.entries(S().groups).map(([k, g]) => [k, g.tab]), st.by);
+  const sorts = Object.entries(S().sorts).map(([k, s]) => [k, k === "size" && st.view !== "tree" ? M().title : s[0]]);
+  const extra = st.view === "list" ? COLS[st.set].filter(c => !S().sorts[c[0]]).map(c => [c[0], c[1]]) : [];
+  pick("sort", [...sorts, ...extra], sortKey());
+  const up = sortDir(sortKey()) > 0;
+  $("flip").textContent = up ? "↑" : "↓";
+  $("flip").setAttribute("aria-label", up ? "Lowest or A first. Reverse the order" : "Highest or Z first. Reverse the order");
   $("title").innerHTML = `${S().title} <u>${esc(M().title)}</u>`;
 }
 const choose = (id, change) => $(id).addEventListener("click", e => { const k = e.target.closest("button")?.dataset.k; if (k) change(k); });
 choose("sets", k => { $("search").value = ""; set({ ...fresh(k), view: SETS[k].views.includes(st.view) ? st.view : "tree" }); });
 choose("metrics", metric => set({ metric }));
-choose("filters", filter => set({ filter }));
+choose("filters", k => { const quick = S().facets[0]; k === "all" ? set({ on: st.on.filter(x => !quick.options.some(o => o.key === x)) }) : toggle(k); });
+/* switch one choice on or off, keeping the order the facets list them in */
+function toggle(key) {
+  const f = S().facets.find(f => f.options.some(o => o.key === key)), only = f === S().facets[0] && !f.every;   // Closed or Signed, never both
+  const on = st.on.includes(key) ? st.on.filter(k => k !== key) : [...st.on.filter(k => !only || !f.options.some(o => o.key === k)), key];
+  set({ on: S().facets.flatMap(f => f.options.map(o => o.key)).filter(k => on.includes(k)) });
+}
+$("by").addEventListener("change", e => set({ by: e.target.value, path: [] }));
+$("sort").addEventListener("change", e => set({ sort: e.target.value, flip: false }));
+$("flip").addEventListener("click", () => set({ sort: sortKey(), flip: !st.flip }));
+
+/* ---------- filter sheet ---------- */
+function drawFacets() {
+  const extra = S().facets.slice(1), n = st.on.filter(k => extra.some(f => f.options.some(o => o.key === k))).length + !!st.country;
+  $("moreCount").textContent = n ? ` ${n}` : "";
+  const keep = $("facets").contains(document.activeElement) && (document.activeElement.dataset.k || document.activeElement.id);
+  // each count is what you would see with that choice on its own, next to the other filters
+  const row = f => {
+    const pool = matching(f).filter(i => inRange(i) && inPath(i));
+    return `<fieldset><legend>${f.label}</legend><div class="pills">${f.options.map(o => {
+      const count = pool.filter(o.test).length, on = st.on.includes(o.key);
+      return `<button data-k="${o.key}" aria-pressed="${on}"${count || on ? "" : " disabled"}>${esc(o.label)} <small>${count}</small></button>`;
+    }).join("")}</div></fieldset>`;
+  };
+  const where = st.set !== "drugs" ? "" : `<fieldset><legend>Approved in</legend><select id="country" aria-label="Approved in"><option value="">Any country</option>${
+    BIO.countries.map(c => c.name).sort().map(c => `<option${c === st.country ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></fieldset>`;
+  $("facets").innerHTML = extra.map(row).join("") + where + `<button class="wipe" id="wipe">Clear all filters</button>`;
+  if (keep) ($("facets").querySelector(`[data-k="${keep}"]`) || $(keep))?.focus({ preventScroll: true });
+}
+$("facets").addEventListener("click", e => {
+  if (e.target.id === "wipe") return reset();
+  const k = e.target.closest("button")?.dataset.k; if (k) toggle(k);
+});
+$("facets").addEventListener("change", e => { if (e.target.id === "country") set({ country: e.target.value }); });
 choose("views", view => set({ view }));
 
 function drawLine(items, node) {
   const crumbs = [[S().root, []], ...st.path.map((k, n) => [GROUPS[k], st.path.slice(0, n + 1)])];
   const chip = st.country ? `<button class="chip" id="uncountry" aria-label="Clear country">Approved in ${esc(st.country)} ✕</button>` : "";
+  const extra = S().facets.slice(1).flatMap(f => f.options).filter(o => st.on.includes(o.key))
+    .map(o => `<button class="chip" data-off="${o.key}" aria-label="Remove filter: ${esc(o.label)}">${esc(o.label)} ✕</button>`).join("");
   const shown = `${plural(items.length, S().noun)}${st.set === "drugs" ? " approved abroad, never in the US" : ", from filings and seller disclosures"}`;
   $("crumbs").innerHTML = (st.path.length
     ? crumbs.map(([label, p], n) => n < crumbs.length - 1 ? `<button data-path="${p.join(".")}">${esc(label)}</button><span class="sep">›</span>` : `<span aria-current="true">${esc(label)}</span>`).join("")
-    : esc(shown)) + chip;
+    : esc(shown)) + extra + chip;
   const notes = [];
   if (st.view === "tree" || st.view === "bar") {
     const zero = items.filter(i => !M().of(i)).length;
@@ -388,6 +521,7 @@ function drawLine(items, node) {
 }
 $("crumbs").addEventListener("click", e => {
   if (e.target.id === "uncountry") return set({ country: "" });
+  if (e.target.dataset.off) return toggle(e.target.dataset.off);
   const p = e.target.dataset.path; if (p != null) set({ path: p ? p.split(".") : [] });
 });
 
@@ -454,10 +588,10 @@ function tipHTML(c) {
   const name = item ? item.name : d.others ? (d.all ? c.parent.label : `${d.others} others`) : d.label;
   const rows = [[pct(d.value / shown.value), "of Total"]];
   // every enclosing group, from the outside in
-  const up = item ? item.path : d.others ? d.path : d.path.slice(0, -1);
-  up.forEach((_, n) => { const g = at(whole, up.slice(0, n + 1)); if (g?.value && g.value !== shown.value) rows.push([pct(d.value / g.value), `of ${g.label}`]); });
+  const inside = item ? item.path : d.others ? d.path : d.path.slice(0, -1);
+  inside.forEach((_, n) => { const g = at(whole, inside.slice(0, n + 1)); if (g?.value && g.value !== shown.value) rows.push([pct(d.value / g.value), `of ${g.label}`]); });
   if (d.kids) rows.push([num(d.n), S().noun[+(d.n !== 1)]]);
-  const more = !item ? "" : st.set === "drugs" ? [cut(disease(item.d), 110), flags(item.d).join(", ")].filter(Boolean).map(esc).join("<br>")
+  const more = !item ? "" : st.set === "drugs" ? [item.path.includes(item.home[0]) ? "" : GROUPS[item.home[0]], cut(disease(item.d), 110), flags(item.d).join(", ")].filter(Boolean).map(esc).join("<br>")
     : [item.d.disease, `${item.d.year}, ${item.pending ? "signed, not closed" : "closed"}`].filter(Boolean).map(esc).join("<br>");
   return `<strong>${esc(name)}</strong><em>${big}${unit ? `<small>${unit}</small>` : ""}</em>${rows.map(([a, b]) => `<div><span>${a}</span><span>${esc(b)}</span></div>`).join("")}${more ? `<p>${more}</p>` : ""}`;
 }
@@ -511,13 +645,18 @@ $("listRows").addEventListener("click", rowPick);
 $("listRows").addEventListener("keydown", e => { if (e.key === "Enter") rowPick(e); });
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (document.querySelector(".menu[open]")) return document.querySelector(".menu").removeAttribute("open");
+  const pop = document.querySelector("details[open]");
+  if (pop) { pop.removeAttribute("open"); return pop.querySelector("summary").focus(); }
   if (st.open) return set({ open: "" });
   if (st.path.length && !e.target.closest?.("input")) set({ path: st.path.slice(0, -1) });
 });
-document.addEventListener("click", e => { const m = document.querySelector(".menu[open]"); if (m && !e.target.closest(".menu > summary")) m.removeAttribute("open"); });
+document.addEventListener("click", e => {
+  const inside = e.composedPath();                   // the sheet redraws itself, so the clicked button may be gone
+  for (const d of document.querySelectorAll("details[open]"))
+    if (!inside.includes(d) || (d.matches(".menu") && !inside.includes(d.querySelector("summary")))) d.removeAttribute("open");
+});
 
-function reset() { $("search").value = ""; set({ ...fresh(st.set), view: st.view }); }
+function reset() { $("search").value = ""; set({ ...fresh(st.set), view: st.view, by: st.by, sort: st.sort, flip: st.flip }); }
 
 /* ---------- detail panel ---------- */
 const STATUS = { PASS: "Pass", FAIL: "Fail", HUMAN: "Review", UNKNOWN: "Unknown" };
@@ -540,7 +679,7 @@ const facts = rows => rows.filter(([, v]) => v).map(([k, v]) => `<div class="fac
 function drugHTML(item) {
   const c = item.d, q = encodeURIComponent(c.name), tags = flags(c), crl = c.crl;
   const say = s => s.charAt(0).toUpperCase() + s.slice(1);
-  return `<h2 id="panelName">${esc(c.name)}</h2><p class="where">${esc(item.path.map(k => GROUPS[k]).join(" › "))}</p>
+  return `<h2 id="panelName">${esc(c.name)}</h2><p class="where">${esc(item.home.map(k => GROUPS[k]).join(" › "))}</p>
     ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
     <h3>§529 screen${c.elig ? `: ${esc(VERDICT[c.elig.verdict] || c.elig.verdict.replace(/_/g, " ").toLowerCase())}` : ""}</h3>
     ${(c.elig?.criteria || []).map(r => `<div class="crit"><span class="${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><div>${esc(say(r.key.replace(/_/g, " ").replace(/\bus\b/, "US")))}<p>${esc(r.note)} <cite>${esc(r.citation)}</cite></p></div></div>`).join("") || "<p>No assessment.</p>"}
@@ -581,7 +720,7 @@ $("share").addEventListener("click", async () => {
 });
 $("download").addEventListener("click", () => {
   const items = sorted(current()), cell = v => { v = String(v ?? ""); if (/^[=+@-]/.test(v)) v = `'${v}`; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-  const csv = [COLS[st.set].map(c => c[0]), ...items.map(i => COLS[st.set].map(c => c[1](i)))].map(r => r.map(cell).join(",")).join("\n");
+  const csv = [COLS[st.set].map(c => c[1]), ...items.map(i => COLS[st.set].map(c => c[2](i)))].map(r => r.map(cell).join(",")).join("\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `raredisease-${st.set}.csv` });
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(`${plural(items.length, S().noun)} downloaded`);
@@ -597,7 +736,7 @@ function draw(animate) {
   const node = at(whole, st.path), here = items.filter(inPath);
   shown = whole;
   document.body.className = `v-${st.view} ${st.set}`;
-  drawTools(); drawLine(here, node); drawRange(base);
+  drawTools(); drawFacets(); drawLine(here, node); drawRange(base);
   const stage = $("stage");
   if (st.view === "list") drawList(here);
   else if (!node?.value && st.view !== "map" || !here.length) {
