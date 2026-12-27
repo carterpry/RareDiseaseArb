@@ -15,11 +15,12 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ---------- the two data sets ---------- */
 const NONE = "X";                                   // drugs with no ATC code found
+const VERDICT = { LIKELY_ELIGIBLE_PENDING_REVIEW: "passes first screen, needs review" };
 const COLORS = {
-  N: "#e8edfd", C: "#fbe5d8", A: "#e6f9e3", D: "#fff9e2", R: "#e0f4f7", M: "#f0e6fb",
-  G: "#fce6f4", J: "#e9f0d3", L: "#ebdfd3", B: "#f9d9d9", H: "#dcf5ea", P: "#f4ecc9",
-  S: "#dfe3f0", V: "#ececec", [NONE]: "#f6f5f3",
-  RPD: "#b5dcc6", TD: "#aebdf0", MCM: "#f6cfae",
+  N: "#ebdcf3", C: "#f9daca", A: "#f2f7bf", D: "#f8e1c4", R: "#cfeed7", M: "#d4e1f4",
+  G: "#f8d9e3", J: "#b2d4bc", L: "#e2d2be", B: "#f1c2be", H: "#d5d6d6", P: "#f9eddc",
+  S: "#cfefef", V: "#e9e5d8", [NONE]: "#f1eee4",
+  RPD: "#93dce6", TD: "#bec4ed", MCM: "#f2cc94",
 };
 const GROUPS = { ...BIO.groups, [NONE]: "Unclassified",
   RPD: "Rare pediatric disease", TD: "Tropical disease", MCM: "Medical countermeasure" };
@@ -541,7 +542,7 @@ function drugHTML(item) {
   const say = s => s.charAt(0).toUpperCase() + s.slice(1);
   return `<h2 id="panelName">${esc(c.name)}</h2><p class="where">${esc(item.path.map(k => GROUPS[k]).join(" › "))}</p>
     ${tags.length ? `<div class="tags">${tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
-    <h3>§529 screen${c.elig ? `: ${esc(c.elig.verdict.replace(/_/g, " ").toLowerCase())}` : ""}</h3>
+    <h3>§529 screen${c.elig ? `: ${esc(VERDICT[c.elig.verdict] || c.elig.verdict.replace(/_/g, " ").toLowerCase())}` : ""}</h3>
     ${(c.elig?.criteria || []).map(r => `<div class="crit"><span class="${esc(r.status)}">${STATUS[r.status] || esc(r.status)}</span><div>${esc(say(r.key.replace(/_/g, " ").replace(/\bus\b/, "US")))}<p>${esc(r.note)} <cite>${esc(r.citation)}</cite></p></div></div>`).join("") || "<p>No assessment.</p>"}
     <h3>Facts and signals</h3>
     ${facts([
@@ -595,7 +596,7 @@ function draw(animate) {
   whole = build(items);
   const node = at(whole, st.path), here = items.filter(inPath);
   shown = whole;
-  document.body.className = `v-${st.view}`;
+  document.body.className = `v-${st.view} ${st.set}`;
   drawTools(); drawLine(here, node); drawRange(base);
   const stage = $("stage");
   if (st.view === "list") drawList(here);

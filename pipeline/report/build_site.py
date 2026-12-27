@@ -88,23 +88,23 @@ def md_to_html(md: str) -> str:
 DOC_SHELL = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | RareDiseaseArb</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{{--on:#66e040;--rule:#d9d9d9;--serif:Newsreader,Georgia,serif}}
-*{{box-sizing:border-box}}body{{margin:0;background:#fff;color:#000;font:14px/1.6 IBM Plex Mono,ui-monospace,monospace}}
+:root{{--sky:#93dce6;--ink:#101820;--navy:#16213e;--paper:#faf9f4;--rule:#d8d4c6;--head:Oswald,Arial Narrow,sans-serif}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 IBM Plex Mono,ui-monospace,monospace}}
 .wrap{{max-width:1120px;margin:0 auto;padding:0 28px}}
-.bar{{border-bottom:1px solid}}.bar .wrap{{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding-top:16px;padding-bottom:14px}}
-.brand{{font:400 24px var(--serif);margin-right:auto;text-decoration:none}}
-a{{color:inherit;text-underline-offset:3px}}a:hover{{background:var(--on)}}
+.bar{{background:var(--sky);border-bottom:2px solid}}.bar .wrap{{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding-top:16px;padding-bottom:14px}}
+.brand{{font:400 24px Anton,Arial Narrow,sans-serif;letter-spacing:.015em;text-transform:uppercase;color:var(--navy);margin-right:auto;text-decoration:none}}
+a{{color:inherit;text-underline-offset:3px}}a:hover{{background:var(--sky)}}.bar a:hover{{background:#f6ffc9}}
 main{{padding-top:34px!important;padding-bottom:80px!important;overflow-wrap:anywhere}}
-h1{{font:400 40px/1.1 var(--serif);letter-spacing:-.012em;margin:0 0 14px}}
-h2{{font:400 27px/1.2 var(--serif);margin:38px 0 10px}}
-h3{{font:400 21px/1.25 var(--serif);margin:28px 0 6px}}h4{{font-size:14px;font-weight:600;margin:20px 0 4px}}
-code{{font:inherit;background:#f1f1ef;padding:1px 4px}}
+h1{{font:400 40px/1.15 Anton,Arial Narrow,sans-serif;letter-spacing:.015em;text-transform:uppercase;color:var(--navy);margin:0 0 14px}}
+h2{{font:600 25px/1.25 var(--head);color:var(--navy);margin:38px 0 10px}}
+h3{{font:600 19px/1.3 var(--head);color:var(--navy);margin:28px 0 6px}}h4{{font-size:14px;font-weight:600;margin:20px 0 4px}}
+code{{font:inherit;background:#e9e5d8;padding:1px 4px}}
 hr{{border:0;border-top:1px solid;margin:34px 0}}
 table{{border-collapse:collapse;width:100%;margin:16px 0;font-size:12.5px;display:block;overflow-x:auto;overflow-wrap:normal}}
 th,td{{border:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}}
-th{{border-color:#000;font-weight:500}}
+th{{background:#f1eee4;font-weight:600}}
 blockquote{{border:1px solid;margin:14px 0;padding:10px 16px}}
 ul{{padding-left:22px}}li{{margin:4px 0}}p{{margin:12px 0;max-width:84ch}}
 </style></head><body>
@@ -124,6 +124,13 @@ def load_bio():
     with open(os.path.join(HERE, "data.js"), encoding="utf-8") as fh:
         js = fh.read()
     return json.loads(js[js.index("{"): js.rindex("}") + 1])
+
+
+def verdict_text(v):
+    """Reader-facing wording; same as VERDICT in app.js."""
+    if v == "LIKELY_ELIGIBLE_PENDING_REVIEW":
+        return "passes first screen, needs review"
+    return v.replace("_", " ").lower()
 
 
 def sorted_cands(bio):
@@ -188,7 +195,7 @@ def candidates_page(bio):
             f'<td>{e(c.get("atc") or "—")}</td>'
             f'<td>{c.get("pubmed") if c.get("pubmed") is not None else "—"}</td>'
             f'<td>{c.get("trials") if c.get("trials") is not None else "—"}</td>'
-            f'<td>{e(el.replace("_", " ").lower())}</td>'
+            f'<td>{e(verdict_text(el))}</td>'
             "</tr>")
     n = len(rows)
     body = (f"<h1>{n} candidates</h1>"
@@ -271,7 +278,7 @@ def llms_full_txt(bio):
                 parts.append(f"- US complete response letter on file: {cr}")
         el = c.get("elig")
         if el:
-            parts.append(f"- \u00a7529 verdict: {el.get('verdict', '').replace('_', ' ')}")
+            parts.append(f"- \u00a7529 verdict: {verdict_text(el.get('verdict', ''))}")
             for cr in el.get("criteria", []):
                 parts.append(f"  - [{cr.get('status')}] {cr.get('key', '').replace('_', ' ')}: {cr.get('note', '')} ({cr.get('citation', '')})")
         for f in c.get("flags") or []:
