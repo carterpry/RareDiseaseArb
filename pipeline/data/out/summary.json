@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-27",
- "snapshot": "UNII 4Aug2026 \u00b7 Drugs@FDA 27 Dec 2026 \u00b7 Orange Book 27 Dec 2026 \u00b7 EMA 27 Dec 2026 \u00b7 Health Canada 27 Dec 2026 \u00b7 Swissmedic 27 Dec 2026 \u00b7 PMDA 27 Dec 2026 \u00b7 GSRS relationship graph",
+ "generated": "2027-01-01",
+ "snapshot": "UNII 4Aug2026 \u00b7 Drugs@FDA 01 Jan 2027 \u00b7 Orange Book 01 Jan 2027 \u00b7 EMA 01 Jan 2027 \u00b7 Health Canada 01 Jan 2027 \u00b7 Swissmedic 01 Jan 2027 \u00b7 PMDA 01 Jan 2027 \u00b7 GSRS relationship graph",
  "funnel": {
-  "foreign_rows": 18189,
+  "foreign_rows": 18202,
   "resolved": 6528,
-  "unmatched": 11661,
+  "unmatched": 11674,
   "biologic_or_mixture": 417,
   "in_us": 2037,
   "in_us_string": 1890,
   "in_us_gsrs": 147,
   "review": 9,
   "candidate_small_mol": 641,
-  "needs_translit_unmatched": 263,
+  "needs_translit_unmatched": 276,
   "named_drug": 342,
   "unnamed": 269,
   "no_authorisation_in_loaded_registers": 30,
@@ -19,18 +19,18 @@
    "EMA": 376,
    "EU national (Art57)": 7915,
    "Health Canada": 228,
-   "PMDA-JP": 263,
+   "PMDA-JP": 276,
    "Swissmedic": 2879
   },
   "rows_by_source": {
    "EMA": 2329,
    "EU national (Art57)": 11904,
    "Health Canada": 709,
-   "PMDA-JP": 265,
+   "PMDA-JP": 278,
    "Swissmedic": 2982
   }
  },
- "us_ingredient_rows": 190430,
+ "us_ingredient_rows": 190518,
  "counts": {
   "named": 342,
   "unnamed": 269,
@@ -60074,7 +60074,7 @@
    ]
   },
   "edgar": {
-   "total": 698,
+   "total": 700,
    "filers": [
     {
      "name": "Cadrenal Therapeutics, Inc. ",
@@ -60143,6 +60143,6 @@
     }
    ]
   },
-  "as_of": "2026-12-27 16:05"
+  "as_of": "2027-01-01 14:14"
  }
 }
